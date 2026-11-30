@@ -137,7 +137,7 @@ jobs:
 
   test-wasm-chrome:
     name: Test Wasm Chrome
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04-arm
     strategy:
       fail-fast: false
       matrix:
@@ -179,7 +179,7 @@ jobs:
 
   test-wasm-firefox:
     name: Test Wasm Firefox
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04-arm
     strategy:
       fail-fast: false
       matrix:
