@@ -27,6 +27,8 @@ const SCROLL_INTO_VIEW_OPTIONS: ScrollIntoViewOptions = {
 
 const YOUTUBE_THUMBNAIL = 'mqdefault.jpg';
 
+const MEDIA_STOP = 'media-stop';
+
 type Direction = typeof DIRECTION_PREV | typeof DIRECTION_NEXT;
 type CompatibleMedia = HTMLImageElement | HTMLVideoElement | HTMLElement;
 
@@ -140,7 +142,7 @@ class MediaSlider extends HTMLElement {
 
   private setupMedia(media: HTMLVideoElement | YouTubeMediaElement): void {
     media.addEventListener(
-      'media-stop',
+      MEDIA_STOP,
       () => {
         media.pause();
       },
@@ -267,7 +269,7 @@ class MediaSlider extends HTMLElement {
     const media = this.medias[index];
 
     if (media && isPausableMedia(media)) {
-      media.dispatchEvent(new Event('media-stop'));
+      media.dispatchEvent(new Event(MEDIA_STOP));
     }
   }
 

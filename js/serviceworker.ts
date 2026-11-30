@@ -1,7 +1,3 @@
-// NOTE:
-// Make this file a module so that the `self` declaration below does not conflict with the global `self`.
-export {};
-
 declare const self: ServiceWorkerGlobalScope;
 
 export const CACHE_VERSION = 'v11.22.0';
