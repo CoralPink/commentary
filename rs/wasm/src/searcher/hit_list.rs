@@ -63,6 +63,10 @@ pub struct HitScorer<'a> {
     first_chars: Vec<char>,
 }
 
+#[cfg(test)]
+#[path = "../../tests/searcher/hit_list.rs"]
+mod tests;
+
 impl<'a> HitScorer<'a> {
     pub fn new(terms: &'a [String]) -> Self {
         let first_chars = terms.iter().filter_map(|t| t.chars().next()).collect();

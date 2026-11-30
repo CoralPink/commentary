@@ -14,6 +14,9 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'actions/upload-pages-artifact@v5.0.0'
         - 'astral-sh/setup-uv@v10.4.0'
+        - 'browser-actions/setup-chrome@v2.2.0'
+        - 'browser-actions/setup-firefox@v1.7.2'
+        - 'browser-actions/setup-geckodriver@latest'
         - 'dorny/paths-filter@v4.0.3'
         - 'taiki-e/install-action@v2.90.11'
 dependencies:
@@ -76,6 +79,21 @@ dependencies:
         commit: 'sha1-1db35dd8eee11c5894872e0b383ae6c406cf738d'
         owner_id: 115962839
         repo_id: 846733598
+    'browser-actions/setup-chrome@v2.2.0':
+        ref: 'v2.2.0'
+        commit: 'sha1-48ad923757ca74d66703209fe939badbdf80f2f4'
+        owner_id: 77263318
+        repo_id: 327321858
+    'browser-actions/setup-firefox@v1.7.2':
+        ref: 'v1.7.2'
+        commit: 'sha1-0bc507ddf224827e3b1af68e014d5e42ab93e795'
+        owner_id: 77263318
+        repo_id: 325140072
+    'browser-actions/setup-geckodriver@latest':
+        ref: 'latest'
+        commit: 'sha1-78df1e66d20b8af6da82099a570868d171e5ad18'
+        owner_id: 77263318
+        repo_id: 325768836
     'dorny/paths-filter@v4.0.3':
         ref: 'v4.0.3'
         commit: 'sha1-ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d'
