@@ -81,7 +81,9 @@ fn compute_scores_matching_subsequences_and_consecutive_matches() {
 }
 
 #[test]
-fn compute_uses_character_offsets_for_unicode_matches() {
-    let score = compute("猫", "犬と猫");
-    assert!(score > 0);
+fn compute_rewards_consecutive_multibyte_matches() {
+    let consecutive = compute("猫猫", "猫猫");
+    let separated = compute("猫猫", "猫犬猫");
+
+    assert!(consecutive > separated);
 }

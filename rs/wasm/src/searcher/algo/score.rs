@@ -129,7 +129,7 @@ pub fn compute(query: &str, text: &str) -> usize {
     let mut query_iter = query.chars();
     let mut p = query_iter.next();
 
-    for (idx, curr) in text.char_indices() {
+    for (idx, curr) in text.chars().enumerate() {
         let cur = CharClass::classify(curr);
 
         if let Some(qc) = p {
