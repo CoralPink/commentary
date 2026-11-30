@@ -1,2 +1,2 @@
-pub mod score;
 mod char_class;
+pub mod score;

@@ -113,9 +113,35 @@ jobs:
           path: tmp-media
           key: media-${{ steps.set-cache-key.outputs.cache-key }}
 
-  test-wasm:
-    name: Test Wasm
-    runs-on: ubuntu-26.04-arm
+  test-wasm-cargo:
+    name: Test Wasm Cargo
+    runs-on: ubuntu-slim
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            rs/wasm
+
+      - name: Setup Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          cache-workspaces: rs/wasm
+          cache-shared-key: ${{ env.WASM_SHARED_KEY }}
+
+      - name: Run native tests
+        working-directory: rs/wasm
+        run: cargo test
+
+  test-wasm-chrome:
+    name: Test Wasm Chrome
+    runs-on: ubuntu-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        chrome-channel: [stable, beta]
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7.0.1
@@ -132,20 +158,74 @@ jobs:
           cache-workspaces: rs/wasm
           cache-shared-key: ${{ env.WASM_SHARED_KEY }}
 
-      - name: Install Wasm Pack
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v2.2.0
+        id: setup-chrome
+        with:
+          chrome-version: ${{ matrix.chrome-channel }}
+          install-chromedriver: true
+
+      - name: Install wasm-bindgen CLI and test runner
         uses: taiki-e/install-action@v2.90.11
         with:
-          tool: wasm-pack
+          tool: wasm-bindgen@0.2.130
 
-      - name: Run Tests
+      - name: Run browser tests
         working-directory: rs/wasm
-        run: |
-          wasm-pack test --headless --firefox
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+          CHROMEDRIVER: ${{ steps.setup-chrome.outputs.chromedriver-path }}
+        run: cargo test --target wasm32-unknown-unknown
+
+  test-wasm-firefox:
+    name: Test Wasm Firefox
+    runs-on: ubuntu-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        firefox-version: [latest, latest-beta]
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            rs/wasm
+
+      - name: Setup Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          target: wasm32-unknown-unknown
+          cache-workspaces: rs/wasm
+          cache-shared-key: ${{ env.WASM_SHARED_KEY }}
+
+      - name: Setup Firefox
+        uses: browser-actions/setup-firefox@v1.7.2
+        with:
+          firefox-version: ${{ matrix.firefox-version }}
+
+      - name: Setup geckodriver
+        uses: browser-actions/setup-geckodriver@latest
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install wasm-bindgen CLI and test runner
+        uses: taiki-e/install-action@v2.90.11
+        with:
+          tool: wasm-bindgen@0.2.130
+
+      - name: Run browser tests
+        working-directory: rs/wasm
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+          GECKODRIVER: geckodriver
+        run: cargo test --target wasm32-unknown-unknown
 
   build-wasm:
     name: Build Wasm
     runs-on: ubuntu-26.04-arm
-    needs: test-wasm
+    needs: [test-wasm-cargo, test-wasm-chrome, test-wasm-firefox]
     env:
       # renovate: datasource=github-releases depName=wasm-bindgen/wasm-bindgen
       WASM_BINDGEN_VERSION: "0.2.130"

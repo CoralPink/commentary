@@ -179,7 +179,8 @@ impl HtmlBuilder {
         self.buf.push(b' ');
         self.buf.extend_from_slice(name.as_bytes());
         self.buf.extend_from_slice(b"=\"");
-        self.buf.extend_from_slice(value.format_into(&mut self.num_buf).as_bytes());
+        self.buf
+            .extend_from_slice(value.format_into(&mut self.num_buf).as_bytes());
         self.buf.push(b'"');
     }
 
@@ -268,115 +269,5 @@ impl HtmlBuilder {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::searcher::doc::DocObject;
-    use wasm_bindgen_test::*;
-
-    wasm_bindgen_test_configure!(run_in_browser);
-
-    fn render(body: &str, terms: &[String]) -> String {
-        let doc = DocObject::dummy("999", body, "dam » my");
-        let mut builder = HtmlBuilder::new_for_results(terms.len());
-        builder.write_highlighted_excerpt(doc.body(), terms);
-
-        String::from_utf8_lossy(&builder.buf).to_string()
-    }
-
-    #[wasm_bindgen_test]
-    fn test_basic_cjk() {
-        let text = "桃太郎が鬼ヶ島へ行った";
-        let terms = vec!["桃太郎".to_string()];
-
-        let html = render(text, &terms);
-        let hit_ranges = get_hitranges(text, &terms);
-
-        assert!(html.contains("<mark>桃太郎</mark>"));
-        assert_eq!(hit_ranges.len(), 1);
-    }
-
-    #[wasm_bindgen_test]
-    fn test_multiple_cjk() {
-        let text = "桃太郎と浦島太郎と金太郎が出てきた";
-        let terms = vec!["桃太郎".to_string(), "浦島太郎".to_string(), "金太郎".to_string()];
-
-        let html = render(text, &terms);
-        let hit_ranges = get_hitranges(text, &terms);
-
-        assert!(html.contains("<mark>桃太郎</mark>"));
-        assert!(html.contains("<mark>浦島太郎</mark>"));
-        assert!(html.contains("<mark>金太郎</mark>"));
-        assert_eq!(hit_ranges.len(), 3);
-    }
-
-    #[wasm_bindgen_test]
-    fn test_cjk_at_end() {
-        let text = "鬼ヶ島へ行ったのは桃太郎";
-        let terms = vec!["桃太郎".to_string()];
-
-        let html = render(text, &terms);
-
-        assert!(html.contains("<mark>桃太郎</mark>"));
-    }
-
-    #[wasm_bindgen_test]
-    fn test_overlapping_terms() {
-        let text = "桃太郎と桃太郎太郎";
-        let terms = vec!["桃太郎".to_string(), "太郎".to_string()];
-
-        let html = render(text, &terms);
-
-        assert!(html.contains("<mark>桃太郎</mark>"));
-        assert!(html.matches("<mark>").count() >= 2);
-    }
-
-    #[wasm_bindgen_test]
-    fn test_mixed_cjk_ascii() {
-        let text = "桃太郎 is a famous character in Japan";
-        let terms = vec!["桃太郎".to_string(), "Japan".to_string()];
-
-        let html = render(text, &terms);
-        let hit_ranges = get_hitranges(text, &terms);
-
-        assert!(html.contains("<mark>桃太郎</mark>"));
-        assert!(html.contains("<mark>Japan</mark>"));
-        assert_eq!(hit_ranges.len(), 2);
-    }
-
-    #[wasm_bindgen_test]
-    fn test_multiple_occurrences() {
-        let text = "桃太郎と桃太郎と桃太郎";
-        let terms = vec!["桃太郎".to_string()];
-
-        let html = render(text, &terms);
-        let hit_ranges = get_hitranges(text, &terms);
-
-        assert_eq!(html.matches("<mark>").count(), 3);
-        assert_eq!(hit_ranges.len(), 3);
-    }
-
-    #[wasm_bindgen_test]
-    fn test_partial_overlap_cjk() {
-        let text = "漫画とマンガ";
-        let terms = vec!["漫画".to_string(), "マンガ".to_string()];
-
-        let html = render(text, &terms);
-        let hit_ranges = get_hitranges(text, &terms);
-
-        assert!(html.contains("<mark>漫画</mark>"));
-        assert!(html.contains("<mark>マンガ</mark>"));
-        assert_eq!(hit_ranges.len(), 2);
-    }
-
-    #[wasm_bindgen_test]
-    fn test_no_hits() {
-        let text = "これはテスト文章です";
-        let terms: Vec<String> = vec![];
-
-        let html = render(text, &terms);
-        let hit_ranges = get_hitranges(text, &terms);
-
-        assert_eq!(html, text);
-        assert_eq!(hit_ranges.len(), 0);
-    }
-}
+#[path = "../../tests/searcher/html_builder.rs"]
+mod tests;

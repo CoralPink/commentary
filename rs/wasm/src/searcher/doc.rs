@@ -51,3 +51,7 @@ impl DocObject {
         s.initialize()
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/searcher/doc.rs"]
+mod tests;

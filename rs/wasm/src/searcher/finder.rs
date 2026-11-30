@@ -59,3 +59,7 @@ impl Finder {
         builder.finish(&MESSAGE_RESULT.replace("{1}", &hit.to_string()).replace("{2}", terms))
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/searcher/finder.rs"]
+mod tests;
