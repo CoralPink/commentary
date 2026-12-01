@@ -16,6 +16,8 @@ concurrency:
 env:
   # renovate: datasource=npm depName=npm
   NPM_VERSION: "12.2.3"
+  # renovate: datasource=github-releases depName=wasm-bindgen/wasm-bindgen
+  WASM_BINDGEN_VERSION: "0.2.130"
 
   WASM_SHARED_KEY: wasm-rs-v1
 
@@ -168,7 +170,7 @@ jobs:
       - name: Install wasm-bindgen CLI and test runner
         uses: taiki-e/install-action@v2.90.11
         with:
-          tool: wasm-bindgen@0.2.130
+          tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
 
       - name: Run browser tests
         working-directory: rs/wasm
@@ -213,7 +215,7 @@ jobs:
       - name: Install wasm-bindgen CLI and test runner
         uses: taiki-e/install-action@v2.90.11
         with:
-          tool: wasm-bindgen@0.2.130
+          tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
 
       - name: Run browser tests
         working-directory: rs/wasm
@@ -227,8 +229,6 @@ jobs:
     runs-on: ubuntu-26.04-arm
     needs: [test-wasm-cargo, test-wasm-chrome, test-wasm-firefox]
     env:
-      # renovate: datasource=github-releases depName=wasm-bindgen/wasm-bindgen
-      WASM_BINDGEN_VERSION: "0.2.130"
       # renovate: datasource=github-releases depName=WebAssembly/binaryen extractVersion=^version_(?<version>\d+)$
       BINARYEN_VERSION: "133"
     steps:
