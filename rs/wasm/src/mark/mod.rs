@@ -5,8 +5,8 @@ use serde_wasm_bindgen::to_value;
 use unicode_segmentation::UnicodeSegmentation;
 use wasm_bindgen::prelude::*;
 
-/// rough guide to the number of Utf16Range
-const RANGE_INDEX_ROUGH_GUIDE: usize = 8;
+/// Approximate number of bytes per result range when reserving range storage.
+const RANGE_INDEX_ROUGH_GUIDE: usize = 64;
 
 #[derive(Serialize, Deserialize)]
 struct Utf16Range {
@@ -74,9 +74,12 @@ fn merge_ranges(range: BumpVec<Utf16Range>) -> Vec<Utf16Range> {
     merged
 }
 
-fn get_sentences(terms: &[String], text: &str, index_map: &[usize]) -> Vec<Utf16Range> {
+fn get_sentences_with_offsets<F>(terms: &[String], text: &str, mut to_utf16: F) -> Vec<Utf16Range>
+where
+    F: FnMut(usize) -> usize,
+{
     let bump = Bump::new();
-    let mut range = BumpVec::with_capacity_in((index_map.len() / RANGE_INDEX_ROUGH_GUIDE).max(1), &bump);
+    let mut range = BumpVec::with_capacity_in((text.len() / RANGE_INDEX_ROUGH_GUIDE).max(1), &bump);
 
     let mut cursor = 0;
 
@@ -87,11 +90,13 @@ fn get_sentences(terms: &[String], text: &str, index_map: &[usize]) -> Vec<Utf16
 
         let p = cursor + rel;
         cursor = p + sentence.len();
+        let start = to_utf16(p);
+        let end = to_utf16(cursor);
 
         if terms.iter().any(|x| sentence.to_lowercase().contains(x)) {
             range.push(Utf16Range {
-                start: index_map[p],
-                end: index_map[p + sentence.len()],
+                start,
+                end,
                 #[cfg(test)]
                 matched: sentence.to_string(),
             });
@@ -99,6 +104,17 @@ fn get_sentences(terms: &[String], text: &str, index_map: &[usize]) -> Vec<Utf16
     }
 
     merge_ranges(range)
+}
+
+fn get_sentences(terms: &[String], text: &str) -> Vec<Utf16Range> {
+    let mut last_byte_idx = 0;
+    let mut utf16_idx = 0;
+
+    get_sentences_with_offsets(terms, text, |byte_idx| {
+        utf16_idx += text[last_byte_idx..byte_idx].encode_utf16().count();
+        last_byte_idx = byte_idx;
+        utf16_idx
+    })
 }
 
 fn get_range(terms: &[String], text: &str, index_map: &[usize]) -> Vec<Utf16Range> {
@@ -140,13 +156,13 @@ fn validate_input(term: &str, text: &str) -> Result<(), JsValue> {
 
 fn build_match_result<F>(term: &str, text: &str, matcher: F) -> Result<JsValue, JsValue>
 where
-    F: Fn(&[String], &str, &[usize]) -> Vec<Utf16Range>,
+    F: Fn(&[String], &str) -> Vec<Utf16Range>,
 {
     validate_input(term, text)?;
 
     let terms: Vec<String> = term.split_whitespace().map(|t| t.to_lowercase()).collect();
 
-    let index = matcher(&terms, text, &create_index_map(text));
+    let index = matcher(&terms, text);
     let had_match = !index.is_empty();
 
     to_value(&MatchResult { index, had_match }).map_err(|e| JsValue::from_str(&e.to_string()))
@@ -155,7 +171,9 @@ where
 // NOTE: Not currently in use
 //#[wasm_bindgen]
 pub fn get_match_range(term: &str, text: &str) -> Result<JsValue, JsValue> {
-    build_match_result(term, text, get_range)
+    build_match_result(term, text, |terms, text| {
+        get_range(terms, text, &create_index_map(text))
+    })
 }
 
 #[wasm_bindgen]

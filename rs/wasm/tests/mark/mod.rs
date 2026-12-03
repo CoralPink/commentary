@@ -58,7 +58,7 @@ fn test_overlapping_matches_are_non_overlapping() {
 fn test_sentence_matching_returns_whole_matching_sentences() {
     let text = "First sentence. Rust is great! Last sentence.";
     let terms = vec!["rust".to_string()];
-    let result = get_sentences(&terms, text, &create_index_map(text));
+    let result = get_sentences(&terms, text);
 
     assert_eq!(result.len(), 1);
     assert_eq!(&text[result[0].start..result[0].end], "Rust is great! ");

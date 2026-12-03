@@ -2,7 +2,7 @@ use super::*;
 
 #[test]
 fn filters_unmatched_and_non_numeric_document_ids() {
-    let docs = vec![
+    let docs = [
         DocObject::dummy("1", "rust search", "Guide"),
         DocObject::dummy("bad-id", "rust search", "Guide"),
         DocObject::dummy("2", "python only", "Guide"),
@@ -15,8 +15,44 @@ fn filters_unmatched_and_non_numeric_document_ids() {
 }
 
 #[test]
+fn requires_every_term_but_ignores_term_order() {
+    let docs = [
+        DocObject::dummy("1", "郎の後に太がある", "Guide"),
+        DocObject::dummy("2", "太陽が昇る", "Guide"),
+        DocObject::dummy("3", "太郎がいる", "Guide"),
+    ];
+    let terms = vec!["太".to_string(), "郎".to_string()];
+
+    let mut ids: Vec<_> = HitScorer::new(&terms)
+        .compute(docs.iter())
+        .into_iter()
+        .map(|hit| hit.id)
+        .collect();
+    ids.sort_unstable();
+
+    assert_eq!(ids, vec![1, 3]);
+}
+
+#[test]
+fn a_single_term_requires_a_contiguous_match() {
+    let docs = [
+        DocObject::dummy("1", "太陽が昇る", "Guide"),
+        DocObject::dummy("2", "太郎がいる", "Guide"),
+    ];
+    let terms = vec!["太郎".to_string()];
+
+    let ids: Vec<_> = HitScorer::new(&terms)
+        .compute(docs.iter())
+        .into_iter()
+        .map(|hit| hit.id)
+        .collect();
+
+    assert_eq!(ids, vec![2]);
+}
+
+#[test]
 fn sorts_equal_scores_by_numeric_id() {
-    let docs = vec![
+    let docs = [
         DocObject::dummy("10", "rust search", "Guide"),
         DocObject::dummy("2", "rust search", "Guide"),
     ];
@@ -33,7 +69,7 @@ fn sorts_equal_scores_by_numeric_id() {
 
 #[test]
 fn ranks_a_short_matching_header_above_a_body_only_match() {
-    let docs = vec![
+    let docs = [
         DocObject::dummy("0", "rust is a language", "Reference » General"),
         DocObject::dummy("1", "rust is a language", "rust"),
     ];
@@ -63,7 +99,7 @@ fn enforces_the_result_limit() {
 
 #[test]
 fn returns_no_hits_for_empty_terms_or_documents() {
-    let docs = vec![DocObject::dummy("0", "rust search", "Guide")];
+    let docs = [DocObject::dummy("0", "rust search", "Guide")];
     assert_eq!(HitScorer::new(&[]).compute(docs.iter()).into_iter().count(), 0);
 
     let terms = vec!["rust".to_string()];

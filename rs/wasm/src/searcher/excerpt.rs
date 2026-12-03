@@ -1,4 +1,5 @@
 use crate::searcher::constants::*;
+use crate::searcher::matching::find_ascii_case_insensitive;
 
 use bumpalo::Bump;
 use bumpalo::collections::Vec as BumpVec;
@@ -149,19 +150,26 @@ fn extract_window(tokens: &[HighlightedToken]) -> Range<usize> {
 pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Range<usize> {
     let bump = Bump::new();
     let mut tokens = BumpVec::with_capacity_in(EXCERPT_TOKENS_MAX, &bump);
+    let mut hit_range_idx = 0;
 
     for (position, text) in body.unicode_word_indices() {
+        let end = position + text.len();
+
+        while hit_range_idx < hit_ranges.len() && hit_ranges[hit_range_idx].end <= position {
+            hit_range_idx += 1;
+        }
+
         let mut importance = if position == 0 {
             IMPORTANCE_FIRST_WORD
         } else {
             IMPORTANCE_DEFAULT
         };
 
-        for range in hit_ranges {
-            if position < range.end && position + text.len() > range.start {
-                importance = IMPORTANCE_MATCH;
-                break;
-            }
+        if hit_ranges
+            .get(hit_range_idx)
+            .is_some_and(|range| range.start < end && range.end > position)
+        {
+            importance = IMPORTANCE_MATCH;
         }
 
         tokens.push(HighlightedToken {
@@ -198,8 +206,7 @@ pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Ra
 /// This function is used as the foundation for highlight detection
 /// before token-level scoring and window extraction.
 pub fn get_hitranges(body: &str, normalized_terms: &[String]) -> Vec<Range<usize>> {
-    let bump = Bump::new();
-    let mut vec = BumpVec::with_capacity_in(normalized_terms.len() * RANGES_ROUGH_GUIDE, &bump);
+    let mut vec = Vec::with_capacity(normalized_terms.len() * RANGES_ROUGH_GUIDE);
 
     for term in normalized_terms {
         if term.is_empty() {
@@ -208,8 +215,7 @@ pub fn get_hitranges(body: &str, normalized_terms: &[String]) -> Vec<Range<usize
 
         let mut offset = 0;
 
-        while let Some(pos) = body[offset..].find(term) {
-            let start = offset + pos;
+        while let Some(start) = find_ascii_case_insensitive(body, term, offset) {
             let end = start + term.len();
 
             vec.push(start..end);
@@ -219,19 +225,22 @@ pub fn get_hitranges(body: &str, normalized_terms: &[String]) -> Vec<Range<usize
 
     vec.sort_unstable_by_key(|r| (r.start, r.end));
 
-    let mut merged: Vec<Range<usize>> = Vec::with_capacity(vec.len());
+    let mut merged_len = 0;
 
-    for r in vec {
-        if let Some(last) = merged.last_mut()
-            && r.start <= last.end
-        {
-            last.end = last.end.max(r.end);
-            continue;
+    for read_idx in 0..vec.len() {
+        let start = vec[read_idx].start;
+        let end = vec[read_idx].end;
+
+        if merged_len > 0 && start <= vec[merged_len - 1].end {
+            vec[merged_len - 1].end = vec[merged_len - 1].end.max(end);
+        } else {
+            vec.swap(merged_len, read_idx);
+            merged_len += 1;
         }
-        merged.push(r);
     }
 
-    merged
+    vec.truncate(merged_len);
+    vec
 }
 
 #[cfg(test)]

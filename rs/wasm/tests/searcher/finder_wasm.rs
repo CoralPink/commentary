@@ -87,13 +87,39 @@ fn search_returns_result_count_escaped_html_and_encoded_link() {
 }
 
 #[wasm_bindgen_test]
+fn search_requires_contiguous_terms_but_ignores_order_between_terms() {
+    let docs = Object::new();
+    for (id, body) in [("0", "太陽が昇る"), ("1", "郎の後に太がある"), ("2", "太郎がいる")] {
+        let doc = Object::new();
+        Reflect::set(&doc, &JsValue::from_str("id"), &JsValue::from_str(id)).unwrap();
+        Reflect::set(&doc, &JsValue::from_str("body"), &JsValue::from_str(body)).unwrap();
+        Reflect::set(&doc, &JsValue::from_str("breadcrumbs"), &JsValue::from_str("Guide")).unwrap();
+        Reflect::set(&docs, &JsValue::from_str(id), doc.as_ref()).unwrap();
+    }
+
+    let urls = to_value(&["solar.html", "reverse.html", "exact.html"]).unwrap();
+    let finder = Finder::new("/root/", urls, docs.into()).unwrap();
+
+    let (contiguous_header, contiguous_html) = unpack(finder.search("太郎"));
+    assert_eq!(contiguous_header, "1 search results for : 太郎");
+    assert!(contiguous_html.contains("exact.html"));
+    assert!(!contiguous_html.contains("solar.html"));
+
+    let (separated_header, separated_html) = unpack(finder.search("太 郎"));
+    assert_eq!(separated_header, "2 search results for : 太 郎");
+    assert!(separated_html.contains("reverse.html"));
+    assert!(separated_html.contains("exact.html"));
+    assert!(!separated_html.contains("solar.html"));
+}
+
+#[wasm_bindgen_test]
 fn subsequent_searches_clear_previous_result_html() {
     let finder = make_finder();
     let (_, first_html) = unpack(finder.search("rust"));
-    let (header, second_html) = unpack(finder.search("missing"));
+    let (header, second_html) = unpack(finder.search("zzzz"));
 
     assert!(first_html.contains("<mark>rust</mark>"));
-    assert_eq!(header, "0 search results for : missing");
+    assert_eq!(header, "0 search results for : zzzz");
     assert!(second_html.is_empty());
 }
 
