@@ -14,10 +14,16 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'actions/upload-pages-artifact@v5.0.0'
         - 'astral-sh/setup-uv@v10.4.1'
+        - 'dorny/paths-filter@v4.0.3'
+        - 'taiki-e/install-action@v2.90.11'
+    '.github/workflows/tests.yml':
+        - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.2.0'
+        - 'actions/upload-artifact@v7.0.2'
         - 'browser-actions/setup-chrome@v2.2.0'
         - 'browser-actions/setup-firefox@v1.7.2'
         - 'browser-actions/setup-geckodriver@latest'
-        - 'dorny/paths-filter@v4.0.3'
         - 'taiki-e/install-action@v2.90.11'
 dependencies:
     'actions-rust-lang/setup-rust-toolchain@v2.0.1':

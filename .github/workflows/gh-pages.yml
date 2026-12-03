@@ -115,119 +115,13 @@ jobs:
           path: tmp-media
           key: media-${{ steps.set-cache-key.outputs.cache-key }}
 
-  test-wasm-cargo:
-    name: Test Wasm Cargo
-    runs-on: ubuntu-slim
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          sparse-checkout: |
-            rs/wasm
-
-      - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          cache-workspaces: rs/wasm
-          cache-shared-key: ${{ env.WASM_SHARED_KEY }}
-
-      - name: Run native tests
-        working-directory: rs/wasm
-        run: cargo test
-
-  test-wasm-chrome:
-    name: Test Wasm Chrome
-    runs-on: ubuntu-26.04-arm
-    strategy:
-      fail-fast: false
-      matrix:
-        chrome-channel: [stable, beta]
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          sparse-checkout: |
-            rs/wasm
-
-      - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          target: wasm32-unknown-unknown
-          cache-workspaces: rs/wasm
-          cache-shared-key: ${{ env.WASM_SHARED_KEY }}
-
-      - name: Setup Chrome
-        uses: browser-actions/setup-chrome@v2.2.0
-        id: setup-chrome
-        with:
-          chrome-version: ${{ matrix.chrome-channel }}
-          install-chromedriver: true
-
-      - name: Install wasm-bindgen CLI and test runner
-        uses: taiki-e/install-action@v2.90.11
-        with:
-          tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
-
-      - name: Run browser tests
-        working-directory: rs/wasm
-        env:
-          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
-          CHROMEDRIVER: ${{ steps.setup-chrome.outputs.chromedriver-path }}
-        run: cargo test --target wasm32-unknown-unknown
-
-  test-wasm-firefox:
-    name: Test Wasm Firefox
-    runs-on: ubuntu-26.04-arm
-    strategy:
-      fail-fast: false
-      matrix:
-        firefox-version: [latest, latest-beta]
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          sparse-checkout: |
-            rs/wasm
-
-      - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          target: wasm32-unknown-unknown
-          cache-workspaces: rs/wasm
-          cache-shared-key: ${{ env.WASM_SHARED_KEY }}
-
-      - name: Setup Firefox
-        uses: browser-actions/setup-firefox@v1.7.2
-        with:
-          firefox-version: ${{ matrix.firefox-version }}
-
-      - name: Setup geckodriver
-        uses: browser-actions/setup-geckodriver@latest
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Install wasm-bindgen CLI and test runner
-        uses: taiki-e/install-action@v2.90.11
-        with:
-          tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
-
-      - name: Run browser tests
-        working-directory: rs/wasm
-        env:
-          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
-          GECKODRIVER: geckodriver
-        run: cargo test --target wasm32-unknown-unknown
+  test:
+    name: Test
+    uses: ./.github/workflows/tests.yml
 
   build-wasm:
     name: Build Wasm
     runs-on: ubuntu-26.04-arm
-    needs: [test-wasm-cargo, test-wasm-chrome, test-wasm-firefox]
     env:
       # renovate: datasource=github-releases depName=WebAssembly/binaryen extractVersion=^version_(?<version>\d+)$
       BINARYEN_VERSION: "133"
@@ -304,50 +198,11 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  test-js:
-    name: Test JS
-    runs-on: ubuntu-slim
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          sparse-checkout: |
-            js
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .tool-versions
-          package-manager-cache: false
-
-      - name: Update Npm
-        run: |
-          npm install -g npm@${{ env.NPM_VERSION }}
-
-      - name: Install Dependencies
-        working-directory: js
-        run: |
-          npm ci
-
-      - name: Run Vitest
-        working-directory: js
-        run: |
-          npm run test:ci
-
-      - name: Upload Vitest Report
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: vitest-report
-          path: js/coverage
-          if-no-files-found: ignore
-          retention-days: 1
-
   build-js:
     name: Build JS
     runs-on: ubuntu-slim
-    needs: [test-js, build-wasm]
+    needs:
+      - build-wasm
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7.0.1
@@ -480,28 +335,6 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  test-mdbook-backend:
-    name: Test mdBook Backend
-    runs-on: ubuntu-26.04-arm
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 1
-          sparse-checkout: |
-            rs/mdbook-footnote
-
-      - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
-        with:
-          cache-workspaces: rs/mdbook-footnote
-
-      - name: Run Tests
-        working-directory: rs/mdbook-footnote
-        run: |
-          cargo test --locked
-
   publish:
     name: Publish
     if: |
@@ -516,7 +349,7 @@ jobs:
       - cache-media-files
       - check-diff
       - convert-woff2
-      - test-mdbook-backend
+      - test
     env:
       # renovate: datasource=github-releases depName=rust-lang/mdBook
       MDBOOK_VERSION: "0.5.4"
