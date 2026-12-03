@@ -121,41 +121,32 @@ fn bonus_query_match(q: &CharClass, t: &CharClass) -> isize {
 }
 
 pub fn compute(query: &str, text: &str) -> usize {
+    let Some(start) = crate::searcher::matching::find_ascii_case_insensitive(text, query, 0) else {
+        return 0;
+    };
+    let Some(matched) = text.get(start..start + query.len()) else {
+        return 0;
+    };
+
     let mut score: isize = 0;
+    let mut prev = text[..start].chars().next_back().map(CharClass::classify);
+    let mut last_match = None;
 
-    let mut last_match: Option<usize> = None;
-    let mut prev: Option<CharClass> = None;
+    for (idx, (query_char, text_char)) in query.chars().zip(matched.chars()).enumerate() {
+        let cur = CharClass::classify(text_char);
 
-    let mut query_iter = query.chars();
-    let mut p = query_iter.next();
+        score += SCORE_MATCH;
+        score += bonus_query_match(
+            &CharClass::classify(query_char.to_ascii_lowercase()),
+            &CharClass::classify(text_char.to_ascii_lowercase()),
+        );
+        score += bonus_boundary(&cur, &prev);
+        score += bonus_matrix(&cur, &prev);
+        score += bonus_cjk(&cur, &prev);
+        score += bonus_distance(idx, last_match);
 
-    for (idx, curr) in text.chars().enumerate() {
-        let cur = CharClass::classify(curr);
-
-        if let Some(qc) = p {
-            if qc != curr {
-                prev = Some(cur);
-                continue;
-            }
-
-            score += SCORE_MATCH;
-            score += bonus_query_match(&CharClass::classify(qc), &cur);
-
-            score += bonus_boundary(&cur, &prev);
-            score += bonus_matrix(&cur, &prev);
-            score += bonus_cjk(&cur, &prev);
-
-            score += bonus_distance(idx, last_match);
-
-            last_match = Some(idx);
-            prev = Some(cur);
-
-            p = query_iter.next();
-        }
-
-        if p.is_none() {
-            break;
-        }
+        last_match = Some(idx);
+        prev = Some(cur);
     }
 
     score.max(0) as usize

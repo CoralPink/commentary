@@ -1,7 +1,6 @@
 [package]
 name = "wasm-book"
-version = "2.1.2"
-authors = ["CoralPink <teqt6ytqt@mozmail.com>"]
+version = "2.2.0"
 edition = "2024"
 rust-version = "1.100"
 description = "This is the WebAssembly code used on this site."

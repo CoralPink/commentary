@@ -142,7 +142,7 @@ fn clear_reuses_builder_without_leaking_previous_html() {
 
 #[test]
 fn renders_result_links_labels_scores_and_encoded_mark_terms() {
-    let docs = vec![DocObject::dummy("0", "rust & <unsafe>", "Manual <Root>")];
+    let docs = [DocObject::dummy("0", "rust & <unsafe>", "Manual <Root>")];
     let urls = vec!["guide.html#intro".to_string()];
     let terms = vec!["rust".to_string()];
     let hits = HitScorer::new(&terms).compute(docs.iter());
@@ -161,7 +161,7 @@ fn renders_result_links_labels_scores_and_encoded_mark_terms() {
 
 #[test]
 fn skips_hits_without_a_corresponding_url() {
-    let docs = vec![DocObject::dummy("4", "rust", "Manual")];
+    let docs = [DocObject::dummy("4", "rust", "Manual")];
     let urls = vec!["guide.html".to_string()];
     let terms = vec!["rust".to_string()];
     let hits = HitScorer::new(&terms).compute(docs.iter());

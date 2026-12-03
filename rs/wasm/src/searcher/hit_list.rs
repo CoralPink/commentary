@@ -23,10 +23,16 @@ fn get_header_score(term: &str, breadcrumbs: &str) -> usize {
         .map(str::trim)
         .next_back()
         .map(|header| {
+            let score = score::compute(term, header);
+
+            if score == 0 {
+                return 0;
+            }
+
             let len = header.len().max(1) as f32;
             let boost = SCORE_HEADER_BOOST_BASE * (1.0 / len.powf(SCORE_HEADER_LENGTH_DECAY_EXPONENT));
 
-            (score::compute(term, header) as f32 * boost).round() as usize
+            (score as f32 * boost).round() as usize
         })
         .unwrap_or(0)
 }
@@ -44,6 +50,10 @@ pub struct Hit<'a> {
 
     #[get = "pub"]
     doc: &'a DocObject,
+}
+
+fn compare_hits(a: &Hit<'_>, b: &Hit<'_>) -> std::cmp::Ordering {
+    b.score.cmp(&a.score).then_with(|| a.id.cmp(&b.id))
 }
 
 #[derive(Default)]
@@ -74,15 +84,21 @@ impl<'a> HitScorer<'a> {
         Self { terms, first_chars }
     }
 
-    fn calc(&self, doc: &DocObject) -> usize {
+    fn calc(&self, doc: &DocObject) -> Option<usize> {
         let mut score = 0;
 
         for token in self.terms.iter().map(|s| s.as_str()) {
-            score += get_header_score(token, doc.breadcrumbs());
-            score += get_body_score(token, doc.body());
+            let header_score = get_header_score(token, doc.breadcrumbs());
+            let body_score = get_body_score(token, doc.body());
+
+            if header_score == 0 && body_score == 0 {
+                return None;
+            }
+
+            score += header_score + body_score;
         }
 
-        score
+        Some(score)
     }
 
     pub fn compute<'b, I>(&self, docs: I) -> HitList<'b>
@@ -103,7 +119,9 @@ impl<'a> HitScorer<'a> {
                 continue;
             }
 
-            let score = self.calc(doc);
+            let Some(score) = self.calc(doc) else {
+                continue;
+            };
             if score < SCORE_LOWER_LIMIT {
                 continue;
             }
@@ -113,9 +131,12 @@ impl<'a> HitScorer<'a> {
             }
         }
 
-        results.sort_unstable_by(|a, b| b.score.cmp(&a.score).then_with(|| a.id.cmp(&b.id)));
+        if results.len() > LIMIT_RESULTS {
+            results.select_nth_unstable_by(LIMIT_RESULTS, compare_hits);
+            results.truncate(LIMIT_RESULTS);
+        }
 
-        results.truncate(LIMIT_RESULTS);
+        results.sort_unstable_by(compare_hits);
 
         HitList(results)
     }

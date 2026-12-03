@@ -62,28 +62,21 @@ fn test_bonus_query_match() {
 }
 
 #[test]
-fn compute_returns_zero_for_empty_or_unmatched_queries() {
+fn compute_requires_a_contiguous_match_for_the_whole_query() {
     assert_eq!(compute("", "anything"), 0);
     assert_eq!(compute("rust", "wasm"), 0);
-    assert!(compute("rust", "rus") < compute("rust", "rust"));
+    assert_eq!(compute("rust", "rus"), 0);
+    assert_eq!(compute("太郎", "太陽"), 0);
+    assert!(compute("rust", "rust") > 0);
 }
 
 #[test]
-fn compute_scores_matching_subsequences_and_consecutive_matches() {
-    let consecutive = compute("rust", "rust");
-    let subsequence = compute(
-        "rust",
-        "r--------------------u--------------------s--------------------t",
-    );
-
-    assert!(consecutive > 0);
-    assert!(consecutive > subsequence);
+fn compute_matches_case_insensitively() {
+    assert!(compute("rust", "Rust") > 0);
 }
 
 #[test]
-fn compute_rewards_consecutive_multibyte_matches() {
-    let consecutive = compute("猫猫", "猫猫");
-    let separated = compute("猫猫", "猫犬猫");
-
-    assert!(consecutive > separated);
+fn compute_requires_contiguous_multibyte_matches() {
+    assert!(compute("猫猫", "猫猫") > 0);
+    assert_eq!(compute("猫猫", "猫犬猫"), 0);
 }
