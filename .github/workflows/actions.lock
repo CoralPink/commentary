@@ -19,7 +19,7 @@ workflows:
     '.github/workflows/tests.yml':
         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'browser-actions/setup-chrome@v2.2.0'
         - 'browser-actions/setup-firefox@v1.7.2'
@@ -58,11 +58,6 @@ dependencies:
         commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
         owner_id: 44036562
         repo_id: 192626254
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
-        owner_id: 44036562
-        repo_id: 189476904
     'actions/setup-node@v7.2.0':
         ref: 'v7.2.0'
         commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
