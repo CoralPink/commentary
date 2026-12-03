@@ -1,7 +1,6 @@
 [package]
 name = "mdbook-footnote"
-version = "2.2.1"
-authors = ["David Drysdale <dmd@lurklurk.org>", "CoralPink"]
+version = "2.2.2"
 edition = "2024"
 rust-version = "1.100"
 license = "Apache-2.0"
