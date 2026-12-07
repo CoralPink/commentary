@@ -13,7 +13,7 @@ workflows:
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'actions/upload-pages-artifact@v5.0.0'
-        - 'astral-sh/setup-uv@v10.4.1'
+        - 'astral-sh/setup-uv@v10.4.2'
         - 'dorny/paths-filter@v4.0.3'
         - 'taiki-e/install-action@v2.90.11'
     '.github/workflows/tests.yml':
@@ -80,9 +80,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'astral-sh/setup-uv@v10.4.1':
-        ref: 'v10.4.1'
-        commit: 'sha1-2a39bcff78b189a5800d31cfcf0205c7a3e8381e'
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
     'browser-actions/setup-chrome@v2.2.0':
