@@ -319,7 +319,7 @@ jobs:
         if: steps.cache-woff2.outputs.cache-hit != 'true'
         uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.13"
+          version: latest-known
           enable-cache: "false"
           require-checksums: true
 
