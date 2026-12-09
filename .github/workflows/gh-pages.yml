@@ -142,7 +142,7 @@ jobs:
           cache-shared-key: ${{ env.WASM_SHARED_KEY }}
 
       - name: Install Wasm Bindgen
-        uses: taiki-e/install-action@v2.90.11
+        uses: taiki-e/install-action@v2.90.17
         with:
           tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
 
@@ -404,7 +404,7 @@ jobs:
             rs/mdbook-footnote -> target
 
       - name: Install Mdbook
-        uses: taiki-e/install-action@v2.90.11
+        uses: taiki-e/install-action@v2.90.17
         with:
           tool: |
             mdbook@${{ env.MDBOOK_VERSION }}
