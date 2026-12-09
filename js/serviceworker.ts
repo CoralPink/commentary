@@ -1,6 +1,6 @@
 declare const self: ServiceWorkerGlobalScope;
 
-export const CACHE_VERSION = 'v11.22.1';
+export const CACHE_VERSION = 'v11.23.0';
 export const CACHE_URL = '/commentary/';
 
 const FALLBACK_IMAGE = 'favicon.png';
@@ -23,7 +23,7 @@ const installList = [
   'woff2/OpenSans-Italic.woff2',
   'woff2/FiraCode-VF.woff2',
 
-  'wasm_book_bg.wasm',
+  'search_core_bg.wasm',
 ] as const;
 
 // Do not cache the specified destination

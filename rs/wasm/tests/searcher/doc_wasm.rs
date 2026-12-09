@@ -22,9 +22,9 @@ fn converts_object_map_to_documents_and_computes_lowercase_fields() {
     let parsed = DocObject::vec_from_js(docs.into()).unwrap();
 
     assert_eq!(parsed.len(), 1);
-    assert_eq!(parsed[0].id(), "7");
-    assert_eq!(parsed[0].body_lower(), "rust search");
-    assert_eq!(parsed[0].breadcrumbs_lower(), "guide » rust");
+    assert_eq!(parsed[0].id, "7");
+    assert_eq!(parsed[0].body_lower, "rust search");
+    assert_eq!(parsed[0].breadcrumbs_lower, "guide » rust");
 }
 
 #[wasm_bindgen_test]

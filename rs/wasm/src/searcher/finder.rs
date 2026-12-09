@@ -6,10 +6,10 @@
 ///
 use crate::searcher::constants::*;
 use crate::searcher::doc::DocObject;
-use crate::searcher::hit_list::HitScorer;
+use crate::searcher::hits::HitScorer;
 use crate::searcher::html_builder::HtmlBuilder;
 
-use serde_wasm_bindgen::from_value;
+use js_sys::Array;
 use std::cell::RefCell;
 use wasm_bindgen::prelude::*;
 
@@ -27,7 +27,18 @@ impl Finder {
     pub fn new(root_path: &str, doc_urls: JsValue, docs: JsValue) -> Result<Finder, JsValue> {
         Ok(Self {
             root_path: root_path.to_string(),
-            url_table: from_value(doc_urls).map_err(|_| "Failed to convert doc_urls")?,
+            url_table: {
+                if !Array::is_array(&doc_urls) {
+                    return Err(JsValue::from_str("Failed to convert doc_urls"));
+                }
+                Array::from(&doc_urls)
+                    .iter()
+                    .map(|url| {
+                        url.as_string()
+                            .ok_or_else(|| JsValue::from_str("Failed to convert doc_urls"))
+                    })
+                    .collect::<Result<Vec<_>, _>>()?
+            },
             store_doc: DocObject::vec_from_js(docs)?,
             html_builder: RefCell::new(HtmlBuilder::new_for_results(LIMIT_RESULTS)),
         })

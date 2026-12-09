@@ -1,26 +1,19 @@
 use bumpalo::Bump;
 use bumpalo::collections::Vec as BumpVec;
-use serde::{Deserialize, Serialize};
-use serde_wasm_bindgen::to_value;
+use js_sys::{Array, Object, Reflect};
 use unicode_segmentation::UnicodeSegmentation;
 use wasm_bindgen::prelude::*;
+
+const HAD_MATCH_PROPERTY: &str = "hadMatch";
 
 /// Approximate number of bytes per result range when reserving range storage.
 const RANGE_INDEX_ROUGH_GUIDE: usize = 64;
 
-#[derive(Serialize, Deserialize)]
 struct Utf16Range {
     start: usize,
     end: usize,
     #[cfg(test)]
     matched: String,
-}
-
-#[derive(Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct MatchResult {
-    index: Vec<Utf16Range>,
-    had_match: bool,
 }
 
 fn create_index_map(text: &str) -> Vec<usize> {
@@ -89,7 +82,9 @@ where
         };
 
         let p = cursor + rel;
+
         cursor = p + sentence.len();
+
         let start = to_utf16(p);
         let end = to_utf16(cursor);
 
@@ -151,6 +146,7 @@ fn validate_input(term: &str, text: &str) -> Result<(), JsValue> {
     if text.is_empty() {
         return Err(JsValue::from_str("mark: text must not be empty"));
     }
+
     Ok(())
 }
 
@@ -162,10 +158,28 @@ where
 
     let terms: Vec<String> = term.split_whitespace().map(|t| t.to_lowercase()).collect();
 
-    let index = matcher(&terms, text);
-    let had_match = !index.is_empty();
+    let result = Object::new();
+    let ranges = Array::new();
 
-    to_value(&MatchResult { index, had_match }).map_err(|e| JsValue::from_str(&e.to_string()))
+    for range in matcher(&terms, text) {
+        let item = Object::new();
+        Reflect::set(
+            &item,
+            &JsValue::from_str("start"),
+            &JsValue::from_f64(range.start as f64),
+        )?;
+        Reflect::set(&item, &JsValue::from_str("end"), &JsValue::from_f64(range.end as f64))?;
+        ranges.push(item.as_ref());
+    }
+
+    Reflect::set(&result, &JsValue::from_str("index"), ranges.as_ref())?;
+    Reflect::set(
+        &result,
+        &JsValue::from_str(HAD_MATCH_PROPERTY),
+        &JsValue::from_bool(ranges.length() != 0),
+    )?;
+
+    Ok(result.into())
 }
 
 // NOTE: Not currently in use

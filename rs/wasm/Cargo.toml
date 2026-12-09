@@ -1,6 +1,6 @@
 [package]
-name = "wasm-book"
-version = "2.2.0"
+name = "search-core"
+version = "3.0.0"
 edition = "2024"
 rust-version = "1.100"
 description = "This is the WebAssembly code used on this site."
@@ -22,13 +22,10 @@ panic = "abort"
 
 [dependencies]
 bumpalo = { version = "=3.20.4", features = ["collections"] }
-getset = "=0.1.7"
 js-sys = "=0.3.107"
 macros = { path = "macros", optional = true }
 memchr = { version = "=2.8.4", default-features = false }
 percent-encoding = "=2.3.2"
-serde = { version = "=1.0.230", features = ["derive"] }
-serde-wasm-bindgen = "=0.6.5"
 unicode-segmentation = "=1.14.0"
 wasm-bindgen = "=0.2.130"
 

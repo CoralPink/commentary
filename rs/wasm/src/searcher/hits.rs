@@ -2,8 +2,6 @@ use crate::searcher::algo::score;
 use crate::searcher::constants::*;
 use crate::searcher::doc::DocObject;
 
-use getset::Getters;
-
 /// Character used to split header breadcrumbs
 const SCORE_HEADER_PARSE: char = '»';
 
@@ -43,13 +41,11 @@ fn get_body_score(term: &str, body: &str) -> usize {
 
 /// Represents a single search result with its relevance score.
 /// Contains a reference to the matched document and its parsed ID.
-#[derive(Getters)]
 pub struct Hit<'a> {
     pub score: usize,
     pub id: usize,
 
-    #[get = "pub"]
-    doc: &'a DocObject,
+    pub(super) doc: &'a DocObject,
 }
 
 fn compare_hits(a: &Hit<'_>, b: &Hit<'_>) -> std::cmp::Ordering {
@@ -73,10 +69,6 @@ pub struct HitScorer<'a> {
     first_chars: Vec<char>,
 }
 
-#[cfg(test)]
-#[path = "../../tests/searcher/hit_list.rs"]
-mod tests;
-
 impl<'a> HitScorer<'a> {
     pub fn new(terms: &'a [String]) -> Self {
         let first_chars = terms.iter().filter_map(|t| t.chars().next()).collect();
@@ -88,8 +80,8 @@ impl<'a> HitScorer<'a> {
         let mut score = 0;
 
         for token in self.terms.iter().map(|s| s.as_str()) {
-            let header_score = get_header_score(token, doc.breadcrumbs());
-            let body_score = get_body_score(token, doc.body());
+            let header_score = get_header_score(token, &doc.breadcrumbs);
+            let body_score = get_body_score(token, &doc.body);
 
             if header_score == 0 && body_score == 0 {
                 return None;
@@ -108,8 +100,8 @@ impl<'a> HitScorer<'a> {
         let mut results = Vec::with_capacity(LIMIT_RESULTS / self.terms.len().max(1));
 
         for doc in docs {
-            let body = doc.body_lower();
-            let crumbs = doc.breadcrumbs_lower();
+            let body = &doc.body_lower;
+            let crumbs = &doc.breadcrumbs_lower;
 
             if !self
                 .first_chars
@@ -126,7 +118,7 @@ impl<'a> HitScorer<'a> {
                 continue;
             }
 
-            if let Ok(id) = doc.id().parse::<usize>() {
+            if let Ok(id) = doc.id.parse::<usize>() {
                 results.push(Hit { doc, score, id });
             }
         }
@@ -141,3 +133,7 @@ impl<'a> HitScorer<'a> {
         HitList(results)
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/searcher/hits.rs"]
+mod tests;

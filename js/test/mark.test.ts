@@ -62,7 +62,7 @@ const flushPromises = async (): Promise<void> => {
 
 describe('mark', () => {
   let mark: typeof import('@/mark.ts');
-  let wasmMocks: typeof import('./mocks/wasm_book.ts');
+  let wasmMocks: typeof import('./mocks/search_core.ts');
   let locationDescriptor: PropertyDescriptor | undefined;
 
   beforeEach(async () => {
@@ -79,7 +79,7 @@ describe('mark', () => {
       value: testLocation,
     });
 
-    wasmMocks = await import('./mocks/wasm_book.ts');
+    wasmMocks = await import('./mocks/search_core.ts');
 
     wasmMocks.mockInitWasm.mockReset();
     wasmMocks.mockInitWasm.mockResolvedValue(undefined);

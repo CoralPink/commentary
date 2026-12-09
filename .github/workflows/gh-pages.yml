@@ -152,7 +152,7 @@ jobs:
           cargo build --release --locked --target wasm32-unknown-unknown
 
           wasm-bindgen \
-            ./target/wasm32-unknown-unknown/release/wasm_book.wasm \
+            ./target/wasm32-unknown-unknown/release/search_core.wasm \
             --target web \
             --out-dir pkg
 
@@ -168,7 +168,7 @@ jobs:
       - name: Optimize Wasm
         working-directory: rs/wasm
         run: |
-          wasm-opt ./pkg/wasm_book_bg.wasm \
+          wasm-opt ./pkg/search_core_bg.wasm \
             -O \
             --enable-simd \
             --enable-nontrapping-float-to-int \
@@ -176,14 +176,14 @@ jobs:
             --strip-debug \
             --strip-producers \
             --strip-dwarf \
-            -o ./pkg/wasm_book_bg.opt.wasm
+            -o ./pkg/search_core_bg.opt.wasm
 
-          mv ./pkg/wasm_book_bg.opt.wasm ./pkg/wasm_book_bg.wasm
+          mv ./pkg/search_core_bg.opt.wasm ./pkg/search_core_bg.wasm
 
       - name: Verify Wasm SIMD
         working-directory: rs/wasm
         run: |
-          if wasm-dis ./pkg/wasm_book_bg.wasm | grep -Eq 'v128\.|[if][0-9]+x[0-9]+\.'; then
+          if wasm-dis ./pkg/search_core_bg.wasm | grep -Eq 'v128\.|[if][0-9]+x[0-9]+\.'; then
             echo "Wasm SIMD instructions found."
           else
             echo "::error::No Wasm SIMD instructions found."
@@ -220,8 +220,8 @@ jobs:
 
       - name: Copy Wasm Bindings
         run: |
-          cp pkg/wasm_book.js js
-          cp pkg/wasm_book.d.ts js
+          cp pkg/search_core.js js
+          cp pkg/search_core.d.ts js
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
@@ -392,7 +392,7 @@ jobs:
 
       - name: Copy Files
         run: |
-          cp artifacts/wasm-book/wasm_book_bg.wasm src
+          cp artifacts/wasm-book/search_core_bg.wasm src
           cp artifacts/build-js/* src
           cp -r artifacts/woff2 src
           cp -r artifacts/css src

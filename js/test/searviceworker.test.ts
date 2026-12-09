@@ -127,7 +127,7 @@ describe('serviceworker', () => {
     expect(mocks.cacheOpen).toHaveBeenCalledWith(CACHE_VERSION);
     expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);
     expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}initialize.js`);
-    expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}wasm_book_bg.wasm`);
+    expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}search_core_bg.wasm`);
   });
 
   it('claims clients, enables navigation preload, and deletes old versioned caches', async () => {

@@ -1,11 +1,11 @@
 use super::*;
 use crate::searcher::doc::DocObject;
-use crate::searcher::hit_list::HitScorer;
+use crate::searcher::hits::HitScorer;
 
 fn render(body: &str, terms: &[String]) -> String {
     let doc = DocObject::dummy("999", body, "dam » my");
     let mut builder = HtmlBuilder::new_for_results(terms.len());
-    builder.write_highlighted_excerpt(doc.body(), terms);
+    builder.write_highlighted_excerpt(&doc.body, terms);
 
     String::from_utf8_lossy(&builder.buf).to_string()
 }

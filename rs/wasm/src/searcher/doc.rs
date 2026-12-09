@@ -1,26 +1,14 @@
 use crate::searcher::js_util::*;
 
-use getset::Getters;
-use serde::Deserialize;
-use serde_wasm_bindgen::from_value;
+use js_sys::Reflect;
 use wasm_bindgen::JsValue;
 
-#[derive(Deserialize, Getters)]
 pub struct DocObject {
-    #[get = "pub"]
-    id: String,
-    #[get = "pub"]
-    body: String,
-    #[get = "pub"]
-    breadcrumbs: String,
-
-    #[serde(skip)]
-    #[get = "pub"]
-    body_lower: String,
-
-    #[serde(skip)]
-    #[get = "pub"]
-    breadcrumbs_lower: String,
+    pub(super) id: String,
+    pub(super) body: String,
+    pub(super) breadcrumbs: String,
+    pub(super) body_lower: String,
+    pub(super) breadcrumbs_lower: String,
 }
 
 impl DocObject {
@@ -34,7 +22,21 @@ impl DocObject {
     pub fn vec_from_js(docs: JsValue) -> Result<Vec<Self>, JsValue> {
         convert_js_map_to_vec(docs)?
             .into_iter()
-            .map(|jsv| from_value::<Self>(jsv).map(Self::initialize).map_err(JsValue::from))
+            .map(|jsv| {
+                let get_string = |key: &str| -> Result<String, JsValue> {
+                    Reflect::get(&jsv, &JsValue::from_str(key))?
+                        .as_string()
+                        .ok_or_else(|| JsValue::from_str(&format!("Document field '{key}' must be a string")))
+                };
+                Ok(Self {
+                    id: get_string("id")?,
+                    body: get_string("body")?,
+                    breadcrumbs: get_string("breadcrumbs")?,
+                    body_lower: String::new(),
+                    breadcrumbs_lower: String::new(),
+                }
+                .initialize())
+            })
             .collect()
     }
 

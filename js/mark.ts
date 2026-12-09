@@ -1,5 +1,5 @@
 import { isSearchPopoverOpen } from './searchHelper.ts';
-import initWasm, { get_match_sentences } from './wasm_book.js';
+import initWasm, { get_match_sentences } from './search_core.js';
 
 import { createAbortScope } from './utils/abort-scope.ts';
 import { getCurrentCycle, isCurrentCycle } from './utils/pulse.ts';

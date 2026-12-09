@@ -1,6 +1,5 @@
 use super::super::*;
 use js_sys::{Object, Reflect};
-use serde_wasm_bindgen::to_value;
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
 
@@ -31,9 +30,10 @@ fn unpack(result: Box<[u8]>) -> (String, String) {
 }
 
 fn make_finder() -> Finder {
-    let doc_urls = to_value(&["guide.html#intro"]).unwrap();
+    let doc_urls = js_sys::Array::new();
+    doc_urls.push(&JsValue::from_str("guide.html#intro"));
     let docs = make_doc_map("0", "rust & <unsafe>", "Manual <Root>");
-    Finder::new("/root/", doc_urls, docs.into()).unwrap()
+    Finder::new("/root/", doc_urls.into(), docs.into()).unwrap()
 }
 
 #[wasm_bindgen_test]
@@ -43,7 +43,7 @@ fn constructor_rejects_invalid_url_tables_and_document_maps() {
         .unwrap();
     assert!(invalid_urls.as_string().unwrap().contains("Failed to convert doc_urls"));
 
-    let invalid_docs = Finder::new("/", to_value(&Vec::<String>::new()).unwrap(), JsValue::NULL)
+    let invalid_docs = Finder::new("/", js_sys::Array::new().into(), JsValue::NULL)
         .err()
         .unwrap();
     assert!(
@@ -68,7 +68,7 @@ fn short_queries_return_the_initial_prompt_and_empty_html() {
 #[wasm_bindgen_test]
 fn one_full_width_character_is_a_search_query() {
     let docs = Object::new();
-    let finder = Finder::new("/", to_value(&Vec::<String>::new()).unwrap(), docs.into()).unwrap();
+    let finder = Finder::new("/", js_sys::Array::new().into(), docs.into()).unwrap();
 
     let (header, html) = unpack(finder.search("猫"));
     assert_eq!(header, "0 search results for : 猫");
@@ -97,8 +97,11 @@ fn search_requires_contiguous_terms_but_ignores_order_between_terms() {
         Reflect::set(&docs, &JsValue::from_str(id), doc.as_ref()).unwrap();
     }
 
-    let urls = to_value(&["solar.html", "reverse.html", "exact.html"]).unwrap();
-    let finder = Finder::new("/root/", urls, docs.into()).unwrap();
+    let urls = js_sys::Array::new();
+    for url in ["solar.html", "reverse.html", "exact.html"] {
+        urls.push(&JsValue::from_str(url));
+    }
+    let finder = Finder::new("/root/", urls.into(), docs.into()).unwrap();
 
     let (contiguous_header, contiguous_html) = unpack(finder.search("太郎"));
     assert_eq!(contiguous_header, "1 search results for : 太郎");
@@ -127,8 +130,9 @@ fn subsequent_searches_clear_previous_result_html() {
 fn only_the_first_eight_terms_are_used_for_marking() {
     let body = "rust alpha bravo charlie delta echo foxtrot golf hotel";
     let docs = make_doc_map("0", body, "Guide");
-    let urls = to_value(&["guide.html"]).unwrap();
-    let finder = Finder::new("/", urls, docs.into()).unwrap();
+    let urls = js_sys::Array::new();
+    urls.push(&JsValue::from_str("guide.html"));
+    let finder = Finder::new("/", urls.into(), docs.into()).unwrap();
     let query = "rust alpha bravo charlie delta echo foxtrot golf hotel";
 
     let (header, html) = unpack(finder.search(query));

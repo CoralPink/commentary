@@ -3,7 +3,7 @@ mod constants;
 mod doc;
 mod excerpt;
 mod finder;
-mod hit_list;
+mod hits;
 mod html_builder;
 mod js_util;
 mod matching;

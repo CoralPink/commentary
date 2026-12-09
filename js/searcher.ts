@@ -7,7 +7,7 @@ import { fetchAndDecompress } from './utils/fetch.ts';
 import { listenToInputEvents } from './utils/input.ts';
 import toast from './utils/toast.ts';
 
-import initWasm, { Finder } from './wasm_book.js';
+import initWasm, { Finder } from './search_core.js';
 
 const FILE_STYLE_SEARCH = 'css/search.css';
 const FILE_INDEX = 'searchindex.json';
