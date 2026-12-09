@@ -67,7 +67,7 @@ jobs:
           install-chromedriver: true
 
       - name: Install wasm-bindgen CLI and test runner
-        uses: taiki-e/install-action@v2.90.11
+        uses: taiki-e/install-action@v2.90.17
         with:
           tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
 
@@ -112,7 +112,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Install wasm-bindgen CLI and test runner
-        uses: taiki-e/install-action@v2.90.11
+        uses: taiki-e/install-action@v2.90.17
         with:
           tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
 
