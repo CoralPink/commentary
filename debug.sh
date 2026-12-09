@@ -65,7 +65,7 @@ popd
 #rm highlight.css
 #rm highlight.js
 #rm mark.min.js
-#rm search_core.js
+#rm searcher.js
 #rm searchindex.js
 #rm searchindex.json
 #rm toc.html
