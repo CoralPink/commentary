@@ -5,11 +5,11 @@ pushd rs/wasm
 cargo build --release --target wasm32-unknown-unknown
 
 wasm-bindgen \
-  ./target/wasm32-unknown-unknown/release/wasm_book.wasm \
+  ./target/wasm32-unknown-unknown/release/search_core.wasm \
   --target web \
   --out-dir pkg
 
-wasm-opt ./pkg/wasm_book_bg.wasm \
+wasm-opt ./pkg/search_core_bg.wasm \
   -O \
   --enable-simd \
   --enable-nontrapping-float-to-int \
@@ -17,13 +17,13 @@ wasm-opt ./pkg/wasm_book_bg.wasm \
   --strip-debug \
   --strip-producers \
   --strip-dwarf \
-  -o ./pkg/wasm_book_bg.opt.wasm
+  -o ./pkg/search_core_bg.opt.wasm
 
-mv ./pkg/wasm_book_bg.opt.wasm ./pkg/wasm_book_bg.wasm
+mv ./pkg/search_core_bg.opt.wasm ./pkg/search_core_bg.wasm
 
-cp pkg/wasm_book.js ../../js
-cp pkg/wasm_book.d.ts ../../js
-cp pkg/wasm_book_bg.wasm ../../src
+cp pkg/search_core.js ../../js
+cp pkg/search_core.d.ts ../../js
+cp pkg/search_core_bg.wasm ../../src
 
 popd
 
@@ -65,7 +65,7 @@ popd
 #rm highlight.css
 #rm highlight.js
 #rm mark.min.js
-#rm searcher.js
+#rm search_core.js
 #rm searchindex.js
 #rm searchindex.json
 #rm toc.html

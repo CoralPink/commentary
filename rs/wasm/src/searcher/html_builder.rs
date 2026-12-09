@@ -1,5 +1,5 @@
 use crate::searcher::excerpt::{compute_window_from_ranges, get_hitranges};
-use crate::searcher::hit_list::{Hit, HitList};
+use crate::searcher::hits::{Hit, HitList};
 
 use core::fmt::NumBuffer;
 use memchr::{memchr2, memchr3};
@@ -210,7 +210,7 @@ impl HtmlBuilder {
     }
 
     fn search_result(&mut self, hit: &SearchHit) {
-        let doc = hit.el.doc();
+        let doc = hit.el.doc;
 
         self.open("div");
 
@@ -227,14 +227,14 @@ impl HtmlBuilder {
         self.buf.push(b'"');
 
         self.buf.extend_from_slice(b" data-label=\"");
-        self.safe_text(doc.breadcrumbs());
+        self.safe_text(&doc.breadcrumbs);
         self.buf.push(b'"');
 
         self.attr_num("data-score", hit.el.score);
 
         self.close_open();
 
-        self.write_highlighted_excerpt(doc.body(), hit.normalized_terms);
+        self.write_highlighted_excerpt(&doc.body, hit.normalized_terms);
 
         self.end("div");
     }

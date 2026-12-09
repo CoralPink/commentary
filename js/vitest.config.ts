@@ -12,7 +12,7 @@ export default defineConfig({
   },
   test: {
     alias: {
-      './wasm_book.js': fileURLToPath(new URL('./test/mocks/wasm_book.ts', import.meta.url)),
+      './search_core.js': fileURLToPath(new URL('./test/mocks/search_core.ts', import.meta.url)),
     },
     environment: 'happy-dom',
     environmentOptions: {

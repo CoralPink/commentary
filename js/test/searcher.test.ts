@@ -3,7 +3,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { startupSearch } from '@/searcher.ts';
 
-import { mockFinderConstruct, mockFinderSearch, mockInitWasm } from './mocks/wasm_book.ts';
+import { mockFinderConstruct, mockFinderSearch, mockInitWasm } from './mocks/search_core.ts';
 
 const mocks = vi.hoisted(() => ({
   popoverOpen: false,
