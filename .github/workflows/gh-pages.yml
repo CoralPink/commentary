@@ -124,7 +124,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     env:
       # renovate: datasource=github-releases depName=WebAssembly/binaryen versioning=loose extractVersion=^version_(?<version>\d+(?:\.[a-z])?)$
-      BINARYEN_VERSION: "133"
+      BINARYEN_VERSION: "134.a"
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7.0.1
