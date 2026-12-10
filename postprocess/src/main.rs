@@ -1,4 +1,5 @@
 mod content;
+mod dom;
 mod html;
 mod json;
 mod pagelist;

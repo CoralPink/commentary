@@ -1,13 +1,8 @@
-use crate::AnyResult;
-
-use kuchiki::NodeRef;
 use minify_html::Cfg;
+use scraper::Html;
 
-pub fn serialize(document: &NodeRef) -> AnyResult<String> {
-    let mut bytes = Vec::new();
-    document.serialize(&mut bytes)?;
-
-    Ok(String::from_utf8(bytes)?)
+pub fn serialize(document: &Html) -> String {
+    document.html()
 }
 
 pub fn minify(html: &str) -> Vec<u8> {

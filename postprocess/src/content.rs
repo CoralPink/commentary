@@ -1,9 +1,9 @@
 use crate::{
-    AnyResult, HTML_TOC,
+    AnyResult, HTML_TOC, dom,
     html::{minify, serialize},
 };
-
-use kuchiki::{NodeRef, traits::*};
+use ego_tree::NodeId;
+use scraper::{Html, Selector};
 use std::{
     fs,
     path::{Path, PathBuf},
@@ -27,35 +27,34 @@ pub fn process(root: &Path, site_url: &Url) -> AnyResult<()> {
             continue;
         }
         let input = fs::read_to_string(&path)?;
-        let document = kuchiki::parse_html().one(input);
+        let mut document = Html::parse_document(&input);
 
-        highlight_code(&document, &syntaxes)?;
+        highlight_code(&mut document, &syntaxes)?;
 
-        for node in document
-            .select("a[href]")
-            .map_err(|_| "invalid link selector")?
-        {
-            let mut attrs = node.attributes.borrow_mut();
-            let href = attrs.get("href").unwrap_or_default();
-
-            if let Ok(url) = site_url.join(href)
+        let links: Vec<_> = document
+            .select(&Selector::parse("a[href]").expect("valid selector"))
+            .map(|anchor| anchor.id())
+            .collect();
+        for id in links {
+            if let Some(href) = dom::attribute(&document, id, "href")
+                && let Ok(url) = site_url.join(&href)
                 && url.origin() != site_url.origin()
             {
-                attrs.insert("target", "_blank".to_owned());
-                attrs.insert("rel", "noopener".to_owned());
+                dom::set_attribute(&mut document, id, "target", "_blank");
+                dom::set_attribute(&mut document, id, "rel", "noopener");
             }
         }
 
-        for node in document
-            .select("video")
-            .map_err(|_| "invalid video selector")?
-        {
-            let mut attrs = node.attributes.borrow_mut();
-            attrs.insert("preload", "none".to_owned());
-            attrs.insert("controls", "".to_owned());
+        let videos: Vec<_> = document
+            .select(&Selector::parse("video").expect("valid selector"))
+            .map(|video| video.id())
+            .collect();
+        for id in videos {
+            dom::set_attribute(&mut document, id, "preload", "none");
+            dom::set_attribute(&mut document, id, "controls", "");
         }
 
-        let html = serialize(&document)?;
+        let html = serialize(&document);
         fs::write(path, minify(&html))?;
     }
     Ok(())
@@ -75,35 +74,29 @@ fn collect_html(dir: &Path, files: &mut Vec<PathBuf>) -> AnyResult<()> {
     Ok(())
 }
 
-fn highlight_code(document: &NodeRef, syntaxes: &SyntaxSet) -> AnyResult<()> {
+fn highlight_code(document: &mut Html, syntaxes: &SyntaxSet) -> AnyResult<()> {
     let blocks: Vec<_> = document
-        .select("pre code")
-        .map_err(|_| "invalid code selector")?
-        .collect();
+        .select(&Selector::parse("pre code").expect("valid selector"))
+        .map(|code| {
+            let pre = code.parent().ok_or("code block has no pre element")?;
+            let classes = code.value().attr("class").unwrap_or_default().to_owned();
+            let language = classes
+                .split_whitespace()
+                .find_map(|class| class.strip_prefix("language-"))
+                .ok_or("Code block has no language class")?
+                .to_owned();
+            Ok::<_, Box<dyn std::error::Error>>((
+                code.id(),
+                pre.id(),
+                language,
+                code.text().collect::<String>(),
+            ))
+        })
+        .collect::<Result<_, _>>()?;
 
-    for (index, code) in blocks.into_iter().enumerate() {
-        let pre = code
-            .as_node()
-            .parent()
-            .ok_or("code element has no parent")?;
-
-        let classes = code
-            .attributes
-            .borrow()
-            .get("class")
-            .unwrap_or_default()
-            .to_owned();
-
-        let language = classes
-            .split_whitespace()
-            .find_map(|c| c.strip_prefix("language-"))
-            .ok_or("Code block has no language class")?;
-
-        let source = code.text_contents();
-
-        let syntax = match language {
-            "txt" => syntaxes.find_syntax_plain_text(),
-            "vim" => syntaxes.find_syntax_plain_text(), // It was supported in `highlight.js`, but it is not supported in `syntect`.
+    for (index, (code_id, pre_id, language, source)) in blocks.into_iter().enumerate() {
+        let syntax = match language.as_str() {
+            "txt" | "vim" => syntaxes.find_syntax_plain_text(), // Vim is not supported by syntect.
             lang => syntaxes
                 .find_syntax_by_token(lang)
                 .ok_or_else(|| format!("unsupported code language: {lang}"))?,
@@ -119,54 +112,44 @@ fn highlight_code(document: &NodeRef, syntaxes: &SyntaxSet) -> AnyResult<()> {
         }
         let highlighted = html_generator.finalize();
 
-        let fragment =
-            kuchiki::parse_html().one(format!("<html><body>{highlighted}</body></html>"));
-        compact_syntect_spans(&fragment)?;
+        let mut fragment = Html::parse_fragment(&highlighted);
+        compact_syntect_spans(&mut fragment)?;
 
-        for child in code.as_node().children().collect::<Vec<_>>() {
-            child.detach();
-        }
-
-        if let Ok(body) = fragment.select_first("body") {
-            for child in body.as_node().children().collect::<Vec<_>>() {
-                code.as_node().append(child);
+        let old_children: Vec<_> = document
+            .tree
+            .get(code_id)
+            .into_iter()
+            .flat_map(|node| node.children().map(|child| child.id()).collect::<Vec<_>>())
+            .collect();
+        for child in old_children {
+            if let Some(mut node) = document.tree.get_mut(child) {
+                node.detach();
             }
         }
+        dom::append_fragment(document, code_id, fragment);
 
-        code.attributes
-            .borrow_mut()
-            .insert("translate", "no".to_owned());
+        dom::set_attribute(document, code_id, "translate", "no");
 
         if source.chars().any(is_nerd_font_icon) {
-            let mut attrs = code.attributes.borrow_mut();
-            let mut class = attrs.get("class").unwrap_or_default().to_owned();
+            let mut class = dom::attribute(document, code_id, "class").unwrap_or_default();
             class.push_str(" needs-nerd-font");
-            attrs.insert("class", class);
+            dom::set_attribute(document, code_id, "class", &class);
         }
 
         let id = format!("code-{index:03}");
-        let wrapper_doc = kuchiki::parse_html().one(format!(
-            "<html><body><div class=\"code-block\" id=\"{id}\"></div></body></html>"
-        ));
-        let wrapper = wrapper_doc
-            .select_first("div.code-block")
-            .map_err(|_| "missing code block wrapper")?
-            .as_node()
-            .clone();
-
-        pre.insert_before(wrapper.clone());
-        pre.detach();
-
-        wrapper.append(pre);
+        let wrapper = document
+            .tree
+            .get_mut(pre_id)
+            .ok_or("missing pre element")?
+            .insert_before(dom::element("div", &[("class", "code-block"), ("id", &id)]))
+            .id();
+        document.tree.get_mut(wrapper).unwrap().append_id(pre_id);
 
         if language != "txt" {
-            let button_doc = kuchiki::parse_html().one(format!("<html><body><button type=\"button\" class=\"copy-button\" aria-label=\"Copy to Clipboard\" commandfor=\"{id}\" command=\"--copy\"><span class=\"icon-copy fa-icon\"></span><span class=\"copy-result\" role=\"status\"></span></button></body></html>"));
-            let button = button_doc
-                .select_first("button")
-                .map_err(|_| "missing copy button")?
-                .as_node()
-                .clone();
-            wrapper.append(button);
+            let button = Html::parse_fragment(&format!(
+                "<button type=\"button\" class=\"copy-button\" aria-label=\"Copy to Clipboard\" commandfor=\"{id}\" command=\"--copy\"><span class=\"icon-copy fa-icon\"></span><span class=\"copy-result\" role=\"status\"></span></button>"
+            ));
+            dom::append_fragment(document, wrapper, button);
         }
     }
     Ok(())
@@ -223,47 +206,48 @@ const SYNTECT_STYLE_CLASSES: &[&str] = &[
     "syntect-deleted",
 ];
 
-fn compact_syntect_spans(document: &NodeRef) -> AnyResult<()> {
-    let spans: Vec<_> = document
-        .select("span")
-        .map_err(|_| "invalid syntax span selector")?
-        .collect();
+fn compact_syntect_spans(document: &mut Html) -> AnyResult<()> {
+    let selector = Selector::parse("span").expect("valid selector");
+    let spans: Vec<NodeId> = document.select(&selector).map(|span| span.id()).collect();
 
-    for span in &spans {
-        let classes = span
-            .attributes
-            .borrow()
-            .get("class")
-            .unwrap_or_default()
-            .to_owned();
+    for id in &spans {
+        let classes = dom::attribute(document, *id, "class").unwrap_or_default();
         let scopes: Vec<_> = classes
             .split_whitespace()
             .filter_map(|class| class.strip_prefix("syntect-"))
             .collect();
         let style_class = syntect_style_class(&scopes);
 
-        let mut attrs = span.attributes.borrow_mut();
         if let Some(class) = style_class {
-            attrs.insert("class", class.to_owned());
+            dom::set_attribute(document, *id, "class", class);
         } else {
-            attrs.remove("class");
+            dom::remove_attribute(document, *id, "class");
         }
     }
 
-    for span in spans.into_iter().rev() {
-        let node = span.as_node();
-        let class = span.attributes.borrow().get("class").map(str::to_owned);
-        let parent_class = node.parent().and_then(|parent| {
-            parent
-                .as_element()
-                .and_then(|element| element.attributes.borrow().get("class").map(str::to_owned))
-        });
+    for id in spans.into_iter().rev() {
+        let class = dom::attribute(document, id, "class");
+        let parent_id = document
+            .tree
+            .get(id)
+            .and_then(|node| node.parent().map(|parent| parent.id()));
+        let parent_class = parent_id.and_then(|parent| dom::attribute(document, parent, "class"));
 
         if class.is_none() || class == parent_class {
-            for child in node.children().collect::<Vec<_>>() {
-                node.insert_before(child);
+            let children: Vec<NodeId> = document
+                .tree
+                .get(id)
+                .into_iter()
+                .flat_map(|node| node.children().map(|child| child.id()).collect::<Vec<_>>())
+                .collect();
+            for child in children {
+                if let Some(mut span) = document.tree.get_mut(id) {
+                    span.insert_id_before(child);
+                }
             }
-            node.detach();
+            if let Some(mut span) = document.tree.get_mut(id) {
+                span.detach();
+            }
         }
     }
 

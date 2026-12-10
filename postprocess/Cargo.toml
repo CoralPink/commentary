@@ -7,8 +7,10 @@ homepage = "https://github.com/CoralPink"
 repository = "https://github.com/CoralPink/commentary"
 
 [dependencies]
-kuchiki = "=0.8.1"
+ego-tree = "=0.11.1"
+html5ever = "=0.40.1"
 minify-html = "=0.18.1"
+scraper = "=0.29.0"
 serde_json = "=1.0.157"
 syntect = { version = "=5.3.0", default-features = false, features = ["default-fancy"] }
 url = "=2.5.9"
