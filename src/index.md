@@ -9,7 +9,7 @@
 ```admonish success title=""
 <picture>
   <source srcset="goal.jxl" type="image/jxl" />
-  <img src="jxl-not-supported.webp" width="662" height="540" alt="" />
+  <img src="jxl-not-supported.webp" width="662" height="540" alt="" fetchpriority="high" />
 </picture>
 
 <div style="text-align: right;font-style: italic;" >
