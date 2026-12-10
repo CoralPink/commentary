@@ -7,7 +7,11 @@ use std::{
     path::{Path, PathBuf},
     time::Instant,
 };
-use syntect::{highlighting::ThemeSet, html::highlighted_html_for_string, parsing::SyntaxSet};
+use syntect::{
+    html::{ClassStyle, ClassedHTMLGenerator},
+    parsing::SyntaxSet,
+    util::LinesWithEndings,
+};
 use url::Url;
 
 const CLR_RESET: &str = "\x1b[0m";
@@ -75,11 +79,6 @@ fn process_content(root: &Path, site_url: &Url) -> AnyResult<()> {
 
     collect_html(root, &mut files)?;
     let syntaxes = SyntaxSet::load_defaults_newlines();
-    let themes = ThemeSet::load_defaults();
-    let theme = themes
-        .themes
-        .get("base16-ocean.dark")
-        .ok_or("missing syntect theme")?;
 
     for path in files {
         if path.file_name().is_some_and(|name| name == HTML_TOC) {
@@ -88,7 +87,7 @@ fn process_content(root: &Path, site_url: &Url) -> AnyResult<()> {
         let input = fs::read_to_string(&path)?;
         let document = kuchiki::parse_html().one(input);
 
-        highlight_code(&document, &syntaxes, theme)?;
+        highlight_code(&document, &syntaxes)?;
 
         for node in document
             .select("a[href]")
@@ -132,11 +131,7 @@ fn collect_html(dir: &Path, files: &mut Vec<PathBuf>) -> AnyResult<()> {
     Ok(())
 }
 
-fn highlight_code(
-    document: &NodeRef,
-    syntaxes: &SyntaxSet,
-    theme: &syntect::highlighting::Theme,
-) -> AnyResult<()> {
+fn highlight_code(document: &NodeRef, syntaxes: &SyntaxSet) -> AnyResult<()> {
     let blocks: Vec<_> = document
         .select("pre code")
         .map_err(|_| "invalid code selector")?
@@ -164,27 +159,25 @@ fn highlight_code(
 
         let syntax = match language {
             "txt" => syntaxes.find_syntax_plain_text(),
-            "vim" => syntaxes.find_syntax_plain_text(), // It was supported in highlight.js, but it is not supported in syntect.
+            "vim" => syntaxes.find_syntax_plain_text(), // It was supported in `highlight.js`, but it is not supported in `syntect`.
             lang => syntaxes
                 .find_syntax_by_token(lang)
                 .ok_or_else(|| format!("unsupported code language: {lang}"))?,
         };
 
-        let highlighted = highlighted_html_for_string(&source, syntaxes, syntax, theme)?;
-        let highlighted = if highlighted.starts_with("<pre") {
-            highlighted
-                .find('>')
-                .map(|end| &highlighted[end + 1..])
-                .unwrap_or(&highlighted)
-        } else {
-            &highlighted
-        };
-
-        let highlighted = highlighted.strip_suffix("</pre>\n").unwrap_or(highlighted);
-        let highlighted = highlighted.strip_suffix("</pre>").unwrap_or(highlighted);
+        let mut html_generator = ClassedHTMLGenerator::new_with_class_style(
+            syntax,
+            syntaxes,
+            ClassStyle::SpacedPrefixed { prefix: "syntect-" },
+        );
+        for line in LinesWithEndings::from(&source) {
+            html_generator.parse_html_for_line_which_includes_newline(line)?;
+        }
+        let highlighted = html_generator.finalize();
 
         let fragment =
             kuchiki::parse_html().one(format!("<html><body>{highlighted}</body></html>"));
+        compact_syntect_spans(&fragment)?;
 
         for child in code.as_node().children().collect::<Vec<_>>() {
             child.detach();
@@ -233,6 +226,156 @@ fn highlight_code(
         }
     }
     Ok(())
+}
+
+const SYNTECT_STYLE_CLASSES: &[&str] = &[
+    "syntect-keyword",
+    "syntect-storage",
+    "syntect-support",
+    "syntect-library",
+    "syntect-type",
+    "syntect-constant",
+    "syntect-numeric",
+    "syntect-operator",
+    "syntect-punctuation",
+    "syntect-property",
+    "syntect-property-name",
+    "syntect-regexp",
+    "syntect-string",
+    "syntect-escape",
+    "syntect-substitution",
+    "syntect-interpolation",
+    "syntect-symbol",
+    "syntect-variable",
+    "syntect-language-variable",
+    "syntect-constant-variable",
+    "syntect-title",
+    "syntect-class",
+    "syntect-function",
+    "syntect-parameter",
+    "syntect-comment",
+    "syntect-documentation",
+    "syntect-meta",
+    "syntect-section",
+    "syntect-tag",
+    "syntect-name",
+    "syntect-attribute",
+    "syntect-attribute-value",
+    "syntect-bullet",
+    "syntect-code",
+    "syntect-emphasis",
+    "syntect-strong",
+    "syntect-formula",
+    "syntect-link",
+    "syntect-quote",
+    "syntect-selector-tag",
+    "syntect-selector-id",
+    "syntect-selector-class",
+    "syntect-selector-attribute",
+    "syntect-selector-pseudo",
+    "syntect-template-tag",
+    "syntect-template-variable",
+    "syntect-inserted",
+    "syntect-deleted",
+];
+
+fn compact_syntect_spans(document: &NodeRef) -> AnyResult<()> {
+    let spans: Vec<_> = document
+        .select("span")
+        .map_err(|_| "invalid syntax span selector")?
+        .collect();
+
+    for span in &spans {
+        let classes = span
+            .attributes
+            .borrow()
+            .get("class")
+            .unwrap_or_default()
+            .to_owned();
+        let scopes: Vec<_> = classes
+            .split_whitespace()
+            .filter_map(|class| class.strip_prefix("syntect-"))
+            .collect();
+        let style_class = syntect_style_class(&scopes);
+
+        let mut attrs = span.attributes.borrow_mut();
+        if let Some(class) = style_class {
+            attrs.insert("class", class.to_owned());
+        } else {
+            attrs.remove("class");
+        }
+    }
+
+    for span in spans.into_iter().rev() {
+        let node = span.as_node();
+        let class = span.attributes.borrow().get("class").map(str::to_owned);
+        let parent_class = node.parent().and_then(|parent| {
+            parent
+                .as_element()
+                .and_then(|element| element.attributes.borrow().get("class").map(str::to_owned))
+        });
+
+        if class.is_none() || class == parent_class {
+            for child in node.children().collect::<Vec<_>>() {
+                node.insert_before(child);
+            }
+            node.detach();
+        }
+    }
+
+    Ok(())
+}
+
+fn syntect_style_class(scopes: &[&str]) -> Option<&'static str> {
+    let mut candidates: Vec<&'static str> = scopes
+        .iter()
+        .filter_map(|scope| {
+            SYNTECT_STYLE_CLASSES
+                .iter()
+                .find(|class| class.strip_prefix("syntect-") == Some(*scope))
+                .copied()
+        })
+        .collect();
+
+    if scopes.contains(&"variable") && scopes.contains(&"language") {
+        candidates.push("syntect-language-variable");
+    }
+    if scopes.contains(&"variable") && scopes.contains(&"constant") {
+        candidates.push("syntect-constant-variable");
+    }
+    if scopes.contains(&"constant") && scopes.contains(&"numeric") {
+        candidates.push("syntect-numeric");
+    }
+    if scopes.contains(&"entity") && scopes.contains(&"name") && scopes.contains(&"class") {
+        candidates.push("syntect-class");
+    }
+    if scopes.contains(&"entity") && scopes.contains(&"name") && scopes.contains(&"function") {
+        candidates.push("syntect-function");
+    }
+    if scopes.contains(&"variable") && scopes.contains(&"parameter") {
+        candidates.push("syntect-parameter");
+    }
+    if scopes.contains(&"selector") && scopes.contains(&"tag") {
+        candidates.push("syntect-selector-tag");
+    }
+    if scopes.contains(&"selector") && scopes.contains(&"id") {
+        candidates.push("syntect-selector-id");
+    }
+    if scopes.contains(&"selector") && scopes.contains(&"class") {
+        candidates.push("syntect-selector-class");
+    }
+    if scopes.contains(&"selector") && scopes.contains(&"attribute") {
+        candidates.push("syntect-selector-attribute");
+    }
+    if scopes.contains(&"selector") && scopes.contains(&"pseudo") {
+        candidates.push("syntect-selector-pseudo");
+    }
+
+    SYNTECT_STYLE_CLASSES
+        .iter()
+        .rev()
+        .find(|class| candidates.contains(class))
+        .copied()
 }
 
 fn is_nerd_font_icon(c: char) -> bool {

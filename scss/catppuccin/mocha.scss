@@ -1,6 +1,6 @@
 @use "../utils" as utils;
 
-/* https://highlightjs.readthedocs.io/en/latest/css-classes-reference.html */
+/* https://www.sublimetext.com/docs/scope_naming.html */
 
 $active: (
   active-bg: #4b2900,
@@ -59,184 +59,184 @@ $popup: (
   @include utils.convert-hsl($popup, -16%);
 }
 
-.hljs-keyword {
+.syntect-keyword, .syntect-storage {
   color: #cba6f7;
 }
 
-.hljs-built_in {
+.syntect-support, .syntect-library {
   color: #f38ba8;
 }
 
-.hljs-type {
+.syntect-type {
   color: #f9e2af;
 }
 
-.hljs-literal {
+.syntect-constant {
   color: #fab387;
 }
 
-.hljs-number {
+.syntect-numeric {
   color: #fab387;
 }
 
-.hljs-operator {
+.syntect-operator {
   color: #89dceb;
 }
 
-.hljs-punctuation {
+.syntect-punctuation {
   color: #bac2de;
 }
 
-.hljs-property {
+.syntect-property, .syntect-property-name {
   color: #94e2d5;
 }
 
-.hljs-regexp {
+.syntect-regexp {
   color: #f5c2e7;
 }
 
-.hljs-string {
+.syntect-string {
   color: #a6e3a1;
 }
 
-.hljs-char.escape_ {
+.syntect-escape {
   color: #a6e3a1;
 }
 
-.hljs-subst {
+.syntect-substitution, .syntect-interpolation {
   color: #a6adc8;
 }
 
-.hljs-symbol {
+.syntect-symbol {
   color: #f2cdcd;
 }
 
-.hljs-variable {
+.syntect-variable {
   color: #cba6f7;
 }
 
-.hljs-variable.language_ {
+.syntect-language-variable {
   color: #cba6f7;
 }
 
-.hljs-variable.constant_ {
+.syntect-constant-variable {
   color: #fab387;
 }
 
-.hljs-title {
+.syntect-title, .syntect-function {
   color: #89b4fa;
 }
 
-.hljs-title.class_ {
+.syntect-class {
   color: #f9e2af;
 }
 
-.hljs-title.function_ {
+.syntect-function {
   color: #89b4fa;
 }
 
-.hljs-params {
+.syntect-parameter {
   color: #cdd6f4;
 }
 
-.hljs-comment {
+.syntect-comment {
   color: #9399b2;
 }
 
-.hljs-doctag {
+.syntect-documentation {
   color: #f38ba8;
 }
 
-.hljs-meta {
+.syntect-meta {
   color: #fab387;
 }
 
-.hljs-section {
+.syntect-section {
   color: #89b4fa;
 }
 
-.hljs-tag {
+.syntect-tag {
   color: #94e2d5;
 }
 
-.hljs-name {
+.syntect-name {
   color: #cba6f7;
 }
 
-.hljs-attr {
+.syntect-attribute {
   color: #89b4fa;
 }
 
-.hljs-attribute {
+.syntect-attribute-value {
   color: #a6e3a1;
 }
 
-.hljs-bullet {
+.syntect-bullet {
   color: #94e2d5;
 }
 
-.hljs-code {
+.syntect-code {
   color: #a6e3a1;
 }
 
-.hljs-emphasis {
+.syntect-emphasis {
   color: #f38ba8;
   font-style: italic;
 }
 
-.hljs-strong {
+.syntect-strong {
   color: #f38ba8;
   font-weight: bold;
 }
 
-.hljs-formula {
+.syntect-formula {
   color: #94e2d5;
 }
 
-.hljs-link {
+.syntect-link {
   color: #74c7ec;
   font-style: italic;
 }
 
-.hljs-quote {
+.syntect-quote {
   color: #a6e3a1;
   font-style: italic;
 }
 
-.hljs-selector-tag {
+.syntect-selector-tag {
   color: #f9e2af;
 }
 
-.hljs-selector-id {
+.syntect-selector-id {
   color: #89b4fa;
 }
 
-.hljs-selector-class {
+.syntect-selector-class {
   color: #94e2d5;
 }
 
-.hljs-selector-attr {
+.syntect-selector-attribute {
   color: #cba6f7;
 }
 
-.hljs-selector-pseudo {
+.syntect-selector-pseudo {
   color: #94e2d5;
 }
 
-.hljs-template-tag {
+.syntect-template-tag {
   color: #f2cdcd;
 }
 
-.hljs-template-variable {
+.syntect-template-variable {
   color: #f2cdcd;
 }
 
-.hljs-addition {
+.syntect-inserted {
   color: #a6e3a1;
   background: rgba(166, 227, 161, 0.15);
 }
 
-.hljs-deletion {
+.syntect-deleted {
   color: #f38ba8;
   background: rgba(243, 139, 168, 0.15);
 }
