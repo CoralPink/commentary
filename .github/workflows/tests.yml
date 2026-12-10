@@ -123,6 +123,40 @@ jobs:
           GECKODRIVER: geckodriver
         run: cargo test --target wasm32-unknown-unknown
 
+  test-wasm-safari:
+    name: Test Wasm Safari
+    runs-on: macos-15
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            rs/wasm
+
+      - name: Setup Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        with:
+          target: wasm32-unknown-unknown
+          cache-workspaces: rs/wasm
+          cache-shared-key: ${{ env.WASM_SHARED_KEY }}
+
+      - name: Enable Safari WebDriver
+        run: safaridriver --enable
+
+      - name: Install wasm-bindgen CLI and test runner
+        uses: taiki-e/install-action@v2.90.17
+        with:
+          tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
+
+      - name: Run browser tests
+        working-directory: rs/wasm
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+          SAFARIDRIVER: /usr/bin/safaridriver
+        run: cargo test --target wasm32-unknown-unknown
+
   test-js:
     name: Test JS
     runs-on: ubuntu-slim
