@@ -10,8 +10,6 @@ js/dist
 js/highlight.js
 js/search_core.js
 
-rs/mdbook-footnote/test/result.md
-
 css/*.css
 css/*.css.map
 

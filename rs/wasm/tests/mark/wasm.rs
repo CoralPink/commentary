@@ -8,8 +8,7 @@ wasm_bindgen_test_configure!(run_in_browser);
 #[wasm_bindgen_test]
 fn exported_api_returns_serialized_matching_sentences() {
     let text = "First sentence. Rust is great! Last sentence.";
-    let value = get_match_sentences("rust", text).unwrap();
-    let result = value;
+    let result = get_match_sentences("rust", text).unwrap();
     let had_match = Reflect::get(&result, &JsValue::from_str(HAD_MATCH_PROPERTY))
         .unwrap()
         .as_bool()
