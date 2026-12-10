@@ -124,8 +124,12 @@ jobs:
         run: cargo test --target wasm32-unknown-unknown
 
   test-wasm-safari:
-    name: Test Wasm Safari
-    runs-on: macos-15
+    name: Test Wasm Safari (${{ matrix.safari-channel }})
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        safari-channel: [stable, technology-preview]
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7.0.1
@@ -142,8 +146,17 @@ jobs:
           cache-workspaces: rs/wasm
           cache-shared-key: ${{ env.WASM_SHARED_KEY }}
 
+      - name: Install Safari Technology Preview
+        if: matrix.safari-channel == 'technology-preview'
+        run: brew install --cask safari-technology-preview
+
       - name: Enable Safari WebDriver
-        run: sudo safaridriver --enable
+        if: matrix.safari-channel == 'stable'
+        run: sudo /usr/bin/safaridriver --enable
+
+      - name: Enable Safari Technology Preview WebDriver
+        if: matrix.safari-channel == 'technology-preview'
+        run: sudo "/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver" --enable
 
       - name: Install wasm-bindgen CLI and test runner
         uses: taiki-e/install-action@v2.90.17
@@ -154,7 +167,7 @@ jobs:
         working-directory: rs/wasm
         env:
           CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
-          SAFARIDRIVER: /usr/bin/safaridriver
+          SAFARIDRIVER: ${{ matrix.safari-channel == 'stable' && '/usr/bin/safaridriver' || '/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver' }}
         run: cargo test --target wasm32-unknown-unknown
 
   test-js:
