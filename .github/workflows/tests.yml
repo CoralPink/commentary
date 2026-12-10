@@ -124,12 +124,8 @@ jobs:
         run: cargo test --target wasm32-unknown-unknown
 
   test-wasm-safari:
-    name: Test Wasm Safari (${{ matrix.safari-channel }})
+    name: Test Wasm Safari (stable, technology-preview)
     runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        safari-channel: [stable, technology-preview]
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7.0.1
@@ -147,15 +143,12 @@ jobs:
           cache-shared-key: ${{ env.WASM_SHARED_KEY }}
 
       - name: Install Safari Technology Preview
-        if: matrix.safari-channel == 'technology-preview'
         run: brew install --cask safari-technology-preview
 
       - name: Enable Safari WebDriver
-        if: matrix.safari-channel == 'stable'
         run: sudo /usr/bin/safaridriver --enable
 
       - name: Enable Safari Technology Preview WebDriver
-        if: matrix.safari-channel == 'technology-preview'
         run: sudo "/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver" --enable
 
       - name: Install wasm-bindgen CLI and test runner
@@ -163,11 +156,18 @@ jobs:
         with:
           tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
 
-      - name: Run browser tests
+      - name: Run Safari stable tests
         working-directory: rs/wasm
         env:
           CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
-          SAFARIDRIVER: ${{ matrix.safari-channel == 'stable' && '/usr/bin/safaridriver' || '/Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver' }}
+          SAFARIDRIVER: /usr/bin/safaridriver
+        run: cargo test --target wasm32-unknown-unknown
+
+      - name: Run Safari Technology Preview tests
+        working-directory: rs/wasm
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+          SAFARIDRIVER: /Applications/Safari Technology Preview.app/Contents/MacOS/safaridriver
         run: cargo test --target wasm32-unknown-unknown
 
   test-js:
