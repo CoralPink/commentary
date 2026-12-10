@@ -337,10 +337,13 @@ jobs:
 
   publish:
     name: Publish
-    if: |
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/main' &&
-      needs.check-diff.outputs.changes == 'true'
+
+# Temporarily disable
+#    if: |
+#      github.event_name == 'push' &&
+#      github.ref == 'refs/heads/main' &&
+#      needs.check-diff.outputs.changes == 'true'
+
     runs-on: ubuntu-26.04-arm
     needs:
       - build-wasm
