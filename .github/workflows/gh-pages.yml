@@ -431,7 +431,7 @@ jobs:
       - name: Run Post Process
         working-directory: commentary
         run: |
-          cargo run --release --manifest-path ../postprocess/Cargo.toml -- .
+          cargo run --config ../postprocess/.cargo/config.toml --release --manifest-path ../postprocess/Cargo.toml -- .
 
       - name: Compress Search Index
         working-directory: commentary
