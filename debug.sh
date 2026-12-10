@@ -51,7 +51,7 @@ echo "\x1b[1;32m✔\x1b[0m \x1b[1;35mmdbook\x1b[0m Finished in \x1b[32m$SECONDS 
 cp -r ./fonts/woff2 commentary
 
 pushd commentary
-DEBUG=--debug npm --prefix ../scripts run regenerate
+cargo run --release --manifest-path ../postprocess/Cargo.toml -- --debug .
 brotli searchindex.json
 gzip --best --keep --no-name searchindex.json
 popd
