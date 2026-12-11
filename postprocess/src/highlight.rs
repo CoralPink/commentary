@@ -34,6 +34,12 @@ pub fn process(document: &mut Html, highlighter: &mut Highlighter) -> AnyResult<
         .collect::<Result<_, _>>()?;
 
     for (index, (code_id, pre_id, language, source)) in blocks.into_iter().enumerate() {
+        let trailing_newlines = source
+            .chars()
+            .rev()
+            .take_while(|character| *character == '\n')
+            .count();
+
         let language = match language.as_str() {
             "txt" => None,
             "sh" | "shell" => Some("bash"),
@@ -63,6 +69,7 @@ pub fn process(document: &mut Html, highlighter: &mut Highlighter) -> AnyResult<
         }
 
         if let Some(highlighted) = highlighted {
+            let highlighted = format!("{highlighted}{}", "\n".repeat(trailing_newlines));
             let fragment = Html::parse_fragment(&highlighted);
             dom::append_fragment(document, code_id, fragment);
         } else {
