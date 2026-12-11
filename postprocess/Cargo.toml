@@ -1,16 +1,16 @@
 [package]
-name = "postprocess"
-version = "0.1.0"
+name = "post-process"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.100"
 homepage = "https://github.com/CoralPink"
 repository = "https://github.com/CoralPink/commentary"
 
 [dependencies]
+arborium = { version = "=2.18.2", default-features = false, features = ["lang-bash", "lang-diff", "lang-json", "lang-lua", "lang-vim"] }
 ego-tree = "=0.11.1"
 html5ever = "=0.40.1"
 minify-html = "=0.18.1"
 scraper = "=0.29.0"
 serde_json = "=1.0.157"
-syntect = { version = "=5.3.0", default-features = false, features = ["default-fancy"] }
 url = "=2.5.9"

@@ -1,6 +1,6 @@
 @use "../utils" as utils;
 
-/* https://www.sublimetext.com/docs/scope_naming.html */
+/* Arborium HTML class names: https://docs.rs/arborium-highlight/latest/arborium_highlight/enum.HtmlFormat.html */
 
 $active: (
   active-bg: #4b2900,
@@ -59,188 +59,123 @@ $popup: (
   @include utils.convert-hsl($popup, -8%);
 }
 
-.syntect-keyword, .syntect-storage {
+.tree-sitter-keyword {
   color: #c6a0f6;
 }
 
-.syntect-support, .syntect-library {
-  color: #ed8796;
-}
-
-.syntect-type {
-  color: #eed49f;
-}
-
-.syntect-constant {
-  color: #f5a97f;
-}
-
-.syntect-numeric {
-  color: #f5a97f;
-}
-
-.syntect-operator {
-  color: #91d7e3;
-}
-
-.syntect-punctuation {
-  color: #b8c0e0;
-}
-
-.syntect-property, .syntect-property-name {
-  color: #8bd5ca;
-}
-
-.syntect-regexp {
-  color: #f5bde6;
-}
-
-.syntect-string {
-  color: #a6da95;
-}
-
-.syntect-escape {
-  color: #a6da95;
-}
-
-.syntect-substitution, .syntect-interpolation {
-  color: #a5adcb;
-}
-
-.syntect-symbol {
-  color: #f0c6c6;
-}
-
-.syntect-variable {
-  color: #c6a0f6;
-}
-
-.syntect-language-variable {
-  color: #c6a0f6;
-}
-
-.syntect-constant-variable {
-  color: #f5a97f;
-}
-
-.syntect-title, .syntect-function {
+.tree-sitter-function {
   color: #8aadf4;
 }
 
-.syntect-class {
-  color: #eed49f;
+.tree-sitter-string {
+  color: #a6da95;
 }
 
-.syntect-function {
-  color: #8aadf4;
-}
-
-.syntect-parameter {
-  color: #cad3f5;
-}
-
-.syntect-comment {
+.tree-sitter-comment {
   color: #939ab7;
 }
 
-.syntect-documentation {
-  color: #ed8796;
+.tree-sitter-type {
+  color: #eed49f;
 }
 
-.syntect-meta {
-  color: #f5a97f;
-}
-
-.syntect-section {
-  color: #8aadf4;
-}
-
-.syntect-tag {
-  color: #8bd5ca;
-}
-
-.syntect-name {
+.tree-sitter-variable {
   color: #c6a0f6;
 }
 
-.syntect-attribute {
-  color: #8aadf4;
+.tree-sitter-constant {
+  color: #f5a97f;
 }
 
-.syntect-attribute-value {
-  color: #a6da95;
+.tree-sitter-number {
+  color: #f5a97f;
 }
 
-.syntect-bullet {
+.tree-sitter-operator {
+  color: #91d7e3;
+}
+
+.tree-sitter-punctuation {
+  color: #b8c0e0;
+}
+
+.tree-sitter-property {
   color: #8bd5ca;
 }
 
-.syntect-code {
-  color: #a6da95;
+.tree-sitter-attribute {
+  color: #8aadf4;
 }
 
-.syntect-emphasis {
+.tree-sitter-tag {
+  color: #8bd5ca;
+}
+
+.tree-sitter-macro {
+  color: #f0c6c6;
+}
+
+.tree-sitter-label {
+  color: #8aadf4;
+}
+
+.tree-sitter-namespace {
   color: #ed8796;
-  font-style: italic;
 }
 
-.syntect-strong {
+.tree-sitter-constructor {
+  color: #eed49f;
+}
+
+.tree-sitter-title {
+  color: #8aadf4;
+}
+
+.tree-sitter-strong {
   color: #ed8796;
   font-weight: bold;
 }
 
-.syntect-formula {
-  color: #8bd5ca;
+.tree-sitter-emphasis {
+  color: #ed8796;
+  font-style: italic;
 }
 
-.syntect-link {
+.tree-sitter-link {
   color: #7dc4e4;
   font-style: italic;
 }
 
-.syntect-quote {
+.tree-sitter-literal {
   color: #a6da95;
-  font-style: italic;
 }
 
-.syntect-selector-tag {
-  color: #eed49f;
-}
-
-.syntect-selector-id {
-  color: #8aadf4;
-}
-
-.syntect-selector-class {
+.tree-sitter-embedded {
   color: #8bd5ca;
 }
 
-.syntect-selector-attribute {
-  color: #c6a0f6;
-}
-
-.syntect-selector-pseudo {
-  color: #8bd5ca;
-}
-
-.syntect-template-tag {
-  color: #f0c6c6;
-}
-
-.syntect-template-variable {
-  color: #f0c6c6;
-}
-
-.syntect-inserted {
+.tree-sitter-diff-add {
   color: #a6da95;
   background: rgba(166, 218, 149, 0.15);
 }
 
-.syntect-deleted {
+.language-diff .tree-sitter-string {
+  background: rgba(166, 218, 149, 0.15);
+}
+
+.language-diff .tree-sitter-keyword {
   color: #ed8796;
   background: rgba(237, 135, 150, 0.15);
 }
 
+.tree-sitter-diff-delete {
+  color: #ed8796;
+  background: rgba(237, 135, 150, 0.15);
+}
+
+.tree-sitter-error {
+  color: #ed8796;
+}
 pre code {
   color: #cad3f5;
   background: #1e2030;

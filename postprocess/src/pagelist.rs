@@ -1,14 +1,15 @@
 use crate::{
-    AnyResult, HTML_TOC, dom,
+    AnyResult, HTML_TOC,
+    cli::SiteContext,
+    dom,
     html::{minify, serialize},
 };
 use ego_tree::NodeId;
 use scraper::{Html, Selector};
-use std::{fs, path::Path};
-use url::Url;
+use std::fs;
 
-pub fn process(root: &Path, site_url: &Url) -> AnyResult<()> {
-    let toc = fs::read_to_string(root.join(HTML_TOC))?;
+pub fn process(site: &SiteContext) -> AnyResult<()> {
+    let toc = fs::read_to_string(site.output.join(HTML_TOC))?;
     let mut document = Html::parse_document(&toc);
 
     let html_selector = Selector::parse("html").expect("valid selector");
@@ -93,13 +94,17 @@ pub fn process(root: &Path, site_url: &Url) -> AnyResult<()> {
         })
         .collect();
     for (id, href) in links {
-        let url = site_url
+        let url = site
+            .root_url
             .join(&href)
             .map_err(|_| format!("invalid href: {href}"))?;
         dom::set_attribute(&mut document, id, "href", url.as_str());
     }
 
-    fs::write(root.join("pagelist.html"), minify(&serialize(&document)))?;
+    fs::write(
+        site.output.join("pagelist.html"),
+        minify(&serialize(&document)),
+    )?;
     Ok(())
 }
 
