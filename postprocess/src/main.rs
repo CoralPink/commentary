@@ -1,5 +1,5 @@
-mod content;
 mod cli;
+mod content;
 mod dom;
 mod highlight;
 mod html;
@@ -24,7 +24,10 @@ fn measure(name: &str, process: impl FnOnce() -> AnyResult<()>) -> AnyResult<()>
 
     process()?;
 
-    println!("{CLR_BG}✔ {CLR_BC}{name}{CLR_RESET} Finished in {CLR_BG}{} ms{CLR_RESET}", start.elapsed().as_millis());
+    println!(
+        "{CLR_BG}✔ {CLR_BC}{name}{CLR_RESET} Finished in {CLR_BG}{} ms{CLR_RESET}",
+        start.elapsed().as_millis()
+    );
     Ok(())
 }
 
