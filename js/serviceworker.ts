@@ -1,6 +1,6 @@
 declare const self: ServiceWorkerGlobalScope;
 
-export const CACHE_VERSION = 'v11.24.0';
+export const CACHE_VERSION = 'v11.25.0';
 export const CACHE_URL = '/commentary/';
 
 const FALLBACK_IMAGE = 'favicon.png';
