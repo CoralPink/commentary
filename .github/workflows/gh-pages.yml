@@ -42,7 +42,6 @@ jobs:
               - 'fonts/**'
               - 'js/**'
               - 'rs/**'
-              - 'postprocess/**'
               - 'scss/**'
               - 'src/**'
               - 'theme/**'
@@ -365,7 +364,7 @@ jobs:
           sparse-checkout: |
             book.toml
             rs/mdbook-footnote
-            postprocess
+            rs/postprocess
             src
             theme
 
@@ -402,7 +401,7 @@ jobs:
         with:
           cache-workspaces: |
             rs/mdbook-footnote -> target
-            postprocess -> target
+            rs/postprocess -> target
 
       - name: Install Mdbook
         uses: taiki-e/install-action@v2.91.0
@@ -428,7 +427,7 @@ jobs:
       - name: Run Post Process
         working-directory: commentary
         run: |
-          cargo run --config ../postprocess/.cargo/config.toml --release --manifest-path ../postprocess/Cargo.toml -- .
+          cargo run --config ../rs/postprocess/.cargo/config.toml --release --manifest-path ../rs/postprocess/Cargo.toml -- .
 
       - name: Compress Search Index
         working-directory: commentary
