@@ -1,3 +1,4 @@
+@use "admonition";
 @use "../utils" as utils;
 
 /* Arborium HTML class names: https://docs.rs/arborium-highlight/latest/arborium_highlight/enum.HtmlFormat.html */
@@ -57,6 +58,50 @@ $popup: (
   @include utils.convert-rgb($mark);
 
   @include utils.convert-hsl($popup, 10%);
+}
+
+$admonition-colors: (
+  (hint, important, tip): #df8e1d,
+  (abstract, summary, tldr): #dd7878,
+  (example): #8839ef,
+  (info, todo): #04a5e5,
+  (check, done, success): #40a02b,
+  (note): #1e66f5,
+  (attention, caution, warning): #fe640b,
+  (faq, help, question): #179299,
+  (bug, danger, error, fail, failure, missing): #d20f39,
+  (cite, quote): #ea76cb,
+);
+
+@include admonition.apply($admonition-colors);
+
+pre code {
+  background: #e6e9ef;
+  color: #4c4f69;
+}
+
+hr {
+  border-color: #acb0be;
+  border-style: solid;
+}
+
+del {
+  color: #7c7f93;
+}
+
+.tooltiptext {
+  background: #e6e9ef;
+  color: #4c4f69;
+}
+
+.language-diff {
+  .tree-sitter-string {
+    background: rgba(64, 160, 43, 0.15);
+  }
+
+  .tree-sitter-keyword {
+    background: rgba(210, 15, 57, 0.15);
+  }
 }
 
 .tree-sitter-keyword {
@@ -154,183 +199,6 @@ $popup: (
   color: #179299;
 }
 
-.tree-sitter-diff-add {
-  color: #40a02b;
-  background: rgba(64, 160, 43, 0.15);
-}
-
-.language-diff .tree-sitter-string {
-  background: rgba(64, 160, 43, 0.15);
-}
-
-.language-diff .tree-sitter-keyword {
-  color: #d20f39;
-  background: rgba(210, 15, 57, 0.15);
-}
-
-.tree-sitter-diff-delete {
-  color: #d20f39;
-  background: rgba(210, 15, 57, 0.15);
-}
-
 .tree-sitter-error {
   color: #d20f39;
-}
-pre code {
-  color: #4c4f69;
-  background: #e6e9ef;
-}
-
-blockquote blockquote {
-  border-top: 0.1em solid #acb0be;
-  border-bottom: 0.1em solid #acb0be;
-}
-
-hr {
-  border-color: #acb0be;
-  border-style: solid;
-}
-
-del {
-  color: #7c7f93;
-}
-
-.tooltiptext {
-  background: #e6e9ef;
-  color: #4c4f69;
-}
-
-:is(.admonition):is(.admonish-hint, .admonish-important, .admonish-tip) {
-  border-color: #df8e1d;
-}
-
-:is(.admonish-hint, .admonish-important, .admonish-tip)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(223, 142, 29, 0.2);
-}
-
-:is(.admonish-hint, .admonish-important, .admonish-tip)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #df8e1d;
-}
-
-:is(.admonition):is(.admonish-abstract, .admonish-summary, .admonish-tldr) {
-  border-color: #dd7878;
-}
-
-:is(.admonish-abstract, .admonish-summary, .admonish-tldr)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(221, 120, 120, 0.2);
-}
-
-:is(.admonish-abstract, .admonish-summary, .admonish-tldr)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #dd7878;
-}
-
-:is(.admonition):is(.admonish-example) {
-  border-color: #8839ef;
-}
-
-:is(.admonish-example)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(136, 57, 239, 0.2);
-}
-
-:is(.admonish-example)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #8839ef;
-}
-
-:is(.admonition):is(.admonish-info, .admonish-todo) {
-  border-color: #04a5e5;
-}
-
-:is(.admonish-info, .admonish-todo)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(4, 165, 229, 0.2);
-}
-
-:is(.admonish-info, .admonish-todo)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #04a5e5;
-}
-
-:is(.admonition):is(.admonish-check, .admonish-done, .admonish-success) {
-  border-color: #40a02b;
-}
-
-:is(.admonish-check, .admonish-done, .admonish-success)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(64, 160, 43, 0.2);
-}
-
-:is(.admonish-check, .admonish-done, .admonish-success)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #40a02b;
-}
-
-:is(.admonition):is(.admonish-note) {
-  border-color: #1e66f5;
-}
-
-:is(.admonish-note)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(30, 102, 245, 0.2);
-}
-
-:is(.admonish-note)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #1e66f5;
-}
-
-:is(.admonition):is(.admonish-attention, .admonish-caution, .admonish-warning) {
-  border-color: #fe640b;
-}
-
-:is(.admonish-attention, .admonish-caution, .admonish-warning)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(254, 100, 11, 0.2);
-}
-
-:is(.admonish-attention, .admonish-caution, .admonish-warning)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #fe640b;
-}
-
-:is(.admonition):is(.admonish-faq, .admonish-help, .admonish-question) {
-  border-color: #179299;
-}
-
-:is(.admonish-faq, .admonish-help, .admonish-question)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(23, 146, 153, 0.2);
-}
-
-:is(.admonish-faq, .admonish-help, .admonish-question)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #179299;
-}
-
-:is(.admonition):is(.admonish-bug,
-  .admonish-danger,
-  .admonish-error,
-  .admonish-fail,
-  .admonish-failure,
-  .admonish-missing) {
-  border-color: #d20f39;
-}
-
-:is(.admonish-bug,
-  .admonish-danger,
-  .admonish-error,
-  .admonish-fail,
-  .admonish-failure,
-  .admonish-missing)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(210, 15, 57, 0.2);
-}
-
-:is(.admonish-bug,
-  .admonish-danger,
-  .admonish-error,
-  .admonish-fail,
-  .admonish-failure,
-  .admonish-missing)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #d20f39;
-}
-
-:is(.admonition):is(.admonish-cite, .admonish-quote) {
-  border-color: #ea76cb;
-}
-
-:is(.admonish-cite, .admonish-quote)> :is(.admonition-title, summary.admonition-title) {
-  background-color: rgba(234, 118, 203, 0.2);
-}
-
-:is(.admonish-cite, .admonish-quote)> :is(.admonition-title, summary.admonition-title)::before {
-  background-color: #ea76cb;
 }
