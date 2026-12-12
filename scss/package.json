@@ -6,6 +6,6 @@
   "devDependencies": {
     "browserslist": "4.29.6",
     "lightningcss": "1.33.0",
-    "sass": "1.108.2"
+    "sass": "1.109.0"
   }
 }
