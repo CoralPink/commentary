@@ -64,10 +64,6 @@
     margin: 0;
   }
 
-  &:hover a.admonition-anchor-link {
-    display: initial;
-  }
-
   &::before {
     position: absolute;
     top: 0.7em;
