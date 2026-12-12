@@ -1,0 +1,23 @@
+@use "sass:list";
+
+@mixin apply($colors) {
+  @each $types, $color in $colors {
+    $classes: ();
+
+    @each $type in $types {
+      $classes: list.append($classes, ".admonish-#{$type}", comma);
+    }
+
+    .admonition:is(#{$classes}) {
+      border-color: $color;
+    }
+
+    :is(#{$classes}) > :is(.admonition-title, summary.admonition-title) {
+      background-color: rgba($color, 0.2);
+
+      &::before {
+        background-color: $color;
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+@use 'icon';
+@use '../variables' as var;
+
+.admonition {
+  display: flow-root;
+  margin: 1em 0;
+  padding: 0 0.75rem;
+  page-break-inside: avoid;
+  background-color: inherit;
+  border: 0 solid black;
+  border-inline-start-width: 0.25rem;
+  border-radius: 0.2rem;
+  box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.05), 0 0 0.1rem rgba(0, 0, 0, 0.1);
+  scroll-margin-top: var.$menu-bar-height;
+
+  >* {
+    box-sizing: border-box;
+  }
+
+  >.tabbed-set:only-child {
+    margin-top: 0;
+  }
+
+  html &> :last-child {
+    margin-bottom: 1.2rem;
+  }
+}
+
+@media print {
+  details.admonition::details-content {
+    display: contents;
+  }
+
+  .admonition {
+    box-shadow: none;
+  }
+}
+
+:is(.admonition-title, summary.admonition-title) {
+  position: relative;
+  min-height: 2.5rem;
+  margin-block: 0;
+  margin-inline: -1rem -0.75rem;
+  padding-block: 0.5rem;
+  padding-inline: 2.4rem 0.75rem;
+  font-weight: 700;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  display: flex;
+
+  html &:last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  &:hover a.admonition-anchor-link {
+    display: initial;
+  }
+
+  &::before {
+    position: absolute;
+    top: 0.7em;
+    inset-inline-start: 1rem;
+    width: 1rem;
+    height: 1rem;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    content: "";
+  }
+}
+
+details.admonition {
+  >summary.admonition-title {
+    &::after {
+      position: absolute;
+      top: 0.7em;
+      inset-inline-end: 1rem;
+      height: 1rem;
+      width: 1rem;
+      background-color: currentcolor;
+      mask-image: icon.$md-details-icon;
+      mask-repeat: no-repeat;
+      mask-size: contain;
+      content: "";
+      transform: rotate(0deg);
+      transition: transform 0.25s;
+    }
+  }
+
+  &[open]>summary.admonition-title::after {
+    transform: rotate(90deg);
+  }
+}
+
+summary.admonition-title::-webkit-details-marker {
+  display: none;
+}
+
+.admonish-note> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-note;
+}
+
+:is(.admonish-abstract, .admonish-summary, .admonish-tldr)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-abstract;
+}
+
+:is(.admonish-info, .admonish-todo)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-info;
+}
+
+:is(.admonish-tip, .admonish-hint, .admonish-important)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-tip;
+}
+
+:is(.admonish-success, .admonish-check, .admonish-done)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-success;
+}
+
+:is(.admonish-question, .admonish-help, .admonish-faq)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-question;
+}
+
+:is(.admonish-warning, .admonish-caution, .admonish-attention)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-warning;
+}
+
+:is(.admonish-failure, .admonish-fail, .admonish-missing)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-failure;
+}
+
+:is(.admonish-danger, .admonish-error)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-danger;
+}
+
+.admonish-bug> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-bug;
+}
+
+.admonish-example> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-example;
+}
+
+:is(.admonish-quote, .admonish-cite)> :is(.admonition-title, summary.admonition-title)::before {
+  mask-image: icon.$md-admonition-icon-quote;
+}

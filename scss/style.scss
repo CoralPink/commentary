@@ -1,8 +1,6 @@
 @use 'icons';
-@use 'mdbook-admonish';
 @use 'presentation';
-
-@use 'additional-admonish';
-
 @use 'table-of-contents';
 @use 'toast';
+
+@use 'admonish/base';
