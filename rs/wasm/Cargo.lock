@@ -184,7 +184,7 @@ dependencies = [
 
 [[package]]
 name = "search-core"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "bumpalo",
  "js-sys",

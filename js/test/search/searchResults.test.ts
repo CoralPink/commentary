@@ -9,11 +9,11 @@ const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock('@/mark.ts', () => ({
+vi.mock('@/search/mark.ts', () => ({
   updateMark: mocks.updateMark,
 }));
 
-vi.mock('@/searchHelper.ts', () => ({
+vi.mock('@/search/searchHelper.ts', () => ({
   getSearchBar: mocks.getSearchBar,
 }));
 
@@ -53,7 +53,7 @@ describe('SearchResults', () => {
   let locationDescriptor: PropertyDescriptor | undefined;
 
   beforeAll(async () => {
-    const { SearchResults } = await import('@/searchResults.ts');
+    const { SearchResults } = await import('@/search/searchResults.ts');
 
     if (customElements.get(TAG_NAME) === undefined) {
       customElements.define(TAG_NAME, SearchResults);

@@ -33,6 +33,7 @@
     "*.ts",
     "*.d.ts",
     "extensions/**/*.ts",
+    "search/**/*.ts",
     "types/**/*.ts",
     "types/**/*.d.ts",
     "utils/**/*.ts",

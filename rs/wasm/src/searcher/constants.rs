@@ -3,11 +3,6 @@ pub const LIMIT_RESULTS: usize = 100;
 /// Maximum number of search words (entering more words than this will simply be ignored).
 pub const SEARCH_TERM_MAX: usize = 8;
 
-/// Message displayed when the requirements for starting a search have not been met
-pub const MESSAGE_INITIAL: &str = "2文字 (or 全角1文字) 以上を入力してください...";
-/// Message displayed when a search result is found
-pub const MESSAGE_RESULT: &str = "{1} search results for : {2}";
-
 /// Minimum required search match score
 pub const SCORE_LOWER_LIMIT: usize = 40;
 

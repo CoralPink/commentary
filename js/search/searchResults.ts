@@ -1,7 +1,7 @@
 import { updateMark } from './mark.ts';
 import { getSearchBar } from './searchHelper.ts';
 
-import { setHTML } from './utils/html-sanitizer.ts';
+import { setHTML } from '../utils/html-sanitizer.ts';
 
 const SCORE_BAR_MIN = 1;
 const SCORE_BAR_MAX = 512;

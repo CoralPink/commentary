@@ -37,6 +37,10 @@
     padding: 1rem 0 0 0.3rem;
     color: var(--searchresults-header-fg);
   }
+
+  #results-body:empty {
+    display: none;
+  }
 }
 
 results-list {

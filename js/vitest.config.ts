@@ -11,9 +11,6 @@ export default defineConfig({
     ],
   },
   test: {
-    alias: {
-      './search_core.js': fileURLToPath(new URL('./test/mocks/search_core.ts', import.meta.url)),
-    },
     environment: 'happy-dom',
     environmentOptions: {
       happyDOM: {

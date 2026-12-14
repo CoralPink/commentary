@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { startupSearch } from '@/searcher.ts';
-
-import { mockFinderConstruct, mockFinderSearch, mockInitWasm } from './mocks/search_core.ts';
+import { startupSearch } from '@/search/searcher.ts';
 
 const mocks = vi.hoisted(() => ({
   popoverOpen: false,
+
+  initializeSearch: vi.fn<(rootPath: string, docUrls: string[], docs: Record<string, unknown>) => Promise<void>>(),
+  searchInWorker: vi.fn<(query: string) => Promise<ArrayBuffer>>(),
 
   loadStyleSheet: vi.fn<() => Promise<void>>(),
   fetchAndDecompress: vi.fn<() => Promise<ArrayBuffer>>(),
@@ -17,11 +18,16 @@ const mocks = vi.hoisted(() => ({
   toastError: vi.fn(),
 }));
 
+vi.mock('@/search/searchWorkerClient.ts', () => ({
+  initializeSearch: mocks.initializeSearch,
+  searchInWorker: mocks.searchInWorker,
+}));
+
 vi.mock('@/constants.ts', () => ({
   ROOT_PATH: '/',
 }));
 
-vi.mock('@/searchHelper.ts', () => ({
+vi.mock('@/search/searchHelper.ts', () => ({
   getSearchButton: () => document.querySelector('#search-btn'),
   getSearchPop: () => document.querySelector('#search-pop'),
   getSearchBar: () => document.querySelector('#searchbar'),
@@ -29,7 +35,7 @@ vi.mock('@/searchHelper.ts', () => ({
   requireElement: (id: string) => document.getElementById(id),
 }));
 
-vi.mock('@/searchResults.ts', () => ({
+vi.mock('@/search/searchResults.ts', () => ({
   SearchResults: class extends HTMLElement {
     clear(): void {
       mocks.resultsClear();
@@ -60,7 +66,7 @@ vi.mock('@/utils/input.ts', () => ({
     onInput: () => void,
     onKeydown: (event: KeyboardEvent) => void,
   ): void {
-    input.addEventListener('input', onInput, { signal });
+    input.addEventListener('input', () => queueMicrotask(onInput), { signal });
     input.addEventListener('keydown', onKeydown, { signal });
   },
 }));
@@ -71,7 +77,7 @@ vi.mock('@/utils/toast.ts', () => ({
   },
 }));
 
-const makeSearchResult = (header: string, html: string): Uint8Array => {
+const makeSearchResult = (header: string, html: string): ArrayBuffer => {
   const encoder = new TextEncoder();
   const headerBytes = encoder.encode(header);
   const htmlBytes = encoder.encode(html);
@@ -83,16 +89,15 @@ const makeSearchResult = (header: string, html: string): Uint8Array => {
   result.set(headerBytes, 8);
   result.set(htmlBytes, 8 + headerBytes.length);
 
-  return result;
+  return result.buffer as ArrayBuffer;
 };
 
 describe('searcher', () => {
   beforeEach(() => {
     mocks.popoverOpen = false;
 
-    mockInitWasm.mockReset().mockResolvedValue(undefined);
-    mockFinderConstruct.mockReset();
-    mockFinderSearch.mockReset();
+    mocks.initializeSearch.mockReset().mockResolvedValue(undefined);
+    mocks.searchInWorker.mockReset().mockResolvedValue(makeSearchResult('Search results', '<li>Result</li>'));
 
     mocks.loadStyleSheet.mockReset().mockResolvedValue(undefined);
     mocks.fetchAndDecompress.mockReset();
@@ -136,7 +141,6 @@ describe('searcher', () => {
 
     mocks.fetchAndDecompress.mockResolvedValue(new TextEncoder().encode(JSON.stringify(index)).buffer);
 
-    mockFinderSearch.mockReturnValue(makeSearchResult('Search results', '<li>Result</li>'));
   });
 
   it('loads search, displays results, handles keys, and removes input listeners when closed', async () => {
@@ -153,8 +157,8 @@ describe('searcher', () => {
       expect(popover.showPopover).toHaveBeenCalledOnce();
     });
 
-    expect(mockInitWasm).toHaveBeenCalledOnce();
-    expect(mockFinderConstruct).toHaveBeenCalledWith('/', ['/page.html'], { '0': { title: 'Page' } });
+    expect(mocks.initializeSearch).toHaveBeenCalledOnce();
+    expect(mocks.initializeSearch).toHaveBeenCalledWith('/', ['/page.html'], { '0': { title: 'Page' } });
     expect(mocks.fetchAndDecompress).toHaveBeenCalledWith('/searchindex.json');
     expect(mocks.loadStyleSheet).toHaveBeenCalledWith('/css/search.css');
     expect(button.ariaExpanded).toBe('true');
@@ -163,8 +167,10 @@ describe('searcher', () => {
     searchBar.value = 'query';
     searchBar.dispatchEvent(new Event('input'));
 
-    expect(mockFinderSearch).toHaveBeenCalledWith('query');
-    expect(header.textContent).toBe('Search results');
+    await vi.waitFor(() => {
+      expect(mocks.searchInWorker).toHaveBeenCalledWith('query');
+      expect(header.textContent).toBe('Search results');
+    });
     expect(mocks.resultsUpdate).toHaveBeenCalledWith('<li>Result</li>');
 
     const keydown = new KeyboardEvent('keydown', {
@@ -174,9 +180,9 @@ describe('searcher', () => {
     searchBar.dispatchEvent(keydown);
 
     expect(keydown.defaultPrevented).toBe(true);
-    expect(mocks.focusFirstResult).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(mocks.focusFirstResult).toHaveBeenCalledOnce());
 
-    const searchCallsBeforeClose = mockFinderSearch.mock.calls.length;
+    const searchCallsBeforeClose = mocks.searchInWorker.mock.calls.length;
 
     document.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' }));
 
@@ -184,6 +190,7 @@ describe('searcher', () => {
     expect(button.ariaExpanded).toBe('false');
 
     searchBar.dispatchEvent(new Event('input'));
-    expect(mockFinderSearch).toHaveBeenCalledTimes(searchCallsBeforeClose);
+    await Promise.resolve();
+    expect(mocks.searchInWorker).toHaveBeenCalledTimes(searchCallsBeforeClose);
   });
 });

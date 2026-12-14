@@ -1,26 +1,28 @@
 import { defineConfig, type LogLevel, type LogOrStringHandler, type RolldownOptions, type RollupLog } from 'rolldown';
 
 const ENTRIES = [
-  './initialize.ts',
-  './navigation.ts',
-  './serviceworker.ts',
+  { name: 'initialize', input: './initialize.ts' },
+  { name: 'navigation', input: './navigation.ts' },
+  { name: 'serviceworker', input: './serviceworker.ts' },
+  { name: 'search-worker', input: './search/search-worker.ts' },
 
-  './extensions/codeblock.ts',
-  './extensions/footnote.ts',
-  './extensions/footnote-legacy.ts',
-  './extensions/media-slider.ts',
-  './extensions/video.ts',
-  './extensions/youtube.ts',
+  { name: 'codeblock', input: './extensions/codeblock.ts' },
+  { name: 'footnote', input: './extensions/footnote.ts' },
+  { name: 'footnote-legacy', input: './extensions/footnote-legacy.ts' },
+  { name: 'media-slider', input: './extensions/media-slider.ts' },
+  { name: 'video', input: './extensions/video.ts' },
+  { name: 'youtube', input: './extensions/youtube.ts' },
 ];
 
 const OUT_DIR = './dist';
 
 const fatalLevels = new Set(['warn', 'error']);
 
-const makeConfig = (input: string): RolldownOptions => ({
+const makeConfig = ({ name, input }: (typeof ENTRIES)[number]): RolldownOptions => ({
   input,
   output: {
     dir: OUT_DIR,
+    entryFileNames: `${name}.js`,
     minify: true,
   },
   onLog: (level: LogLevel, log: RollupLog, _defaultHandler: LogOrStringHandler): void => {

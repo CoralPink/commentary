@@ -55,12 +55,12 @@ fn constructor_rejects_invalid_url_tables_and_document_maps() {
 }
 
 #[wasm_bindgen_test]
-fn short_queries_return_the_initial_prompt_and_empty_html() {
+fn short_queries_return_zero_results_and_empty_html() {
     let finder = make_finder();
 
-    for query in ["", "a", " "] {
+    for query in ["", " "] {
         let (header, html) = unpack(finder.search(query));
-        assert_eq!(header, MESSAGE_INITIAL);
+        assert_eq!(header, "0 search results");
         assert!(html.is_empty());
     }
 }
@@ -80,7 +80,7 @@ fn search_returns_result_count_escaped_html_and_encoded_link() {
     let finder = make_finder();
     let (header, html) = unpack(finder.search(" RUST "));
 
-    assert_eq!(header, "1 search results for : RUST");
+    assert_eq!(header, "1 search result");
     assert!(html.contains("data-href=\"/root/guide.html?mark=rust#intro\""));
     assert!(html.contains("data-label=\"Manual &lt;Root&gt;\""));
     assert!(html.contains("<mark>rust</mark> &amp; &lt;unsafe"));
@@ -104,12 +104,12 @@ fn search_requires_contiguous_terms_but_ignores_order_between_terms() {
     let finder = Finder::new("/root/", urls.into(), docs.into()).unwrap();
 
     let (contiguous_header, contiguous_html) = unpack(finder.search("太郎"));
-    assert_eq!(contiguous_header, "1 search results for : 太郎");
+    assert_eq!(contiguous_header, "1 search result");
     assert!(contiguous_html.contains("exact.html"));
     assert!(!contiguous_html.contains("solar.html"));
 
     let (separated_header, separated_html) = unpack(finder.search("太 郎"));
-    assert_eq!(separated_header, "2 search results for : 太 郎");
+    assert_eq!(separated_header, "2 search results");
     assert!(separated_html.contains("reverse.html"));
     assert!(separated_html.contains("exact.html"));
     assert!(!separated_html.contains("solar.html"));
@@ -137,7 +137,7 @@ fn only_the_first_eight_terms_are_used_for_marking() {
 
     let (header, html) = unpack(finder.search(query));
 
-    assert_eq!(header, format!("1 search results for : {query}"));
+    assert_eq!(header, "1 search result");
     assert!(html.contains("?mark=rust%20alpha%20bravo%20charlie%20delta%20echo%20foxtrot%20golf#"));
     assert!(!html.contains("hotel#"));
 }

@@ -1,8 +1,8 @@
 import { isSearchPopoverOpen } from './searchHelper.ts';
-import initWasm, { get_match_sentences } from './search_core.js';
+import { matchInWorker, type MarkMatchResult } from './searchWorkerClient.ts';
 
-import { createAbortScope } from './utils/abort-scope.ts';
-import { getCurrentCycle, isCurrentCycle } from './utils/pulse.ts';
+import { createAbortScope } from '../utils/abort-scope.ts';
+import { getCurrentCycle, isCurrentCycle } from '../utils/pulse.ts';
 
 type NodeOffset = {
   text: Text;
@@ -10,19 +10,9 @@ type NodeOffset = {
   end: number;
 };
 
-type Utf16Range = {
-  start: number;
-  end: number;
-};
-
-type MatchResult = {
-  index: Utf16Range[];
-  hadMatch: boolean;
-};
-
 type Highlight = {
   nodeOffsets: NodeOffset[];
-  result: MatchResult;
+  result: MarkMatchResult;
 };
 
 const QUERY_MARKER = '.icon-marker';
@@ -161,13 +151,10 @@ const generateNodeOffset = (element: HTMLElement): NodeOffset[] => {
 };
 
 const calcHighlight = async (element: HTMLElement, term: string): Promise<Highlight> => {
-  const promiseInit = initWasm();
   const nodeOffsets = generateNodeOffset(element);
 
   try {
-    await promiseInit;
-
-    const result = get_match_sentences(term, element.textContent);
+    const result = await matchInWorker(term, element.textContent ?? '');
 
     return { nodeOffsets, result };
   } catch (err: unknown) {

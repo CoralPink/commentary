@@ -17,7 +17,7 @@ vi.mock('@/constants.ts', () => ({
   ROOT_PATH: '/assets/',
 }));
 
-vi.mock('@/searchHelper.ts', () => ({
+vi.mock('@/search/searchHelper.ts', () => ({
   isSearchPopoverOpen: mocks.isSearchPopoverOpen,
 }));
 

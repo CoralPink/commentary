@@ -1,6 +1,6 @@
 import { CONTENT_READY, ROOT_PATH } from './constants.ts';
-import { initMark } from './mark.ts';
-import { hiddenSearch, startupSearch } from './searcher.ts';
+import { initMark } from './search/mark.ts';
+import { hiddenSearch, startupSearch } from './search/searcher.ts';
 import { bootSidebar } from './sidebar.ts';
 import { bootTableOfContents, initTableOfContents } from './table-of-contents.ts';
 

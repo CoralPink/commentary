@@ -8,7 +8,7 @@ target
 js/coverage
 js/dist
 js/highlight.js
-js/search_core.js
+js/search/search_core.js
 
 css/*.css
 css/*.css.map

@@ -1,13 +1,12 @@
-import { ROOT_PATH } from './constants.ts';
+import { ROOT_PATH } from '../constants.ts';
 import * as helper from './searchHelper.ts';
 import { SearchResults } from './searchResults.ts';
+import { initializeSearch, searchInWorker } from './searchWorkerClient.ts';
 
-import { loadStyleSheet } from './utils/css-loader.ts';
-import { fetchAndDecompress } from './utils/fetch.ts';
-import { listenToInputEvents } from './utils/input.ts';
-import toast from './utils/toast.ts';
-
-import initWasm, { Finder } from './search_core.js';
+import { loadStyleSheet } from '../utils/css-loader.ts';
+import { fetchAndDecompress } from '../utils/fetch.ts';
+import { listenToInputEvents } from '../utils/input.ts';
+import toast from '../utils/toast.ts';
 
 const FILE_STYLE_SEARCH = 'css/search.css';
 const FILE_INDEX = 'searchindex.json';
@@ -24,11 +23,12 @@ const TARGET_RESULTS_BODY = 'results-body';
 let searchButton: HTMLButtonElement;
 let resultsHeader: HTMLDivElement;
 let resultsList: SearchResults;
-let finder: Finder;
 let searchAbort: AbortController | null = null;
+let latestSearchId = 0;
+let focusSearchId: number | null = null;
 
-const showResults = (): void => {
-  const bytes = finder.search(helper.getSearchBar().value);
+const showResults = (buffer: ArrayBuffer): void => {
+  const bytes = new Uint8Array(buffer);
   const dv = new DataView(bytes.buffer);
 
   const headerLen = dv.getUint32(RESULT_HEADER_LEN_POSITION, true);
@@ -49,6 +49,24 @@ const showResults = (): void => {
   resultsList.update(new TextDecoder().decode(bytes.subarray(htmlStart, htmlEnd)));
 };
 
+const search = (focusResult = false): void => {
+  const id = ++latestSearchId;
+  focusSearchId = focusResult ? id : null;
+  void searchInWorker(helper.getSearchBar().value)
+    .then(result => {
+      if (id !== latestSearchId) {
+        return;
+      }
+
+      showResults(result);
+      if (focusSearchId === id) {
+        focusSearchId = null;
+        resultsList.focusFirstResult();
+      }
+    })
+    .catch((error: unknown) => console.error(`Search worker failed: ${error}`));
+};
+
 export const hiddenSearch = (): void => {
   helper.getSearchPop().hidePopover();
   searchButton.ariaExpanded = 'false';
@@ -56,6 +74,8 @@ export const hiddenSearch = (): void => {
   if (searchAbort === null) {
     return;
   }
+  latestSearchId++;
+  focusSearchId = null;
   searchAbort.abort();
   searchAbort = null;
 };
@@ -75,8 +95,7 @@ const searchbarOnKeydown = (ev: KeyboardEvent): void => {
 
   ev.preventDefault();
 
-  showResults();
-  resultsList.focusFirstResult();
+  search(true);
 };
 
 const showSearch = (): void => {
@@ -94,7 +113,18 @@ const showSearch = (): void => {
 
   searchAbort = new AbortController();
 
-  listenToInputEvents(elmSearchBar, searchAbort.signal, showResults, searchbarOnKeydown);
+  listenToInputEvents(elmSearchBar, searchAbort.signal, search, searchbarOnKeydown);
+  elmSearchBar.addEventListener(
+    'input',
+    () => {
+      latestSearchId++;
+      focusSearchId = null;
+    },
+    {
+      passive: true,
+      signal: searchAbort.signal,
+    },
+  );
 
   elmPop.addEventListener('toggle', closedPopover, {
     passive: true,
@@ -120,8 +150,6 @@ const bootSearch = async (): Promise<void> => {
   const cssPromise = loadStyleSheet(`${ROOT_PATH}${FILE_STYLE_SEARCH}`);
   const jsonPromise = fetchAndDecompress(`${ROOT_PATH}${FILE_INDEX}`);
 
-  const wasmPromise = initWasm();
-
   document.removeEventListener('keyup', bootSearchFromKey);
 
   searchButton.removeEventListener('click', bootSearch);
@@ -146,10 +174,10 @@ const bootSearch = async (): Promise<void> => {
     resultsHeader = helper.requireElement<HTMLDivElement>(TARGET_RESULTS_HEADER);
     resultsList = helper.requireElement<SearchResults>(TARGET_RESULTS_BODY);
 
-    await wasmPromise;
-    finder = new Finder(ROOT_PATH, data.doc_urls, data.index.documentStore.docs);
-
-    await cssPromise;
+    await Promise.all([
+      cssPromise,
+      initializeSearch(ROOT_PATH, data.doc_urls, data.index.documentStore.docs),
+    ]);
     showSearch();
   } catch (e: unknown) {
     searchButton.style.display = 'none';

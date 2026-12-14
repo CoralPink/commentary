@@ -22,8 +22,6 @@ const installList = [
   'woff2/OpenSans-BoldItalic.woff2',
   'woff2/OpenSans-Italic.woff2',
   'woff2/FiraCode-VF.woff2',
-
-  'search_core_bg.wasm',
 ] as const;
 
 // Do not cache the specified destination
