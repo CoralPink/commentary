@@ -4,9 +4,7 @@ use arborium::Highlighter;
 use scraper::{Html, Selector};
 
 fn escape_html(text: &str) -> String {
-    text.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
 }
 
 fn is_nerd_font_icon(c: char) -> bool {
@@ -24,21 +22,12 @@ pub fn process(document: &mut Html, highlighter: &mut Highlighter) -> AnyResult<
                 .find_map(|class| class.strip_prefix("language-"))
                 .ok_or("Code block has no language class")?
                 .to_owned();
-            Ok::<_, Box<dyn std::error::Error>>((
-                code.id(),
-                pre.id(),
-                language,
-                code.text().collect::<String>(),
-            ))
+            Ok::<_, Box<dyn std::error::Error>>((code.id(), pre.id(), language, code.text().collect::<String>()))
         })
         .collect::<Result<_, _>>()?;
 
     for (index, (code_id, pre_id, language, source)) in blocks.into_iter().enumerate() {
-        let trailing_newlines = source
-            .chars()
-            .rev()
-            .take_while(|character| *character == '\n')
-            .count();
+        let trailing_newlines = source.chars().rev().take_while(|character| *character == '\n').count();
 
         let language = match language.as_str() {
             "txt" => None,

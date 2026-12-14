@@ -15,20 +15,14 @@ pub fn process(root: &Path) -> AnyResult<()> {
 
     let data = if let Some(parse_call) = assignment.find("JSON.parse(") {
         let literal = assignment[parse_call + "JSON.parse(".len()..].trim_start();
-        let quote = literal
-            .chars()
-            .next()
-            .ok_or("JSON.parse has no string argument")?;
+        let quote = literal.chars().next().ok_or("JSON.parse has no string argument")?;
+
         if quote != '\'' && quote != '"' {
             return Err("JSON.parse argument is not a string literal".into());
         }
         parse_js_string_literal(literal, quote)?.0
     } else {
-        assignment
-            .strip_suffix(';')
-            .unwrap_or(assignment)
-            .trim()
-            .to_owned()
+        assignment.strip_suffix(';').unwrap_or(assignment).trim().to_owned()
     };
 
     let value: serde_json::Value = serde_json::from_str(&data)?;
@@ -82,20 +76,12 @@ fn parse_js_string_literal(input: &str, quote: char) -> AnyResult<(String, &str)
     Err("unterminated search index string".into())
 }
 
-fn parse_js_hex_escape(
-    chars: &mut std::iter::Peekable<std::str::CharIndices<'_>>,
-    digits: usize,
-) -> AnyResult<char> {
+fn parse_js_hex_escape(chars: &mut std::iter::Peekable<std::str::CharIndices<'_>>, digits: usize) -> AnyResult<char> {
     let mut value = 0u32;
 
     for _ in 0..digits {
-        let (_, digit) = chars
-            .next()
-            .ok_or("incomplete hex escape in search index")?;
-        value = value * 16
-            + digit
-                .to_digit(16)
-                .ok_or("invalid hex escape in search index")?;
+        let (_, digit) = chars.next().ok_or("incomplete hex escape in search index")?;
+        value = value * 16 + digit.to_digit(16).ok_or("invalid hex escape in search index")?;
     }
 
     char::from_u32(value).ok_or_else(|| "invalid unicode escape in search index".into())

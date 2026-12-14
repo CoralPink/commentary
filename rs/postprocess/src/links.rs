@@ -8,6 +8,7 @@ pub fn process(document: &mut Html, site_url: &Url) -> AnyResult<()> {
         .select(&Selector::parse("a[href]").expect("valid selector"))
         .map(|anchor| anchor.id())
         .collect();
+
     for id in links {
         if let Some(href) = dom::attribute(document, id, "href")
             && let Ok(url) = site_url.join(&href)
@@ -22,9 +23,11 @@ pub fn process(document: &mut Html, site_url: &Url) -> AnyResult<()> {
         .select(&Selector::parse("video").expect("valid selector"))
         .map(|video| video.id())
         .collect();
+
     for id in videos {
         dom::set_attribute(document, id, "preload", "none");
         dom::set_attribute(document, id, "controls", "");
     }
+
     Ok(())
 }
