@@ -9,7 +9,7 @@
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",
     "happy-dom": "21.0.4",
-    "rolldown": "1.4.0",
+    "rolldown": "1.5.0",
     "tsrs": "7.1.0-rc.3",
     "vitest": "5.1.2"
   }
