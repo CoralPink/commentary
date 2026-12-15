@@ -1,4 +1,4 @@
-import { ROOT_PATH } from '../../constants.ts';
+import { ROOT_PATH } from '@/constants.ts';
 import * as protocol from './protocol.ts';
 
 type PendingRequest = {

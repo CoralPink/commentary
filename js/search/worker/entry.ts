@@ -1,4 +1,4 @@
-import initWasm, { Finder, get_match_sentences } from '../search_core.js';
+import initWasm, { Finder, get_match_sentences } from '@/search/search_core.js';
 import * as protocol from './protocol.ts';
 
 let wasmPromise: Promise<void> | null = null;

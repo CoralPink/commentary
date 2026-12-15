@@ -1,12 +1,12 @@
-import { ROOT_PATH } from '../constants.ts';
+import { ROOT_PATH } from '@/constants.ts';
 import * as helper from './helper.ts';
 import { SearchResults } from './results.ts';
 import { initializeSearch, searchInWorker } from './worker/client.ts';
 
-import { loadStyleSheet } from '../utils/css-loader.ts';
-import { fetchAndDecompress } from '../utils/fetch.ts';
-import { listenToInputEvents } from '../utils/input.ts';
-import toast from '../utils/toast.ts';
+import { loadStyleSheet } from '@/utils/css-loader.ts';
+import { fetchAndDecompress } from '@/utils/fetch.ts';
+import { listenToInputEvents } from '@/utils/input.ts';
+import toast from '@/utils/toast.ts';
 
 const FILE_STYLE_SEARCH = 'css/search.css';
 const FILE_INDEX = 'searchindex.json';

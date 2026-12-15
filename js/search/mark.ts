@@ -2,8 +2,8 @@ import { isSearchPopoverOpen } from './helper.ts';
 import { matchInWorker } from './worker/client.ts';
 import type { MarkMatchResult } from './worker/protocol.ts';
 
-import { createAbortScope } from '../utils/abort-scope.ts';
-import { getCurrentCycle, isCurrentCycle } from '../utils/pulse.ts';
+import { createAbortScope } from '@/utils/abort-scope.ts';
+import { getCurrentCycle, isCurrentCycle } from '@/utils/pulse.ts';
 
 type NodeOffset = {
   text: Text;
