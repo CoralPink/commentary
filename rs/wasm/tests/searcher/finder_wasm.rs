@@ -55,12 +55,12 @@ fn constructor_rejects_invalid_url_tables_and_document_maps() {
 }
 
 #[wasm_bindgen_test]
-fn short_queries_return_zero_results_and_empty_html() {
+fn empty_or_whitespace_queries_return_empty_header_and_html() {
     let finder = make_finder();
 
     for query in ["", " "] {
         let (header, html) = unpack(finder.search(query));
-        assert_eq!(header, "0 search results");
+        assert!(header.is_empty());
         assert!(html.is_empty());
     }
 }
