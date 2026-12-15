@@ -149,9 +149,25 @@ describe('searcher', () => {
     const searchBar = document.querySelector<HTMLInputElement>('#searchbar')!;
     const header = document.querySelector<HTMLDivElement>('#results-header')!;
 
+    let finishInitialization!: () => void;
+    mocks.initializeSearch.mockReturnValueOnce(new Promise(resolve => { finishInitialization = resolve; }));
+    let finishStyles!: () => void;
+    mocks.loadStyleSheet.mockReturnValueOnce(new Promise(resolve => { finishStyles = resolve; }));
+
     startupSearch();
 
     button.click();
+
+    await vi.waitFor(() => expect(mocks.initializeSearch).toHaveBeenCalledOnce());
+    button.click();
+    document.dispatchEvent(new KeyboardEvent('keyup', { key: '/' }));
+    expect(popover.showPopover).not.toHaveBeenCalled();
+    expect(mocks.searchInWorker).not.toHaveBeenCalled();
+    expect(mocks.fetchAndDecompress).toHaveBeenCalledOnce();
+    finishInitialization();
+    await Promise.resolve();
+    expect(popover.showPopover).not.toHaveBeenCalled();
+    finishStyles();
 
     await vi.waitFor(() => {
       expect(popover.showPopover).toHaveBeenCalledOnce();
@@ -162,6 +178,9 @@ describe('searcher', () => {
     expect(mocks.fetchAndDecompress).toHaveBeenCalledWith('/searchindex.json');
     expect(mocks.loadStyleSheet).toHaveBeenCalledWith('/css/search.css');
     expect(button.ariaExpanded).toBe('true');
+    expect(button.disabled).toBe(true);
+    button.click();
+    expect(popover.showPopover).toHaveBeenCalledOnce();
     expect(searchBar.select).toHaveBeenCalledOnce();
 
     searchBar.value = 'query';
@@ -188,6 +207,7 @@ describe('searcher', () => {
 
     expect(popover.hidePopover).toHaveBeenCalledOnce();
     expect(button.ariaExpanded).toBe('false');
+    expect(button.disabled).toBe(false);
 
     searchBar.dispatchEvent(new Event('input'));
     await Promise.resolve();
@@ -202,6 +222,7 @@ describe('searcher', () => {
     mocks.popoverOpen = false;
     popover.dispatchEvent(Object.assign(new Event('toggle'), { oldState: 'open', newState: 'closed' }));
     expect(button.ariaExpanded).toBe('false');
+    expect(button.disabled).toBe(false);
     button.click();
     const updatesBeforeResponse = mocks.resultsUpdate.mock.calls.length;
     resolveSearch(makeSearchResult('Old results', '<li>Old</li>'));

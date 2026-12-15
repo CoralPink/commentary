@@ -71,6 +71,7 @@ const search = (focusResult = false): void => {
 
 const finishSearch = (): void => {
   searchButton.ariaExpanded = 'false';
+  searchButton.disabled = false;
 
   if (searchAbort === null) {
     return;
@@ -115,6 +116,7 @@ const showSearch = (): void => {
 
   const elmPop = helper.getSearchPop();
   elmPop.showPopover();
+  searchButton.disabled = true;
 
   const elmSearchBar = helper.getSearchBar();
   elmSearchBar.select();
@@ -167,28 +169,33 @@ const bootSearch = async (): Promise<void> => {
   document.removeEventListener('keyup', bootSearchFromKey);
 
   searchButton.removeEventListener('click', bootSearch);
-  searchButton.addEventListener('click', showSearch, {
-    passive: true,
-  });
-
-  document.addEventListener('keyup', startSearchfromKey, {
-    passive: true,
-  });
 
   try {
-    const buf = await jsonPromise;
-    const data = JSON.parse(new TextDecoder().decode(buf));
+    const initialize = async (): Promise<void> => {
+      const buf = await jsonPromise;
+      const data = JSON.parse(new TextDecoder().decode(buf));
 
-    if (!data.doc_urls || !data.index.documentStore.docs) {
-      throw new Error('Missing required search data fields');
-    }
+      if (!data.doc_urls || !data.index.documentStore.docs) {
+        throw new Error('Missing required search data fields');
+      }
 
-    customElements.define('results-list', SearchResults);
+      customElements.define('results-list', SearchResults);
 
-    resultsHeader = helper.requireElement<HTMLDivElement>(TARGET_RESULTS_HEADER);
-    resultsList = helper.requireElement<SearchResults>(TARGET_RESULTS_BODY);
+      resultsHeader = helper.requireElement<HTMLDivElement>(TARGET_RESULTS_HEADER);
+      resultsList = helper.requireElement<SearchResults>(TARGET_RESULTS_BODY);
 
-    await Promise.all([cssPromise, initializeSearch(ROOT_PATH, data.doc_urls, data.index.documentStore.docs)]);
+      await initializeSearch(ROOT_PATH, data.doc_urls, data.index.documentStore.docs);
+    };
+
+    await Promise.all([cssPromise, initialize()]);
+
+    searchButton.addEventListener('click', showSearch, {
+      passive: true,
+    });
+
+    document.addEventListener('keyup', startSearchfromKey, {
+      passive: true,
+    });
 
     showSearch();
   } catch (e: unknown) {
