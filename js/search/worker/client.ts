@@ -12,11 +12,14 @@ type SearchResultResponse = Extract<
   { type: typeof protocol.RESPONSE_TYPE_SEARCH_RESULT }
 >;
 type MarkResultResponse = Extract<protocol.SearchWorkerResponse, { type: typeof protocol.RESPONSE_TYPE_MARK_RESULT }>;
+type SearchIndex = { rootPath: string; docUrls: string[]; docs: Record<string, unknown> };
+
+const pendingRequests = new Map<number, PendingRequest>();
 
 let worker: Worker | null = null;
 let nextRequestId = 0;
 let searchReady: Promise<void> | null = null;
-const pendingRequests = new Map<number, PendingRequest>();
+let searchIndex: SearchIndex | null = null;
 
 const rejectPendingRequests = (error: Error): void => {
   for (const pending of pendingRequests.values()) {
@@ -60,7 +63,9 @@ const getWorker = (): Worker => {
   nextWorker.addEventListener(
     'error',
     event => {
-      resetWorker(new Error(event.message || 'Search worker failed'));
+      if (worker === nextWorker) {
+        resetWorker(new Error(event.message || 'Search worker failed'));
+      }
     },
     { once: true },
   );
@@ -89,34 +94,51 @@ const sendRequest = <T extends protocol.SearchWorkerResponse>(
   });
 };
 
+const ensureSearchReady = (): Promise<void> => {
+  if (searchReady !== null) {
+    return searchReady;
+  }
+
+  if (searchIndex === null) {
+    return Promise.reject(new Error('Search worker has not loaded its index'));
+  }
+
+  const ready = sendRequest<ReadyResponse>({
+    type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH,
+    ...searchIndex,
+  })
+    .then(() => undefined)
+    .catch(error => {
+      if (searchReady === ready) {
+        searchReady = null;
+      }
+      throw error;
+    });
+
+  searchReady = ready;
+  return ready;
+};
+
 export const initializeSearch = async (
   rootPath: string,
   docUrls: string[],
   docs: Record<string, unknown>,
 ): Promise<void> => {
   if (searchReady === null) {
-    searchReady = sendRequest<ReadyResponse>({
-      type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH,
-      rootPath,
-      docUrls,
-      docs,
-    })
-      .then(() => undefined)
-      .catch(error => {
-        searchReady = null;
-        throw error;
-      });
+    searchIndex = { rootPath, docUrls, docs };
   }
 
-  return searchReady;
+  return ensureSearchReady();
 };
 
 export const searchInWorker = async (query: string): Promise<ArrayBuffer> => {
-  if (searchReady === null) {
+  const ready = ensureSearchReady();
+  await ready;
+
+  if (searchReady !== ready) {
     throw new Error('Search worker has not loaded its index');
   }
 
-  await searchReady;
   const response = await sendRequest<SearchResultResponse>({
     type: protocol.REQUEST_TYPE_SEARCH,
     query,

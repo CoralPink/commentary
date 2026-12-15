@@ -121,4 +121,69 @@ describe('search worker client', () => {
     await expect(retry).resolves.toBeUndefined();
     expect(TestWorker.instances).toHaveLength(1);
   });
+
+  it('restores the index once for concurrent searches after a worker crash', async () => {
+    const docs = { '0': { title: 'Page' } };
+    const ready = client.initializeSearch('/root/', ['/page'], docs);
+    const original = TestWorker.instances[0]!;
+    original.respond({ type: protocol.RESPONSE_TYPE_READY, id: original.request(0).id });
+    await ready;
+
+    const interrupted = client.searchInWorker('old');
+    await vi.waitFor(() => expect(original.postMessage).toHaveBeenCalledTimes(2));
+    const rejected = expect(interrupted).rejects.toThrow('worker crashed');
+    original.fail('worker crashed');
+    await rejected;
+
+    // Matching may recreate the worker before the next search.
+    const match = client.matchInWorker('term', 'text');
+    const replacement = TestWorker.instances[1]!;
+    replacement.respond({
+      type: protocol.RESPONSE_TYPE_MARK_RESULT,
+      id: replacement.request(0).id,
+      result: { index: [], hadMatch: false },
+    });
+    await match;
+
+    const first = client.searchInWorker('first');
+    const second = client.searchInWorker('second');
+    expect(replacement.postMessage).toHaveBeenCalledTimes(2);
+    const init = replacement.request(1);
+    expect(init).toMatchObject({ type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH, rootPath: '/root/', docUrls: ['/page'], docs });
+    replacement.respond({ type: protocol.RESPONSE_TYPE_READY, id: init.id });
+    await vi.waitFor(() => expect(replacement.postMessage).toHaveBeenCalledTimes(4));
+
+    const result = new Uint8Array([1]).buffer;
+    for (const index of [2, 3]) {
+      const request = replacement.request(index);
+      expect(request.type).toBe(protocol.REQUEST_TYPE_SEARCH);
+      replacement.respond({ type: protocol.RESPONSE_TYPE_SEARCH_RESULT, id: request.id, result });
+    }
+    await expect(first).resolves.toBe(result);
+    await expect(second).resolves.toBe(result);
+    expect(TestWorker.instances).toHaveLength(2);
+  });
+
+  it('retries index initialization on a later search if recovery fails', async () => {
+    const ready = client.initializeSearch('/', ['/page'], {});
+    const original = TestWorker.instances[0]!;
+    original.respond({ type: protocol.RESPONSE_TYPE_READY, id: original.request(0).id });
+    await ready;
+    original.fail('worker crashed');
+
+    const failed = client.searchInWorker('first');
+    const replacement = TestWorker.instances[1]!;
+    const rejected = expect(failed).rejects.toThrow('init failed');
+    replacement.respond({ type: protocol.RESPONSE_TYPE_ERROR, id: replacement.request(0).id, error: 'init failed' });
+    await rejected;
+
+    const retry = client.searchInWorker('second');
+    const init = replacement.request(1);
+    expect(init).toMatchObject({ type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH, docUrls: ['/page'] });
+    replacement.respond({ type: protocol.RESPONSE_TYPE_READY, id: init.id });
+    await vi.waitFor(() => expect(replacement.postMessage).toHaveBeenCalledTimes(3));
+    const result = new ArrayBuffer(0);
+    replacement.respond({ type: protocol.RESPONSE_TYPE_SEARCH_RESULT, id: replacement.request(2).id, result });
+    await expect(retry).resolves.toBe(result);
+  });
 });
