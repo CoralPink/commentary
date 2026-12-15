@@ -97,12 +97,13 @@ const closedPopover = (ev: Event): void => {
   }
 };
 
-const searchbarOnKeydown = (ev: KeyboardEvent): void => {
+const searchbarOnKeydown = (ev: KeyboardEvent, cancelPendingInput: () => void): void => {
   if (!(ev.key === 'ArrowDown' || ev.key === 'Enter')) {
     return;
   }
 
   ev.preventDefault();
+  cancelPendingInput();
 
   search(true);
 };
@@ -123,7 +124,10 @@ const showSearch = (): void => {
 
   searchAbort = new AbortController();
 
-  listenToInputEvents(elmSearchBar, searchAbort.signal, search, searchbarOnKeydown);
+  const cancelPendingInput: () => void = listenToInputEvents(elmSearchBar, searchAbort.signal, search, ev =>
+    searchbarOnKeydown(ev, cancelPendingInput),
+  );
+
   elmSearchBar.addEventListener(
     'input',
     () => {

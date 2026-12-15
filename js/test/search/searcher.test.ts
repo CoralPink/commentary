@@ -59,18 +59,6 @@ vi.mock('@/utils/fetch.ts', () => ({
   fetchAndDecompress: mocks.fetchAndDecompress,
 }));
 
-vi.mock('@/utils/input.ts', () => ({
-  listenToInputEvents(
-    input: HTMLInputElement,
-    signal: AbortSignal,
-    onInput: () => void,
-    onKeydown: (event: KeyboardEvent) => void,
-  ): void {
-    input.addEventListener('input', () => queueMicrotask(onInput), { signal });
-    input.addEventListener('keydown', onKeydown, { signal });
-  },
-}));
-
 vi.mock('@/utils/toast.ts', () => ({
   default: {
     error: mocks.toastError,
@@ -239,5 +227,34 @@ describe('searcher', () => {
     await Promise.resolve();
     expect(mocks.resultsUpdate).toHaveBeenCalledTimes(updatesBeforeResponse);
     expect(mocks.focusFirstResult).toHaveBeenCalledOnce();
+
+    vi.useFakeTimers();
+    try {
+      for (const key of ['Enter', 'ArrowDown']) {
+        const searchesBefore = mocks.searchInWorker.mock.calls.length;
+        const focusesBefore = mocks.focusFirstResult.mock.calls.length;
+        mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+        searchBar.dispatchEvent(new Event('input'));
+        searchBar.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
+        await vi.advanceTimersByTimeAsync(100);
+        expect(mocks.searchInWorker).toHaveBeenCalledTimes(searchesBefore + 1);
+
+        resolveSearch(makeSearchResult('Search results', '<li>Result</li>'));
+        await Promise.resolve();
+        expect(mocks.focusFirstResult).toHaveBeenCalledTimes(focusesBefore + 1);
+      }
+
+      const focusesBefore = mocks.focusFirstResult.mock.calls.length;
+      mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+      searchBar.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }));
+      searchBar.dispatchEvent(new Event('input'));
+      resolveSearch(makeSearchResult('Old results', '<li>Old</li>'));
+      await Promise.resolve();
+      expect(mocks.focusFirstResult).toHaveBeenCalledTimes(focusesBefore);
+      await vi.advanceTimersByTimeAsync(80);
+      expect(mocks.focusFirstResult).toHaveBeenCalledTimes(focusesBefore);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
