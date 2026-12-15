@@ -67,8 +67,7 @@ const search = (focusResult = false): void => {
     .catch((error: unknown) => console.error(`Search worker failed: ${error}`));
 };
 
-export const hiddenSearch = (): void => {
-  helper.getSearchPop().hidePopover();
+const finishSearch = (): void => {
   searchButton.ariaExpanded = 'false';
 
   if (searchAbort === null) {
@@ -80,11 +79,16 @@ export const hiddenSearch = (): void => {
   searchAbort = null;
 };
 
-const closedPopover = (ev: Event): void => {
-  const customEvent = ev as CustomEvent;
+export const hiddenSearch = (): void => {
+  helper.getSearchPop().hidePopover();
+  finishSearch();
+};
 
-  if (customEvent.detail?.newState === 'closed') {
-    hiddenSearch();
+const closedPopover = (ev: Event): void => {
+  const toggleEvent = ev as ToggleEvent;
+
+  if (toggleEvent.newState === 'closed') {
+    finishSearch();
   }
 };
 
@@ -127,6 +131,12 @@ const showSearch = (): void => {
   );
 
   elmPop.addEventListener('toggle', closedPopover, {
+    passive: true,
+    signal: searchAbort.signal,
+  });
+
+  // Invalidate requests as soon as closing starts, even if toggle events coalesce.
+  elmPop.addEventListener('beforetoggle', closedPopover, {
     passive: true,
     signal: searchAbort.signal,
   });

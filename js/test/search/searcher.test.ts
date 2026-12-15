@@ -192,5 +192,31 @@ describe('searcher', () => {
     searchBar.dispatchEvent(new Event('input'));
     await Promise.resolve();
     expect(mocks.searchInWorker).toHaveBeenCalledTimes(searchCallsBeforeClose);
+
+    button.click();
+    let resolveSearch!: (result: ArrayBuffer) => void;
+    mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+    searchBar.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }));
+
+    // Native toggle events expose newState directly.
+    mocks.popoverOpen = false;
+    popover.dispatchEvent(Object.assign(new Event('toggle'), { oldState: 'open', newState: 'closed' }));
+    expect(button.ariaExpanded).toBe('false');
+    button.click();
+    const updatesBeforeResponse = mocks.resultsUpdate.mock.calls.length;
+    resolveSearch(makeSearchResult('Old results', '<li>Old</li>'));
+    await Promise.resolve();
+    expect(mocks.resultsUpdate).toHaveBeenCalledTimes(updatesBeforeResponse);
+    expect(mocks.focusFirstResult).toHaveBeenCalledOnce();
+
+    mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+    searchBar.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true }));
+    popover.dispatchEvent(Object.assign(new Event('beforetoggle'), { oldState: 'open', newState: 'closed' }));
+    mocks.popoverOpen = false;
+    button.click();
+    resolveSearch(makeSearchResult('Old results', '<li>Old</li>'));
+    await Promise.resolve();
+    expect(mocks.resultsUpdate).toHaveBeenCalledTimes(updatesBeforeResponse);
+    expect(mocks.focusFirstResult).toHaveBeenCalledOnce();
   });
 });
