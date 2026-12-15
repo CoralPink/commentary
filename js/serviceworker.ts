@@ -1,6 +1,6 @@
 declare const self: ServiceWorkerGlobalScope;
 
-export const CACHE_VERSION = 'v11.25.2';
+export const CACHE_VERSION = 'v12.0.0';
 export const CACHE_URL = '/commentary/';
 
 const FALLBACK_IMAGE = 'favicon.png';
@@ -22,8 +22,6 @@ const installList = [
   'woff2/OpenSans-BoldItalic.woff2',
   'woff2/OpenSans-Italic.woff2',
   'woff2/FiraCode-VF.woff2',
-
-  'search_core_bg.wasm',
 ] as const;
 
 // Do not cache the specified destination
@@ -101,6 +99,8 @@ self.addEventListener('activate', (event: ExtendableEvent): void => {
 const putInCache = (request: Request, response: Response): Promise<void> =>
   caches.open(CACHE_VERSION).then(cache => cache.put(request, response));
 
+const isCacheableResponse = (response: Response): boolean => response.ok && response.status !== 206;
+
 const normalizeUrl = (request: Request, url: URL): Request => {
   const fileName = url.pathname.split('/').pop();
 
@@ -130,7 +130,7 @@ const usePreload = async (
 ): Promise<Response | undefined> => {
   const preload = await preloadResponse;
 
-  if (preload && saveToCache) {
+  if (preload && saveToCache && isCacheableResponse(preload)) {
     putInCache(request, preload.clone());
   }
 
@@ -184,7 +184,7 @@ const cacheHandler = async (request: Request, preloadResponse: PreloadResponsePr
     const responseFromNetwork = await fetch(request);
 
     // No cache processing for partial content
-    if (responseFromNetwork.status !== 206) {
+    if (isCacheableResponse(responseFromNetwork)) {
       putInCache(request, responseFromNetwork.clone());
     }
 

@@ -1,6 +1,11 @@
 @use 'variables' as var;
 @use "utils" as utils;
 
+// Let outside clicks reach the page so the popover can dismiss normally.
+#search-btn:disabled {
+  pointer-events: none;
+}
+
 #search-pop {
   inset-block: 2.8rem auto;
 
@@ -36,6 +41,10 @@
     font-weight: bold;
     padding: 1rem 0 0 0.3rem;
     color: var(--searchresults-header-fg);
+  }
+
+  #results-body:empty {
+    display: none;
   }
 }
 

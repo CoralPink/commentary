@@ -19,7 +19,7 @@ vi.mock('@/pagelist.ts', () => ({
   },
 }));
 
-vi.mock('@/searchHelper.ts', () => ({
+vi.mock('@/search/helper.ts', () => ({
   isSearchPopoverOpen: mocks.isSearchPopoverOpen,
 }));
 

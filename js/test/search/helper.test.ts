@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getSearchBar, getSearchButton, getSearchPop, isSearchPopoverOpen, requireElement } from '@/searchHelper.ts';
+import { getSearchBar, getSearchButton, getSearchPop, isSearchPopoverOpen, requireElement } from '@/search/helper.ts';
 
 describe('searchHelper', () => {
   beforeEach(() => {

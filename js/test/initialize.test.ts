@@ -21,11 +21,11 @@ vi.mock('@/constants.ts', () => ({
   ROOT_PATH: '/assets/',
 }));
 
-vi.mock('@/mark.ts', () => ({
+vi.mock('@/search/mark.ts', () => ({
   initMark: mocks.initMark,
 }));
 
-vi.mock('@/searcher.ts', () => ({
+vi.mock('@/search/searcher.ts', () => ({
   hiddenSearch: mocks.hiddenSearch,
   startupSearch: mocks.startupSearch,
 }));

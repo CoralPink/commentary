@@ -1,13 +1,12 @@
-import { ROOT_PATH } from './constants.ts';
-import * as helper from './searchHelper.ts';
-import { SearchResults } from './searchResults.ts';
+import { ROOT_PATH } from '@/constants.ts';
+import * as helper from './helper.ts';
+import { SearchResults } from './results.ts';
+import { initializeSearch, searchInWorker } from './worker/client.ts';
 
-import { loadStyleSheet } from './utils/css-loader.ts';
-import { fetchAndDecompress } from './utils/fetch.ts';
-import { listenToInputEvents } from './utils/input.ts';
-import toast from './utils/toast.ts';
-
-import initWasm, { Finder } from './search_core.js';
+import { loadStyleSheet } from '@/utils/css-loader.ts';
+import { fetchAndDecompress } from '@/utils/fetch.ts';
+import { listenToInputEvents } from '@/utils/input.ts';
+import toast from '@/utils/toast.ts';
 
 const FILE_STYLE_SEARCH = 'css/search.css';
 const FILE_INDEX = 'searchindex.json';
@@ -24,11 +23,12 @@ const TARGET_RESULTS_BODY = 'results-body';
 let searchButton: HTMLButtonElement;
 let resultsHeader: HTMLDivElement;
 let resultsList: SearchResults;
-let finder: Finder;
 let searchAbort: AbortController | null = null;
+let latestSearchId = 0;
+let focusSearchId: number | null = null;
 
-const showResults = (): void => {
-  const bytes = finder.search(helper.getSearchBar().value);
+const showResults = (buffer: ArrayBuffer): void => {
+  const bytes = new Uint8Array(buffer);
   const dv = new DataView(bytes.buffer);
 
   const headerLen = dv.getUint32(RESULT_HEADER_LEN_POSITION, true);
@@ -49,34 +49,63 @@ const showResults = (): void => {
   resultsList.update(new TextDecoder().decode(bytes.subarray(htmlStart, htmlEnd)));
 };
 
-export const hiddenSearch = (): void => {
-  helper.getSearchPop().hidePopover();
+const search = (focusResult = false): void => {
+  const id = ++latestSearchId;
+
+  focusSearchId = focusResult ? id : null;
+
+  void searchInWorker(helper.getSearchBar().value)
+    .then(result => {
+      if (id !== latestSearchId) {
+        return;
+      }
+
+      showResults(result);
+      if (focusSearchId === id) {
+        focusSearchId = null;
+        resultsList.focusFirstResult();
+      }
+    })
+    .catch((error: unknown) => console.error(`Search worker failed: ${error}`));
+};
+
+const finishSearch = (): void => {
   searchButton.ariaExpanded = 'false';
+  searchButton.disabled = false;
 
   if (searchAbort === null) {
     return;
   }
+
+  latestSearchId++;
+  focusSearchId = null;
   searchAbort.abort();
   searchAbort = null;
 };
 
-const closedPopover = (ev: Event): void => {
-  const customEvent = ev as CustomEvent;
+export const hiddenSearch = (): void => {
+  helper.getSearchPop().hidePopover();
 
-  if (customEvent.detail?.newState === 'closed') {
-    hiddenSearch();
+  finishSearch();
+};
+
+const closedPopover = (ev: Event): void => {
+  const toggleEvent = ev as ToggleEvent;
+
+  if (toggleEvent.newState === 'closed') {
+    finishSearch();
   }
 };
 
-const searchbarOnKeydown = (ev: KeyboardEvent): void => {
+const searchbarOnKeydown = (ev: KeyboardEvent, cancelPendingInput: () => void): void => {
   if (!(ev.key === 'ArrowDown' || ev.key === 'Enter')) {
     return;
   }
 
   ev.preventDefault();
+  cancelPendingInput();
 
-  showResults();
-  resultsList.focusFirstResult();
+  search(true);
 };
 
 const showSearch = (): void => {
@@ -88,15 +117,36 @@ const showSearch = (): void => {
 
   const elmPop = helper.getSearchPop();
   elmPop.showPopover();
+  searchButton.disabled = true;
 
   const elmSearchBar = helper.getSearchBar();
   elmSearchBar.select();
 
   searchAbort = new AbortController();
 
-  listenToInputEvents(elmSearchBar, searchAbort.signal, showResults, searchbarOnKeydown);
+  const cancelPendingInput: () => void = listenToInputEvents(elmSearchBar, searchAbort.signal, search, ev =>
+    searchbarOnKeydown(ev, cancelPendingInput),
+  );
+
+  elmSearchBar.addEventListener(
+    'input',
+    () => {
+      latestSearchId++;
+      focusSearchId = null;
+    },
+    {
+      passive: true,
+      signal: searchAbort.signal,
+    },
+  );
 
   elmPop.addEventListener('toggle', closedPopover, {
+    passive: true,
+    signal: searchAbort.signal,
+  });
+
+  // Invalidate requests as soon as closing starts, even if toggle events coalesce.
+  elmPop.addEventListener('beforetoggle', closedPopover, {
     passive: true,
     signal: searchAbort.signal,
   });
@@ -120,36 +170,37 @@ const bootSearch = async (): Promise<void> => {
   const cssPromise = loadStyleSheet(`${ROOT_PATH}${FILE_STYLE_SEARCH}`);
   const jsonPromise = fetchAndDecompress(`${ROOT_PATH}${FILE_INDEX}`);
 
-  const wasmPromise = initWasm();
-
   document.removeEventListener('keyup', bootSearchFromKey);
 
   searchButton.removeEventListener('click', bootSearch);
-  searchButton.addEventListener('click', showSearch, {
-    passive: true,
-  });
-
-  document.addEventListener('keyup', startSearchfromKey, {
-    passive: true,
-  });
 
   try {
-    const buf = await jsonPromise;
-    const data = JSON.parse(new TextDecoder().decode(buf));
+    const initialize = async (): Promise<void> => {
+      const buf = await jsonPromise;
+      const data = JSON.parse(new TextDecoder().decode(buf));
 
-    if (!data.doc_urls || !data.index.documentStore.docs) {
-      throw new Error('Missing required search data fields');
-    }
+      if (!data.doc_urls || !data.index.documentStore.docs) {
+        throw new Error('Missing required search data fields');
+      }
 
-    customElements.define('results-list', SearchResults);
+      customElements.define('results-list', SearchResults);
 
-    resultsHeader = helper.requireElement<HTMLDivElement>(TARGET_RESULTS_HEADER);
-    resultsList = helper.requireElement<SearchResults>(TARGET_RESULTS_BODY);
+      resultsHeader = helper.requireElement<HTMLDivElement>(TARGET_RESULTS_HEADER);
+      resultsList = helper.requireElement<SearchResults>(TARGET_RESULTS_BODY);
 
-    await wasmPromise;
-    finder = new Finder(ROOT_PATH, data.doc_urls, data.index.documentStore.docs);
+      await initializeSearch(ROOT_PATH, data.doc_urls, data.index.documentStore.docs);
+    };
 
-    await cssPromise;
+    await Promise.all([cssPromise, initialize()]);
+
+    searchButton.addEventListener('click', showSearch, {
+      passive: true,
+    });
+
+    document.addEventListener('keyup', startSearchfromKey, {
+      passive: true,
+    });
+
     showSearch();
   } catch (e: unknown) {
     searchButton.style.display = 'none';

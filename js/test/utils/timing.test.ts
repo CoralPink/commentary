@@ -43,6 +43,19 @@ describe('debounce', () => {
 
     expect(callback).toHaveBeenCalledOnce();
   });
+
+  it('cancels a pending call and accepts later calls', () => {
+    const callback = vi.fn();
+    const debounced = debounce(callback, 100);
+    debounced('old');
+    debounced.cancel();
+    vi.advanceTimersByTime(100);
+    expect(callback).not.toHaveBeenCalled();
+
+    debounced('new');
+    vi.advanceTimersByTime(100);
+    expect(callback).toHaveBeenCalledExactlyOnceWith('new');
+  });
 });
 
 describe('throttle', () => {

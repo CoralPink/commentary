@@ -1,4 +1,4 @@
-use crate::searcher::js_util::*;
+use crate::searcher::utils::js_object::*;
 
 use js_sys::Reflect;
 use wasm_bindgen::JsValue;

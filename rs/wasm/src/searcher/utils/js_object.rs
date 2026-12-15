@@ -7,5 +7,5 @@ pub fn convert_js_map_to_vec(obj: JsValue) -> Result<Vec<JsValue>, JsValue> {
 }
 
 #[cfg(test)]
-#[path = "../../tests/searcher/js_util.rs"]
+#[path = "../../../tests/searcher/js_object.rs"]
 mod tests;

@@ -1,10 +1,22 @@
-export const debounce = <T>(fn: (...args: T[]) => void, delay: number): ((...args: T[]) => void) => {
-  let timeoutId: ReturnType<typeof setTimeout>;
+type Debounced<T> = ((...args: T[]) => void) & { cancel: () => void };
 
-  return (...args: T[]) => {
+export const debounce = <T>(fn: (...args: T[]) => void, delay: number): Debounced<T> => {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+  const cancel = (): void => {
     clearTimeout(timeoutId);
-    timeoutId = setTimeout(() => fn(...args), delay);
+    timeoutId = undefined;
   };
+
+  const debounced = (...args: T[]): void => {
+    cancel();
+    timeoutId = setTimeout(() => {
+      timeoutId = undefined;
+      fn(...args);
+    }, delay);
+  };
+
+  return Object.assign(debounced, { cancel });
 };
 
 export const throttle = <T>(fn: (...args: T[]) => void, interval: number): ((...args: T[]) => void) => {

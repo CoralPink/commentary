@@ -127,4 +127,25 @@ describe('listenToInputEvents', () => {
     expect(onInput).not.toHaveBeenCalled();
     expect(onKeydown).not.toHaveBeenCalled();
   });
+
+  it('ignores a debounced input scheduled before the signal was aborted', async () => {
+    const input = createInput();
+    const controller = new AbortController();
+    const onInput = vi.fn();
+
+    listenToInputEvents(input, controller.signal, onInput, vi.fn(), 25);
+    input.dispatchEvent(new Event('input'));
+    await vi.advanceTimersByTimeAsync(10);
+    controller.abort();
+    await vi.advanceTimersByTimeAsync(15);
+
+    expect(onInput).not.toHaveBeenCalled();
+
+    const next = new AbortController();
+    listenToInputEvents(input, next.signal, onInput, vi.fn(), 25);
+    input.dispatchEvent(new Event('input'));
+    await vi.advanceTimersByTimeAsync(25);
+    expect(onInput).toHaveBeenCalledOnce();
+    next.abort();
+  });
 });

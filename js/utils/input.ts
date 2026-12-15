@@ -47,6 +47,7 @@ const setupSafariImeWorkaround = (
  * @param onInput Called after an input event, debounced by `debounceDelayMs`.
  * @param onKeydown Called for keyboard events outside of IME composition.
  * @param debounceDelayMs The debounce delay in milliseconds. Defaults to `DEFAULT_DEBOUNCE_DELAY_MS`.
+ * @returns A function that cancels a pending input callback.
  */
 export const listenToInputEvents = (
   element: HTMLInputElement,
@@ -54,10 +55,16 @@ export const listenToInputEvents = (
   onInput: () => void,
   onKeydown: (ev: KeyboardEvent) => void,
   debounceDelayMs: number = DEFAULT_DEBOUNCE_DELAY_MS,
-): void => {
+): (() => void) => {
   let skipComposedEnter = false;
 
-  const debounceInput = debounce((_: InputEvent) => onInput(), debounceDelayMs);
+  const debounceInput = debounce((_: InputEvent) => {
+    if (!signal.aborted) {
+      onInput();
+    }
+  }, debounceDelayMs);
+
+  signal.addEventListener('abort', debounceInput.cancel, { once: true });
 
   const keyDownProc = (ev: KeyboardEvent) => {
     if (ev.isComposing || skipComposedEnter) {
@@ -80,4 +87,6 @@ export const listenToInputEvents = (
   setupSafariImeWorkaround(element, signal, () => {
     skipComposedEnter = true;
   });
+
+  return debounceInput.cancel;
 };

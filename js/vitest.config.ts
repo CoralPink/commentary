@@ -5,15 +5,16 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: /^@\/search\/search_core\.js$/,
+        replacement: fileURLToPath(new URL('./test/mocks/search_core.ts', import.meta.url)),
+      },
+      {
         find: /^@\//,
         replacement: fileURLToPath(new URL('./', import.meta.url)),
       },
     ],
   },
   test: {
-    alias: {
-      './search_core.js': fileURLToPath(new URL('./test/mocks/search_core.ts', import.meta.url)),
-    },
     environment: 'happy-dom',
     environmentOptions: {
       happyDOM: {

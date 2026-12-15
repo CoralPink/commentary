@@ -21,8 +21,8 @@ wasm-opt ./pkg/search_core_bg.wasm \
 
 mv ./pkg/search_core_bg.opt.wasm ./pkg/search_core_bg.wasm
 
-cp pkg/search_core.js ../../js
-cp pkg/search_core.d.ts ../../js
+cp pkg/search_core.js ../../js/search
+cp pkg/search_core.d.ts ../../js/search
 cp pkg/search_core_bg.wasm ../../src
 
 popd

@@ -4,10 +4,10 @@ use crate::searcher::hits::HitScorer;
 
 fn render(body: &str, terms: &[String]) -> String {
     let doc = DocObject::dummy("999", body, "dam » my");
-    let mut builder = HtmlBuilder::new_for_results(terms.len());
+    let mut builder = SearchResultHtmlBuilder::new_for_results(terms.len());
     builder.write_highlighted_excerpt(&doc.body, terms);
 
-    String::from_utf8_lossy(&builder.buf).to_string()
+    String::from_utf8_lossy(builder.html.as_bytes()).to_string()
 }
 
 #[test]
@@ -116,7 +116,7 @@ fn escapes_html_special_characters_in_excerpt_text() {
 
 #[test]
 fn finish_encodes_header_and_html_lengths_before_payloads() {
-    let mut builder = HtmlBuilder::new_for_results(1);
+    let mut builder = SearchResultHtmlBuilder::new_for_results(1);
     builder.write_highlighted_excerpt("rust", &["rust".into()]);
 
     let result = builder.finish("1 result");
@@ -132,12 +132,12 @@ fn finish_encodes_header_and_html_lengths_before_payloads() {
 
 #[test]
 fn clear_reuses_builder_without_leaking_previous_html() {
-    let mut builder = HtmlBuilder::new_for_results(1);
+    let mut builder = SearchResultHtmlBuilder::new_for_results(1);
     builder.write_highlighted_excerpt("rust", &["rust".into()]);
     builder.clear();
     builder.write_highlighted_excerpt("wasm", &["wasm".into()]);
 
-    assert_eq!(String::from_utf8_lossy(&builder.buf), "<mark>wasm</mark>");
+    assert_eq!(String::from_utf8_lossy(builder.html.as_bytes()), "<mark>wasm</mark>");
 }
 
 #[test]
@@ -146,10 +146,10 @@ fn renders_result_links_labels_scores_and_encoded_mark_terms() {
     let urls = vec!["guide.html#intro".to_string()];
     let terms = vec!["rust".to_string()];
     let hits = HitScorer::new(&terms).compute(docs.iter());
-    let mut builder = HtmlBuilder::new_for_results(1);
+    let mut builder = SearchResultHtmlBuilder::new_for_results(1);
 
     let rendered = builder.build_search_result("/root/", &urls, hits, &terms);
-    let html = String::from_utf8_lossy(&builder.buf);
+    let html = String::from_utf8_lossy(builder.html.as_bytes());
 
     assert_eq!(rendered, 1);
     assert!(html.contains("data-href=\"/root/guide.html?mark=rust#intro\""));
@@ -165,18 +165,18 @@ fn skips_hits_without_a_corresponding_url() {
     let urls = vec!["guide.html".to_string()];
     let terms = vec!["rust".to_string()];
     let hits = HitScorer::new(&terms).compute(docs.iter());
-    let mut builder = HtmlBuilder::new_for_results(1);
+    let mut builder = SearchResultHtmlBuilder::new_for_results(1);
 
     assert_eq!(builder.build_search_result("/", &urls, hits, &terms), 0);
-    assert!(builder.buf.is_empty());
+    assert!(builder.html.as_bytes().is_empty());
 }
 
 #[test]
 fn percent_encodes_query_terms_using_rfc3986_unreserved_characters() {
-    let mut builder = HtmlBuilder::new_for_results(1);
+    let mut builder = SearchResultHtmlBuilder::new_for_results(1);
     builder.write_mark(&["c++".into(), "東京".into()]);
 
-    assert_eq!(builder.buf, b"?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC");
+    assert_eq!(builder.html.as_bytes(), b"?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC");
 }
 
 #[test]

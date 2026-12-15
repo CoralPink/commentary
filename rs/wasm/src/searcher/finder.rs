@@ -7,7 +7,7 @@
 use crate::searcher::constants::*;
 use crate::searcher::doc::DocObject;
 use crate::searcher::hits::HitScorer;
-use crate::searcher::html_builder::HtmlBuilder;
+use crate::searcher::search_result_html::SearchResultHtmlBuilder;
 
 use js_sys::Array;
 use std::cell::RefCell;
@@ -18,7 +18,7 @@ pub struct Finder {
     root_path: String,
     url_table: Vec<String>,
     store_doc: Vec<DocObject>,
-    html_builder: RefCell<HtmlBuilder>,
+    result_html_builder: RefCell<SearchResultHtmlBuilder>,
 }
 
 #[wasm_bindgen]
@@ -40,34 +40,39 @@ impl Finder {
                     .collect::<Result<Vec<_>, _>>()?
             },
             store_doc: DocObject::vec_from_js(docs)?,
-            html_builder: RefCell::new(HtmlBuilder::new_for_results(LIMIT_RESULTS)),
+            result_html_builder: RefCell::new(SearchResultHtmlBuilder::new_for_results(LIMIT_RESULTS)),
         })
     }
 
     pub fn search(&self, value: &str) -> Box<[u8]> {
-        let terms = value.trim();
-        let mut builder = self.html_builder.borrow_mut();
-
-        builder.clear();
-
-        if terms.len() <= 1 {
-            return builder.finish(MESSAGE_INITIAL);
-        }
-
         let normalized_terms: Vec<String> = value
             .split_whitespace()
             .take(SEARCH_TERM_MAX)
-            .map(|t| t.to_ascii_lowercase())
+            .map(str::to_ascii_lowercase)
             .collect();
 
-        let hit = builder.build_search_result(
-            &self.root_path,
-            &self.url_table,
-            HitScorer::new(&normalized_terms).compute(self.store_doc.iter()),
-            &normalized_terms,
-        );
+        let results = HitScorer::new(&normalized_terms).compute(self.store_doc.iter());
 
-        builder.finish(&MESSAGE_RESULT.replace("{1}", &hit.to_string()).replace("{2}", terms))
+        let mut builder = self.result_html_builder.borrow_mut();
+        builder.clear();
+
+        let result_count = builder.build_search_result(&self.root_path, &self.url_table, results, &normalized_terms);
+
+        let message = if result_count == 0 {
+            let query = value.trim();
+
+            if query.is_empty() {
+                String::new()
+            } else {
+                format!("0 search results for : {query}")
+            }
+        } else {
+            let result_label = if result_count == 1 { "result" } else { "results" };
+
+            format!("{result_count} search {result_label}")
+        };
+
+        builder.finish(&message)
     }
 }
 
