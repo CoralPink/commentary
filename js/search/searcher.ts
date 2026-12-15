@@ -51,7 +51,9 @@ const showResults = (buffer: ArrayBuffer): void => {
 
 const search = (focusResult = false): void => {
   const id = ++latestSearchId;
+
   focusSearchId = focusResult ? id : null;
+
   void searchInWorker(helper.getSearchBar().value)
     .then(result => {
       if (id !== latestSearchId) {
@@ -73,6 +75,7 @@ const finishSearch = (): void => {
   if (searchAbort === null) {
     return;
   }
+
   latestSearchId++;
   focusSearchId = null;
   searchAbort.abort();
@@ -81,6 +84,7 @@ const finishSearch = (): void => {
 
 export const hiddenSearch = (): void => {
   helper.getSearchPop().hidePopover();
+
   finishSearch();
 };
 
@@ -184,10 +188,8 @@ const bootSearch = async (): Promise<void> => {
     resultsHeader = helper.requireElement<HTMLDivElement>(TARGET_RESULTS_HEADER);
     resultsList = helper.requireElement<SearchResults>(TARGET_RESULTS_BODY);
 
-    await Promise.all([
-      cssPromise,
-      initializeSearch(ROOT_PATH, data.doc_urls, data.index.documentStore.docs),
-    ]);
+    await Promise.all([cssPromise, initializeSearch(ROOT_PATH, data.doc_urls, data.index.documentStore.docs)]);
+
     showSearch();
   } catch (e: unknown) {
     searchButton.style.display = 'none';
