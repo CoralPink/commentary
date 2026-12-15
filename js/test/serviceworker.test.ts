@@ -27,9 +27,11 @@ const createResponse = (
   response: Response;
   clone: Response;
 } => {
-  const clone = { status } as Response;
+  const ok = status >= 200 && status < 300;
+  const clone = { status, ok } as Response;
   const response = {
     status,
+    ok,
     clone: vi.fn(() => clone),
   } as unknown as Response;
 
@@ -250,5 +252,40 @@ describe('serviceworker', () => {
 
     expect(responsePromise).toBeDefined();
     await expect(responsePromise).resolves.toBe(fallback);
+  });
+
+  it('does not cache HTTP errors or partial responses, and can fetch the resource again', async () => {
+    const request = createRequest('https://example.test/search_core_bg.wasm');
+    const unavailable = createResponse(503);
+    const partial = createResponse(206);
+    const success = createResponse();
+    mocks.fetch.mockResolvedValueOnce(unavailable.response).mockResolvedValueOnce(partial.response).mockResolvedValueOnce(success.response);
+
+    const fetchResource = async (): Promise<Response> => {
+      let result!: Promise<Response>;
+      handlers.get('fetch')?.({ request, respondWith: (promise: Promise<Response>) => { result = promise; } });
+      return result;
+    };
+
+    await expect(fetchResource()).resolves.toBe(unavailable.response);
+    await expect(fetchResource()).resolves.toBe(partial.response);
+    expect(mocks.cachePut).not.toHaveBeenCalled();
+    await expect(fetchResource()).resolves.toBe(success.response);
+    await vi.waitFor(() => expect(mocks.cachePut).toHaveBeenCalledWith(request, success.clone));
+    expect(mocks.fetch).toHaveBeenCalledTimes(3);
+    expect(mocks.cachePut).toHaveBeenCalledOnce();
+  });
+
+  it('does not cache an unsuccessful preload response', async () => {
+    const request = createRequest('https://example.test/search-worker.js', 'script');
+    const { response } = createResponse(503);
+    let result!: Promise<Response>;
+    handlers.get('fetch')?.({
+      request,
+      preloadResponse: Promise.resolve(response),
+      respondWith: (promise: Promise<Response>) => { result = promise; },
+    });
+    await expect(result).resolves.toBe(response);
+    expect(mocks.cachePut).not.toHaveBeenCalled();
   });
 });

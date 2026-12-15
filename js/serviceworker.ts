@@ -99,6 +99,8 @@ self.addEventListener('activate', (event: ExtendableEvent): void => {
 const putInCache = (request: Request, response: Response): Promise<void> =>
   caches.open(CACHE_VERSION).then(cache => cache.put(request, response));
 
+const isCacheableResponse = (response: Response): boolean => response.ok && response.status !== 206;
+
 const normalizeUrl = (request: Request, url: URL): Request => {
   const fileName = url.pathname.split('/').pop();
 
@@ -128,7 +130,7 @@ const usePreload = async (
 ): Promise<Response | undefined> => {
   const preload = await preloadResponse;
 
-  if (preload && saveToCache) {
+  if (preload && saveToCache && isCacheableResponse(preload)) {
     putInCache(request, preload.clone());
   }
 
@@ -182,7 +184,7 @@ const cacheHandler = async (request: Request, preloadResponse: PreloadResponsePr
     const responseFromNetwork = await fetch(request);
 
     // No cache processing for partial content
-    if (responseFromNetwork.status !== 206) {
+    if (isCacheableResponse(responseFromNetwork)) {
       putInCache(request, responseFromNetwork.clone());
     }
 
