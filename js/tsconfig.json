@@ -39,9 +39,6 @@
     "utils/**/*.ts",
 
     "test/**/*.test.ts"
-
-    // Not currently in use
-    // "webworker/**/*.ts"
   ],
   "exclude": ["dist/", "node_modules/"]
 }
