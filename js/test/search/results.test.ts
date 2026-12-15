@@ -13,7 +13,7 @@ vi.mock('@/search/mark.ts', () => ({
   updateMark: mocks.updateMark,
 }));
 
-vi.mock('@/search/searchHelper.ts', () => ({
+vi.mock('@/search/helper.ts', () => ({
   getSearchBar: mocks.getSearchBar,
 }));
 
@@ -53,7 +53,7 @@ describe('SearchResults', () => {
   let locationDescriptor: PropertyDescriptor | undefined;
 
   beforeAll(async () => {
-    const { SearchResults } = await import('@/search/searchResults.ts');
+    const { SearchResults } = await import('@/search/results.ts');
 
     if (customElements.get(TAG_NAME) === undefined) {
       customElements.define(TAG_NAME, SearchResults);

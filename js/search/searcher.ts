@@ -1,7 +1,7 @@
 import { ROOT_PATH } from '../constants.ts';
-import * as helper from './searchHelper.ts';
-import { SearchResults } from './searchResults.ts';
-import { initializeSearch, searchInWorker } from './searchWorkerClient.ts';
+import * as helper from './helper.ts';
+import { SearchResults } from './results.ts';
+import { initializeSearch, searchInWorker } from './worker/client.ts';
 
 import { loadStyleSheet } from '../utils/css-loader.ts';
 import { fetchAndDecompress } from '../utils/fetch.ts';

@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
   toastError: vi.fn(),
 }));
 
-vi.mock('@/search/searchWorkerClient.ts', () => ({
+vi.mock('@/search/worker/client.ts', () => ({
   initializeSearch: mocks.initializeSearch,
   searchInWorker: mocks.searchInWorker,
 }));
@@ -27,7 +27,7 @@ vi.mock('@/constants.ts', () => ({
   ROOT_PATH: '/',
 }));
 
-vi.mock('@/search/searchHelper.ts', () => ({
+vi.mock('@/search/helper.ts', () => ({
   getSearchButton: () => document.querySelector('#search-btn'),
   getSearchPop: () => document.querySelector('#search-pop'),
   getSearchBar: () => document.querySelector('#searchbar'),
@@ -35,7 +35,7 @@ vi.mock('@/search/searchHelper.ts', () => ({
   requireElement: (id: string) => document.getElementById(id),
 }));
 
-vi.mock('@/search/searchResults.ts', () => ({
+vi.mock('@/search/results.ts', () => ({
   SearchResults: class extends HTMLElement {
     clear(): void {
       mocks.resultsClear();

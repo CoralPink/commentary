@@ -4,7 +4,7 @@ const ENTRIES = [
   { name: 'initialize', input: './initialize.ts' },
   { name: 'navigation', input: './navigation.ts' },
   { name: 'serviceworker', input: './serviceworker.ts' },
-  { name: 'search-worker', input: './search/search-worker.ts' },
+  { name: 'search-worker', input: './search/worker/entry.ts' },
 
   { name: 'codeblock', input: './extensions/codeblock.ts' },
   { name: 'footnote', input: './extensions/footnote.ts' },

@@ -1,5 +1,5 @@
 import { updateMark } from './mark.ts';
-import { getSearchBar } from './searchHelper.ts';
+import { getSearchBar } from './helper.ts';
 
 import { setHTML } from '../utils/html-sanitizer.ts';
 

@@ -1,32 +1,20 @@
-import { ROOT_PATH } from '../constants.ts';
-import {
-  REQUEST_TYPE_INITIALIZE_SEARCH,
-  REQUEST_TYPE_INITIALIZE_WASM,
-  REQUEST_TYPE_MATCH,
-  REQUEST_TYPE_SEARCH,
-} from './searchWorkerProtocol.ts';
-
-export type MarkMatchResult = {
-  index: { start: number; end: number }[];
-  hadMatch: boolean;
-};
-
-type WorkerResponse =
-  | { type: 'ready'; id: number }
-  | { type: 'search-result'; id: number; result: ArrayBuffer }
-  | { type: 'mark-result'; id: number; result: MarkMatchResult }
-  | { type: 'error'; id: number; error: string };
+import { ROOT_PATH } from '../../constants.ts';
+import * as protocol from './protocol.ts';
 
 type PendingRequest = {
-  resolve: (response: WorkerResponse) => void;
+  resolve: (response: protocol.SearchWorkerResponse) => void;
   reject: (error: Error) => void;
 };
 
-type WorkerRequest = Record<string, unknown> & { id: number };
+type ReadyResponse = Extract<protocol.SearchWorkerResponse, { type: typeof protocol.RESPONSE_TYPE_READY }>;
+type SearchResultResponse = Extract<
+  protocol.SearchWorkerResponse,
+  { type: typeof protocol.RESPONSE_TYPE_SEARCH_RESULT }
+>;
+type MarkResultResponse = Extract<protocol.SearchWorkerResponse, { type: typeof protocol.RESPONSE_TYPE_MARK_RESULT }>;
 
 let worker: Worker | null = null;
 let nextRequestId = 0;
-let wasmReady: Promise<void> | null = null;
 let searchReady: Promise<void> | null = null;
 const pendingRequests = new Map<number, PendingRequest>();
 
@@ -40,12 +28,11 @@ const rejectPendingRequests = (error: Error): void => {
 const resetWorker = (error: Error): void => {
   worker?.terminate();
   worker = null;
-  wasmReady = null;
   searchReady = null;
   rejectPendingRequests(error);
 };
 
-const onWorkerMessage = (event: MessageEvent<WorkerResponse>): void => {
+const onWorkerMessage = (event: MessageEvent<protocol.SearchWorkerResponse>): void => {
   const response = event.data;
   const pending = pendingRequests.get(response.id);
 
@@ -55,7 +42,7 @@ const onWorkerMessage = (event: MessageEvent<WorkerResponse>): void => {
 
   pendingRequests.delete(response.id);
 
-  if (response.type === 'error') {
+  if (response.type === protocol.RESPONSE_TYPE_ERROR) {
     pending.reject(new Error(response.error));
   } else {
     pending.resolve(response);
@@ -81,7 +68,9 @@ const getWorker = (): Worker => {
   return nextWorker;
 };
 
-const sendRequest = <T extends WorkerResponse>(request: Omit<WorkerRequest, 'id'>): Promise<T> => {
+const sendRequest = <T extends protocol.SearchWorkerResponse>(
+  request: protocol.SearchWorkerRequestPayload,
+): Promise<T> => {
   const activeWorker = getWorker();
   const id = ++nextRequestId;
 
@@ -100,29 +89,14 @@ const sendRequest = <T extends WorkerResponse>(request: Omit<WorkerRequest, 'id'
   });
 };
 
-const ensureWasm = (): Promise<void> => {
-  if (wasmReady === null) {
-    wasmReady = sendRequest<{ type: 'ready'; id: number }>({ type: REQUEST_TYPE_INITIALIZE_WASM })
-      .then(() => undefined)
-      .catch(error => {
-        wasmReady = null;
-        throw error;
-      });
-  }
-
-  return wasmReady;
-};
-
 export const initializeSearch = async (
   rootPath: string,
   docUrls: string[],
   docs: Record<string, unknown>,
 ): Promise<void> => {
-  await ensureWasm();
-
   if (searchReady === null) {
-    searchReady = sendRequest<{ type: 'ready'; id: number }>({
-      type: REQUEST_TYPE_INITIALIZE_SEARCH,
+    searchReady = sendRequest<ReadyResponse>({
+      type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH,
       rootPath,
       docUrls,
       docs,
@@ -143,18 +117,17 @@ export const searchInWorker = async (query: string): Promise<ArrayBuffer> => {
   }
 
   await searchReady;
-  const response = await sendRequest<{ type: 'search-result'; id: number; result: ArrayBuffer }>({
-    type: REQUEST_TYPE_SEARCH,
+  const response = await sendRequest<SearchResultResponse>({
+    type: protocol.REQUEST_TYPE_SEARCH,
     query,
   });
 
   return response.result;
 };
 
-export const matchInWorker = async (term: string, text: string): Promise<MarkMatchResult> => {
-  await ensureWasm();
-  const response = await sendRequest<{ type: 'mark-result'; id: number; result: MarkMatchResult }>({
-    type: REQUEST_TYPE_MATCH,
+export const matchInWorker = async (term: string, text: string): Promise<protocol.MarkMatchResult> => {
+  const response = await sendRequest<MarkResultResponse>({
+    type: protocol.REQUEST_TYPE_MATCH,
     term,
     text,
   });

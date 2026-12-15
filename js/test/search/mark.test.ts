@@ -6,6 +6,7 @@ type MatchResult = { index: { start: number; end: number }[]; hadMatch: boolean 
 
 const mocks = vi.hoisted(() => ({
   cycle: 1,
+  popoverOpen: false,
   matchInWorker: vi.fn<(term: string, text: string) => Promise<MatchResult>>(),
   highlights: {
     clear: vi.fn(),
@@ -13,11 +14,11 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('@/search/searchHelper.ts', () => ({
-  isSearchPopoverOpen: vi.fn(() => false),
+vi.mock('@/search/helper.ts', () => ({
+  isSearchPopoverOpen: () => mocks.popoverOpen,
 }));
 
-vi.mock('@/search/searchWorkerClient.ts', () => ({
+vi.mock('@/search/worker/client.ts', () => ({
   matchInWorker: mocks.matchInWorker,
 }));
 
@@ -76,6 +77,7 @@ describe('mark', () => {
 
     document.body.replaceChildren();
     mocks.cycle = 1;
+    mocks.popoverOpen = false;
 
     locationDescriptor = Object.getOwnPropertyDescriptor(window, 'location');
     testLocation = new URL('https://example.test/');
@@ -107,6 +109,9 @@ describe('mark', () => {
   });
 
   afterEach(() => {
+    setMarkParam(null);
+    mark.initMark(document.createElement('article'), mocks.cycle);
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.resetModules();
 
@@ -266,5 +271,99 @@ describe('mark', () => {
 
     expect(mocks.highlights.clear).toHaveBeenCalledOnce();
     expect(mocks.highlights.set).not.toHaveBeenCalled();
+  });
+
+  it('hides the button and clears highlights when the mark parameter is absent or empty', () => {
+    const { article, button } = createFixture();
+    button.classList.remove('hidden');
+
+    setMarkParam(null);
+    mark.initMark(article, mocks.cycle);
+    expect(button.classList.contains('hidden')).toBe(true);
+    expect(mocks.highlights.clear).toHaveBeenCalledOnce();
+
+    setMarkParam('');
+    mark.initMark(article, mocks.cycle);
+    expect(mocks.highlights.clear).toHaveBeenCalledTimes(2);
+    expect(mocks.matchInWorker).not.toHaveBeenCalled();
+  });
+
+  it('hides the button when there is no match or the worker fails', async () => {
+    const { article, button } = createFixture();
+    button.classList.remove('hidden');
+    mocks.matchInWorker.mockResolvedValueOnce({ index: [], hadMatch: false });
+    mark.initMark(article, mocks.cycle);
+    await flushPromises();
+    expect(button.classList.contains('hidden')).toBe(true);
+    expect(mocks.highlights.clear).toHaveBeenCalledOnce();
+
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const error = new Error('worker failed');
+    mocks.matchInWorker.mockRejectedValueOnce(error);
+    mark.initMark(article, mocks.cycle);
+    await flushPromises();
+    expect(log).toHaveBeenCalledWith('calcHighlight: ', error);
+    expect(mocks.highlights.clear).toHaveBeenCalledTimes(2);
+    expect(mocks.highlights.set).not.toHaveBeenCalled();
+  });
+
+  it('maps a match spanning text nodes to a range in each node', async () => {
+    const { article } = createFixture();
+    article.innerHTML = 'ab<em>cd</em>ef';
+    mocks.matchInWorker.mockResolvedValueOnce({ index: [{ start: 1, end: 5 }], hadMatch: true });
+    mark.initMark(article, mocks.cycle);
+    await flushPromises();
+
+    expect(mocks.matchInWorker).toHaveBeenCalledWith('old', 'abcdef');
+    const highlight = mocks.highlights.set.mock.calls[0]?.[1] as TestHighlight;
+    expect(highlight.ranges.map(range => [range.startOffset, range.endOffset])).toEqual([[1, 2], [0, 2], [0, 1]]);
+    expect(highlight.ranges.map(range => range.toString())).toEqual(['b', 'cd', 'e']);
+  });
+
+  it('toggles marking with the button and keyboard while the search popover is closed', async () => {
+    const { button } = createFixture();
+    mark.updateMark();
+    await flushPromises();
+    expect(button.ariaPressed).toBe('true');
+    button.click();
+    expect(button.ariaPressed).toBe('false');
+    expect(mocks.highlights.clear).toHaveBeenCalledOnce();
+
+    mocks.popoverOpen = true;
+    document.dispatchEvent(new KeyboardEvent('keyup', { key: 'M' }));
+    document.dispatchEvent(new KeyboardEvent('keyup', { key: 'x' }));
+    expect(mocks.matchInWorker).toHaveBeenCalledOnce();
+    mocks.popoverOpen = false;
+    document.dispatchEvent(new KeyboardEvent('keyup', { key: 'M' }));
+    await flushPromises();
+    expect(button.ariaPressed).toBe('true');
+    expect(mocks.matchInWorker).toHaveBeenCalledTimes(2);
+
+    mocks.popoverOpen = true;
+    document.dispatchEvent(new KeyboardEvent('keyup', { key: 'm' }));
+    expect(button.ariaPressed).toBe('true');
+    mocks.popoverOpen = false;
+    document.dispatchEvent(new KeyboardEvent('keyup', { key: 'm' }));
+    expect(button.ariaPressed).toBe('false');
+    expect(mocks.highlights.clear).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores missing article and missing or invalid buttons', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    mark.updateMark();
+    expect(log).toHaveBeenCalledWith('updateMark: article element not found');
+    mark.unmarking();
+    const { article, button } = createFixture();
+    button.remove();
+    const invalidButton = document.createElement('div');
+    invalidButton.id = 'mark-btn';
+    document.body.append(invalidButton);
+    mark.unmarking();
+    mark.initMark(article, mocks.cycle);
+    await flushPromises();
+    expect(mocks.highlights.set).toHaveBeenCalledOnce();
+    setMarkParam(null);
+    mark.initMark(article, mocks.cycle);
+    expect(mocks.highlights.clear).toHaveBeenCalledTimes(3);
   });
 });
