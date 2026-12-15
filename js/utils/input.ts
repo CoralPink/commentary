@@ -57,7 +57,11 @@ export const listenToInputEvents = (
 ): void => {
   let skipComposedEnter = false;
 
-  const debounceInput = debounce((_: InputEvent) => onInput(), debounceDelayMs);
+  const debounceInput = debounce((_: InputEvent) => {
+    if (!signal.aborted) {
+      onInput();
+    }
+  }, debounceDelayMs);
 
   const keyDownProc = (ev: KeyboardEvent) => {
     if (ev.isComposing || skipComposedEnter) {
