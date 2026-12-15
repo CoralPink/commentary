@@ -5,6 +5,10 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: /^@\/search\/search_core\.js$/,
+        replacement: fileURLToPath(new URL('./test/mocks/search_core.ts', import.meta.url)),
+      },
+      {
         find: /^@\//,
         replacement: fileURLToPath(new URL('./', import.meta.url)),
       },
