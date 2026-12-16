@@ -134,7 +134,7 @@ jobs:
             rs/wasm
 
       - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           target: wasm32-unknown-unknown
           cache-workspaces: rs/wasm
@@ -397,7 +397,7 @@ jobs:
           cp -r artifacts/css src
 
       - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache-workspaces: |
             rs/mdbook-footnote -> target
