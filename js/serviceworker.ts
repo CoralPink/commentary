@@ -1,6 +1,6 @@
 declare const self: ServiceWorkerGlobalScope;
 
-export const CACHE_VERSION = 'v12.0.0';
+export const CACHE_VERSION = 'v12.0.1';
 export const CACHE_URL = '/commentary/';
 
 const FALLBACK_IMAGE = 'favicon.png';
@@ -131,9 +131,6 @@ const isBypassRequest = (request: Request): boolean => {
   return false;
 };
 
-const handleNavigation = async (request: Request, preloadResponse: PreloadResponsePromise): NetworkStrategyResult =>
-  (await preloadResponse) ?? fetch(request);
-
 const shouldCache = (request: Request, url: URL): boolean => {
   const fileName = url.pathname.split('/').pop();
 
@@ -156,37 +153,34 @@ const shouldCache = (request: Request, url: URL): boolean => {
   return cacheableExtensions.has(fileName.split('.').pop() ?? '');
 };
 
-const cacheHandler = async (
-  event: FetchEvent,
-  request: Request,
-  preloadResponse: PreloadResponsePromise,
-): NetworkStrategyResult => {
-  const responseFromCache = await caches.match(request);
+const handleRequest = async (event: FetchEvent, request: Request, url: URL): NetworkStrategyResult => {
+  const preload: PreloadResponsePromise = event.preloadResponse?.catch(() => undefined);
+  const useCache = shouldCache(request, url);
 
-  if (responseFromCache) {
-    return responseFromCache;
+  if (useCache) {
+    const cached = await caches.match(request);
+    if (cached) {
+      return cached;
+    }
   }
 
   let response: Response;
-
   try {
-    response = (await preloadResponse) ?? (await fetch(request));
+    response = (await preload) ?? (await fetch(request));
   } catch (error) {
-    const fallbackResponse = await caches.match(`${CACHE_URL}${FALLBACK_IMAGE}`);
+    // URL normalization can replace the request and lose its original destination.
+    if (event.request.destination === 'image') {
+      const fallback = await caches.match(`${CACHE_URL}${FALLBACK_IMAGE}`);
 
-    if (fallbackResponse) {
-      return fallbackResponse;
+      if (fallback) {
+        return fallback;
+      }
     }
 
-    // when even the fallback response is not available,
-    // there is nothing we can do, but we must always return a Response object
-    return new Response(`Network error happened: ${String(error)}`, {
-      status: 408,
-      headers: { 'Content-Type': 'text/plain' },
-    });
+    throw error;
   }
 
-  if (isCacheableResponse(response)) {
+  if (useCache && isCacheableResponse(response)) {
     event.waitUntil(putInCache(request, response));
   }
 
@@ -207,8 +201,5 @@ self.addEventListener('fetch', (event: FetchEvent): void => {
     return;
   }
 
-  const preload = event.preloadResponse?.catch(() => undefined);
-  event.respondWith(
-    shouldCache(request, url) ? cacheHandler(event, request, preload) : handleNavigation(request, preload),
-  );
+  event.respondWith(handleRequest(event, request, url));
 });

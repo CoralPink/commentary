@@ -241,27 +241,58 @@ describe('serviceworker', () => {
     expect(warn).toHaveBeenCalledWith('Cache write failed:', request.url, error);
   });
 
-  it('returns the fallback image when the network request fails', async () => {
-    const request = createRequest('https://example.test/app.js', 'script');
-    const fallback = { status: 200 } as Response;
-
-    mocks.cacheMatch.mockImplementation((key: Request | string) =>
-      key === `${CACHE_URL}favicon.png` ? Promise.resolve(fallback) : Promise.resolve(undefined),
+  it.each(['photo.jpg', 'favicon.svg'])('falls back to the cached favicon for offline image %s', async file => {
+    const { event, respondWith } = makeEvent(createRequest(`https://example.test/${file}`, 'image'));
+    const { response } = createResponse();
+    mocks.cacheMatch.mockImplementation(async (key: Request | string) =>
+      key === `${CACHE_URL}favicon.png` ? response : undefined,
     );
     mocks.fetch.mockRejectedValue(new Error('offline'));
 
-    let responsePromise: Promise<Response> | undefined;
+    handlers.get('fetch')?.(event);
 
-    handlers.get('fetch')?.({
-      request,
-      preloadResponse: Promise.resolve(undefined),
-      respondWith: (promise: Promise<Response>) => {
-        responsePromise = promise;
-      },
-    });
+    await expect(respondWith.mock.calls[0]?.[0]).resolves.toBe(response);
+    expect(mocks.cachePut).not.toHaveBeenCalled();
+  });
 
-    expect(responsePromise).toBeDefined();
-    await expect(responsePromise).resolves.toBe(fallback);
+  it('propagates the network error when the fallback image is missing', async () => {
+    const { event, respondWith } = makeEvent(createRequest('https://example.test/photo.jpg', 'image'));
+    const error = new Error('offline');
+    mocks.fetch.mockRejectedValue(error);
+
+    handlers.get('fetch')?.(event);
+
+    await expect(respondWith.mock.calls[0]?.[0]).rejects.toBe(error);
+    expect(mocks.cacheMatch).toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);
+  });
+
+  it('leaves ordinary images uncached', async () => {
+    const { event, respondWith } = makeEvent(createRequest('https://example.test/photo.jpg', 'image'));
+    const { response } = createResponse();
+    mocks.fetch.mockResolvedValue(response);
+
+    handlers.get('fetch')?.(event);
+
+    await expect(respondWith.mock.calls[0]?.[0]).resolves.toBe(response);
+    expect(mocks.cacheMatch).not.toHaveBeenCalled();
+    expect(mocks.cachePut).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    createRequest('https://example.test/app.js', 'script'),
+    createRequest('https://example.test/commentary/pagelist.html'),
+  ])('propagates the network error for $url even with a cached favicon', async request => {
+    const { event, respondWith } = makeEvent(request);
+    const error = new Error('offline');
+    mocks.cacheMatch.mockImplementation(async (key: Request | string) =>
+      key === `${CACHE_URL}favicon.png` ? createResponse().response : undefined,
+    );
+    mocks.fetch.mockRejectedValue(error);
+
+    handlers.get('fetch')?.(event);
+
+    await expect(respondWith.mock.calls[0]?.[0]).rejects.toBe(error);
+    expect(mocks.cacheMatch).not.toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);
   });
 
   it('does not cache HTTP errors or partial responses, and can fetch the resource again', async () => {
