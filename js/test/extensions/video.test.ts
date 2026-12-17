@@ -22,10 +22,7 @@ class FakeIntersectionObserver {
   disconnect = vi.fn();
 
   trigger(target: Element, isIntersecting = true): void {
-    this.callback(
-      [{ target, isIntersecting } as IntersectionObserverEntry],
-      this as unknown as IntersectionObserver,
-    );
+    this.callback([{ target, isIntersecting } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
   }
 }
 

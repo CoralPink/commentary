@@ -1,5 +1,5 @@
 @use 'variables' as var;
-@use "utils" as utils;
+@use 'utils';
 
 $toc-inline-offset: 5rem !default;
 
@@ -17,7 +17,11 @@ $toc-inline-offset: 5rem !default;
 
   &.active {
     color: var(--active-fg);
-    background: linear-gradient($angle, rgb(var(--active-bg-r), var(--active-bg-g), var(--active-bg-b)) 64%, transparent);
+    background: linear-gradient(
+      $angle,
+      rgb(var(--active-bg-r), var(--active-bg-g), var(--active-bg-b)) 64%,
+      transparent
+    );
   }
 }
 
@@ -30,8 +34,8 @@ $toc-inline-offset: 5rem !default;
   contain: paint;
 
   @media (max-width: var.$breakpoint-ui-wide) {
-    right: .6rem;
-    bottom: .6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
     overflow: hidden;
 
     @include utils.filter-glass($radius: 1.6rem);
@@ -42,7 +46,7 @@ $toc-inline-offset: 5rem !default;
   column-gap: 2rem;
   z-index: 10;
 
-  &>#pagetoc {
+  & > #pagetoc {
     display: flex;
     flex-direction: column;
 
@@ -102,14 +106,14 @@ $toc-inline-offset: 5rem !default;
     border-radius: 1rem;
   }
 
-  &>#pagetoc {
+  & > #pagetoc {
     display: flex;
     flex-direction: row;
 
     overflow-x: auto;
 
     font-family: var.$italic-font;
-    font-size: .5625em;
+    font-size: 0.5625em;
     font-style: italic;
 
     padding: 1em;
@@ -141,7 +145,6 @@ $toc-inline-offset: 5rem !default;
 }
 
 @media print {
-
   .righttoc,
   .bottomtoc {
     display: none;

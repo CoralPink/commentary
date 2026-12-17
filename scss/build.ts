@@ -26,11 +26,7 @@ const THEME_DIR = 'catppuccin/';
 const THEME_FILES = ['au-lait', 'frappe', 'latte', 'macchiato', 'mocha'];
 
 // biome-ignore format: keep browserslist readable
-const TARGET_VERSION = [
-  'last 2 chrome version',
-  'last 2 firefox version',
-  'last 2 safari version',
-];
+const TARGET_VERSION = ['last 2 chrome version', 'last 2 firefox version', 'last 2 safari version'];
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -59,7 +55,7 @@ const build = async (input: string, output: string): Promise<void> => {
   console.info(`[INFO]: ${CLR_BC}sass ${CLR_C}${fileName}${CLR_RESET} 🎁 ${optimized.code.length} bytes`);
 };
 
-(async (): Promise<void> => {
+await (async (): Promise<void> => {
   const start = performance.now();
 
   await Promise.all([mkdir(OUT_DIR, { recursive: true }), mkdir(`${OUT_DIR}${THEME_DIR}`, { recursive: true })]);

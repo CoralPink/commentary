@@ -242,6 +242,11 @@ jobs:
         run: |
           npm run typecheck
 
+      - name: Lint Check
+        working-directory: js
+        run: |
+          npm run lint
+
       - name: Build
         working-directory: js
         run: |

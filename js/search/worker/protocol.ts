@@ -14,12 +14,12 @@ export type MarkMatchResult = {
 
 export type SearchWorkerRequest =
   | {
-    id: number;
-    type: typeof REQUEST_TYPE_INITIALIZE_SEARCH;
-    rootPath: string;
-    docUrls: string[];
-    docs: Record<string, unknown>;
-  }
+      id: number;
+      type: typeof REQUEST_TYPE_INITIALIZE_SEARCH;
+      rootPath: string;
+      docUrls: string[];
+      docs: Record<string, unknown>;
+    }
   | { id: number; type: typeof REQUEST_TYPE_SEARCH; query: string }
   | { id: number; type: typeof REQUEST_TYPE_MATCH; term: string; text: string };
 
@@ -31,6 +31,6 @@ export type SearchWorkerResponse =
 
 export type SearchWorkerRequestPayload = SearchWorkerRequest extends infer Request
   ? Request extends { id: number }
-  ? Omit<Request, 'id'>
-  : never
+    ? Omit<Request, 'id'>
+    : never
   : never;

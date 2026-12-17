@@ -2,7 +2,7 @@
 @use 'headline';
 
 @use 'variables' as var;
-@use "utils" as utils;
+@use 'utils';
 
 @view-transition {
   navigation: auto;
@@ -96,7 +96,7 @@ body {
       #right-buttons {
         margin-right: 2rem;
 
-        &>a {
+        & > a {
           text-decoration: none;
           color: inherit;
         }
@@ -116,7 +116,6 @@ body {
     @include utils.filter-glass($radius: 1.6rem);
 
     #menu {
-
       #book-title,
       #right-buttons {
         display: none;
@@ -175,7 +174,7 @@ body {
       height: calc(100dvh - var.$scrollbox-shift);
     }
 
-    &>ol {
+    & > ol {
       margin-bottom: 2em;
       padding-left: 1em;
       line-height: 2.2;
@@ -191,14 +190,19 @@ body {
       li {
         list-style-type: none;
 
-        &>a {
+        & > a {
           display: block;
           color: inherit;
           text-decoration: none;
 
           &:hover {
             color: var(--links);
-            background: linear-gradient(to right, rgb(var(--hover-fg-r), var(--hover-fg-g), var(--hover-fg-b)), 40%, transparent);
+            background: linear-gradient(
+              to right,
+              rgb(var(--hover-fg-r), var(--hover-fg-g), var(--hover-fg-b)),
+              40%,
+              transparent
+            );
             background-size: 100% 0.16rem;
             background-position: bottom;
             background-repeat: no-repeat;
@@ -206,7 +210,11 @@ body {
 
           &.active {
             color: var(--active-fg);
-            background: linear-gradient(to right, rgb(var(--active-bg-r), var(--active-bg-g), var(--active-bg-b)) 64%, transparent);
+            background: linear-gradient(
+              to right,
+              rgb(var(--active-bg-r), var(--active-bg-g), var(--active-bg-b)) 64%,
+              transparent
+            );
           }
         }
 
@@ -235,7 +243,7 @@ main {
 
 article {
   font-size: var.$base-font-size;
-  font-feature-settings: "palt";
+  font-feature-settings: 'palt';
   letter-spacing: normal;
   line-height: 1.6;
   word-break: auto-phrase;
@@ -250,13 +258,12 @@ article {
       color: var(--inline-code-color);
       background-color: var(--quote-bg);
 
-      padding: .1em .4em;
+      padding: 0.1em 0.4em;
       border-radius: 0.4em;
     }
   }
 
   a {
-
     &:link,
     &:visited {
       color: var(--links);

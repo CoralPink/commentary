@@ -37,6 +37,15 @@ let running = false;
 /** Retrieves the current lifecycle generation. */
 export const getCurrentCycle = (): number => cycle;
 
+/**
+ * Checks whether an asynchronous operation still belongs to the active
+ * lifecycle generation.
+ *
+ * @param expectedCycle - Generation captured when the operation started.
+ * @returns `true` if the operation belongs to the current lifecycle.
+ */
+export const isCurrentCycle = (expectedCycle: number): boolean => expectedCycle === cycle;
+
 /** Whether the browser provides the native idle callback API. */
 const supportsRequestIdleCallback = typeof globalThis.requestIdleCallback === 'function';
 
@@ -121,7 +130,7 @@ const runLoop = (deadline?: IdleDeadline): void => {
   let index = 0;
 
   try {
-    while (cycle === runCycle && index < jobQueue.length) {
+    while (isCurrentCycle(runCycle) && index < jobQueue.length) {
       const elapsed = performance.now() - start;
       const remaining = deadline ? Math.min(deadline.timeRemaining(), FRAME_BUDGET - elapsed) : FRAME_BUDGET - elapsed;
 
@@ -139,7 +148,7 @@ const runLoop = (deadline?: IdleDeadline): void => {
     }
 
     // The queue after `prepareForNextCycle()` belongs to the new cycle, so do not modify it
-    if (cycle === runCycle) {
+    if (isCurrentCycle(runCycle)) {
       jobQueue.splice(0, index);
     }
   } finally {
@@ -179,15 +188,6 @@ export const prepareForNextCycle = (): number => {
 
   return cycle;
 };
-
-/**
- * Checks whether an asynchronous operation still belongs to the active
- * lifecycle generation.
- *
- * @param expectedCycle - Generation captured when the operation started.
- * @returns `true` if the operation belongs to the current lifecycle.
- */
-export const isCurrentCycle = (expectedCycle: number): boolean => expectedCycle === cycle;
 
 /**
  * Processes an array in scheduler-sized chunks.

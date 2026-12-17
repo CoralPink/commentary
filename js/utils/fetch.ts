@@ -34,7 +34,8 @@ const isBrotliSupported = (): boolean => {
   // While relying on try/catch is a bit “rough,”
   // it's currently the most reliable method for handling browser differences.
   try {
-    new DecompressionStream('brotli' as NativeCompressionFormat);
+    // oxlint-disable-next-line eslint/no-new -- Detect native Brotli support.
+    new DecompressionStream('brotli');
     return true;
   } catch {
     return false;

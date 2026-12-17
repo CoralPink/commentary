@@ -64,8 +64,9 @@ self.addEventListener('install', (event: ExtendableEvent): void => {
   event.waitUntil(
     (async (): Promise<void> => {
       if (shouldSkipWaiting(await caches.keys())) {
-        self.skipWaiting();
+        await self.skipWaiting();
       }
+
       const cache = await caches.open(CACHE_VERSION);
 
       await Promise.all(
@@ -96,8 +97,15 @@ self.addEventListener('activate', (event: ExtendableEvent): void => {
   event.waitUntil(Promise.all([self.clients.claim(), enablePreload(), deleteOldCaches()]));
 });
 
-const putInCache = (request: Request, response: Response): Promise<void> =>
-  caches.open(CACHE_VERSION).then(cache => cache.put(request, response));
+const putInCache = async (request: Request, response: Response): Promise<void> => {
+  try {
+    const copy = response.clone();
+    const cache = await caches.open(CACHE_VERSION);
+    await cache.put(request, copy);
+  } catch (error) {
+    console.warn('Cache write failed:', request.url, error);
+  }
+};
 
 const isCacheableResponse = (response: Response): boolean => response.ok && response.status !== 206;
 
@@ -123,24 +131,8 @@ const isBypassRequest = (request: Request): boolean => {
   return false;
 };
 
-const usePreload = async (
-  request: Request,
-  preloadResponse: PreloadResponsePromise | undefined,
-  saveToCache = false,
-): Promise<Response | undefined> => {
-  const preload = await preloadResponse;
-
-  if (preload && saveToCache && isCacheableResponse(preload)) {
-    putInCache(request, preload.clone());
-  }
-
-  return preload;
-};
-
-const handleNavigation = async (
-  request: Request,
-  preloadResponse: Promise<Response | undefined> | undefined,
-): Promise<Response> => (await usePreload(request, preloadResponse)) ?? fetch(request);
+const handleNavigation = async (request: Request, preloadResponse: PreloadResponsePromise): NetworkStrategyResult =>
+  (await preloadResponse) ?? fetch(request);
 
 const shouldCache = (request: Request, url: URL): boolean => {
   const fileName = url.pathname.split('/').pop();
@@ -164,31 +156,21 @@ const shouldCache = (request: Request, url: URL): boolean => {
   return cacheableExtensions.has(fileName.split('.').pop() ?? '');
 };
 
-const cacheHandler = async (request: Request, preloadResponse: PreloadResponsePromise): NetworkStrategyResult => {
-  // 1. get the resource from the cache
+const cacheHandler = async (
+  event: FetchEvent,
+  request: Request,
+  preloadResponse: PreloadResponsePromise,
+): NetworkStrategyResult => {
   const responseFromCache = await caches.match(request);
 
   if (responseFromCache) {
     return responseFromCache;
   }
 
-  // 2. use the preloaded response, if it's there
-  const preload = await usePreload(request, preloadResponse, true);
+  let response: Response;
 
-  if (preload) {
-    return preload;
-  }
-
-  // 3. get the resource from the network
   try {
-    const responseFromNetwork = await fetch(request);
-
-    // No cache processing for partial content
-    if (isCacheableResponse(responseFromNetwork)) {
-      putInCache(request, responseFromNetwork.clone());
-    }
-
-    return responseFromNetwork;
+    response = (await preloadResponse) ?? (await fetch(request));
   } catch (error) {
     const fallbackResponse = await caches.match(`${CACHE_URL}${FALLBACK_IMAGE}`);
 
@@ -203,6 +185,12 @@ const cacheHandler = async (request: Request, preloadResponse: PreloadResponsePr
       headers: { 'Content-Type': 'text/plain' },
     });
   }
+
+  if (isCacheableResponse(response)) {
+    event.waitUntil(putInCache(request, response));
+  }
+
+  return response;
 };
 
 self.addEventListener('fetch', (event: FetchEvent): void => {
@@ -219,12 +207,8 @@ self.addEventListener('fetch', (event: FetchEvent): void => {
     return;
   }
 
-  const response = shouldCache(request, url) ? cacheHandler : handleNavigation;
-
+  const preload = event.preloadResponse?.catch(() => undefined);
   event.respondWith(
-    response(
-      request,
-      event.preloadResponse?.catch(() => undefined),
-    ),
+    shouldCache(request, url) ? cacheHandler(event, request, preload) : handleNavigation(request, preload),
   );
 });

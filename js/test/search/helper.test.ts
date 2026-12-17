@@ -18,11 +18,21 @@ describe('searchHelper', () => {
       element.id = 'test-element';
       document.body.append(element);
 
-      expect(requireElement<HTMLDivElement>('test-element')).toBe(element);
+      expect(requireElement('test-element', HTMLDivElement)).toBe(element);
     });
 
     it('throws when the element does not exist', () => {
-      expect(() => requireElement('missing-element')).toThrow('Element not found: #missing-element');
+      expect(() => requireElement('missing-element', HTMLDivElement)).toThrow('Element not found: #missing-element');
+    });
+
+    it('throws when the element has the wrong type', () => {
+      const element = document.createElement('div');
+      element.id = 'test-element';
+      document.body.append(element);
+
+      expect(() => requireElement('test-element', HTMLButtonElement)).toThrow(
+        'Expected HTMLButtonElement for #test-element',
+      );
     });
   });
 

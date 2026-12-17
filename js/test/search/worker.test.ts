@@ -52,7 +52,11 @@ describe('search worker', () => {
 
   it('shares WASM initialization between concurrent matching and index loading', async () => {
     let finishInit!: () => void;
-    wasm.init.mockReturnValue(new Promise<void>(resolve => { finishInit = resolve; }));
+    wasm.init.mockReturnValue(
+      new Promise<void>(resolve => {
+        finishInit = resolve;
+      }),
+    );
     const match = { index: [{ start: 1, end: 3 }], hadMatch: true };
     wasm.match.mockReturnValue(match);
 
@@ -97,13 +101,21 @@ describe('search worker', () => {
     wasm.init.mockRejectedValueOnce(new Error('load failed'));
     wasm.match.mockReturnValue({ index: [], hadMatch: false });
     send({ id: 1, type: protocol.REQUEST_TYPE_MATCH, term: 'a', text: 'b' });
-    await vi.waitFor(() => expect(postMessage).toHaveBeenCalledWith({
-      type: protocol.RESPONSE_TYPE_ERROR, id: 1, error: 'Error: load failed',
-    }));
+    await vi.waitFor(() =>
+      expect(postMessage).toHaveBeenCalledWith({
+        type: protocol.RESPONSE_TYPE_ERROR,
+        id: 1,
+        error: 'Error: load failed',
+      }),
+    );
     send({ id: 2, type: protocol.REQUEST_TYPE_MATCH, term: 'a', text: 'b' });
-    await vi.waitFor(() => expect(postMessage).toHaveBeenCalledWith({
-      type: protocol.RESPONSE_TYPE_MARK_RESULT, id: 2, result: { index: [], hadMatch: false },
-    }));
+    await vi.waitFor(() =>
+      expect(postMessage).toHaveBeenCalledWith({
+        type: protocol.RESPONSE_TYPE_MARK_RESULT,
+        id: 2,
+        result: { index: [], hadMatch: false },
+      }),
+    );
     expect(wasm.init).toHaveBeenCalledTimes(2);
   });
 });

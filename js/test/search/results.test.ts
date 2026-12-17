@@ -100,7 +100,7 @@ describe('SearchResults', () => {
   });
 
   it('renders valid results and skips entries with missing data', () => {
-    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => { });
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const results = createResults();
     document.body.append(results);
 

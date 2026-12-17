@@ -66,7 +66,7 @@ const search = (focusResult = false): void => {
         resultsList.focusFirstResult();
       }
     })
-    .catch((error: unknown) => console.error(`Search worker failed: ${error}`));
+    .catch((error: unknown) => console.error('Search worker failed:', error));
 };
 
 const finishSearch = (): void => {
@@ -185,8 +185,8 @@ const bootSearch = async (): Promise<void> => {
 
       customElements.define('results-list', SearchResults);
 
-      resultsHeader = helper.requireElement<HTMLDivElement>(TARGET_RESULTS_HEADER);
-      resultsList = helper.requireElement<SearchResults>(TARGET_RESULTS_BODY);
+      resultsHeader = helper.requireElement(TARGET_RESULTS_HEADER, HTMLDivElement);
+      resultsList = helper.requireElement(TARGET_RESULTS_BODY, SearchResults);
 
       await initializeSearch(ROOT_PATH, data.doc_urls, data.index.documentStore.docs);
     };
@@ -205,7 +205,7 @@ const bootSearch = async (): Promise<void> => {
   } catch (e: unknown) {
     searchButton.style.display = 'none';
 
-    console.error(`Error during initialization: ${e}`);
+    console.error('Error during initialization:', e);
     toast.error('Search is currently unavailable.');
   }
 };
@@ -215,7 +215,7 @@ const bootSearchFromKey = (ev: KeyboardEvent): void => {
     case '/':
     case 's':
     case 'S':
-      bootSearch();
+      void bootSearch();
       break;
   }
 };

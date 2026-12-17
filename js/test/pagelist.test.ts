@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   fetchText: vi.fn(),
   setHTML: vi.fn(),
-  toastError: vi.fn(),
 }));
 
 vi.mock('@/constants.ts', () => ({
@@ -20,12 +19,6 @@ vi.mock('@/utils/html-sanitizer.ts', () => ({
   setHTML: mocks.setHTML,
 }));
 
-vi.mock('@/utils/toast.ts', () => ({
-  default: {
-    error: mocks.toastError,
-  },
-}));
-
 describe('pagelist', () => {
   let pagelist: typeof import('@/pagelist.ts').default;
 
@@ -34,7 +27,6 @@ describe('pagelist', () => {
 
     mocks.fetchText.mockReset();
     mocks.setHTML.mockReset();
-    mocks.toastError.mockReset();
 
     mocks.setHTML.mockImplementation((element: HTMLElement, html: string) => {
       element.innerHTML = html;
@@ -77,10 +69,9 @@ describe('pagelist', () => {
 
     mocks.fetchText.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce('<p>Recovered</p>');
 
-    await pagelist.load(element);
+    await expect(pagelist.load(element)).rejects.toThrow('offline');
 
     expect(mocks.setHTML).toHaveBeenNthCalledWith(1, element, 'Sorry!!');
-    expect(mocks.toastError).toHaveBeenCalledWith('Failed to load pagelist - Error: offline');
     expect(element.ariaBusy).toBe('false');
 
     await pagelist.load(element);

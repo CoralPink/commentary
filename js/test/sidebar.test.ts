@@ -187,4 +187,31 @@ describe('sidebar', () => {
     expect(otherLink?.classList.contains('active')).toBe(true);
     expect(otherLink?.ariaCurrent).toBe('page');
   });
+
+  it('reports a failed load and scrolls to the current page on retry', async () => {
+    document.body.innerHTML = `
+      <aside id="sidebar">
+        <div id="sidebar-scrollbox"><a href="https://example.test/current/index.html">Current</a></div>
+      </aside>
+      <button id="sidebar-btn"></button>
+    `;
+    const error = new Error('offline');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const scroll = vi.spyOn(document.querySelector('a')!, 'scrollIntoView');
+    mocks.loadPageList.mockRejectedValueOnce(error);
+
+    bootSidebar();
+    mediaChangeListener?.({ matches: true } as MediaQueryListEvent);
+    await flushPromises();
+
+    expect(log).toHaveBeenCalledWith('Failed to show sidebar:', error);
+    expect(mocks.toastError).toHaveBeenCalledWith('Sidebar is currently unavailable.');
+    expect(scroll).not.toHaveBeenCalled();
+
+    mediaChangeListener?.({ matches: true } as MediaQueryListEvent);
+    await flushPromises();
+
+    expect(scroll).toHaveBeenCalledWith({ block: 'center' });
+    expect(mocks.toastError).toHaveBeenCalledOnce();
+  });
 });

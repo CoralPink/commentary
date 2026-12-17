@@ -264,7 +264,7 @@ export const bootThemeColor = (): Promise<void> => {
         case 'c':
         case 'C':
           if (!isSearchPopoverOpen()) {
-            initThemeSelector();
+            void initThemeSelector();
           }
           break;
       }

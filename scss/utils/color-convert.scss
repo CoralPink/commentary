@@ -1,12 +1,12 @@
-@use "sass:color" as c;
+@use 'sass:color' as c;
 
 @mixin rgb($color-map) {
   @each $name, $color in $color-map {
     --#{$name}: #{$color};
 
-    --#{$name}-r: #{c.channel($color, "red")};
-    --#{$name}-g: #{c.channel($color, "green")};
-    --#{$name}-b: #{c.channel($color, "blue")};
+    --#{$name}-r: #{c.channel($color, 'red')};
+    --#{$name}-g: #{c.channel($color, 'green')};
+    --#{$name}-b: #{c.channel($color, 'blue')};
   }
 }
 
@@ -14,8 +14,8 @@
   @each $name, $color in $color-map {
     --#{$name}: #{$color};
 
-    --#{$name}-h: #{c.channel($color, "hue", $space: hsl)};
-    --#{$name}-s: #{c.channel($color, "saturation", $space: hsl)};
-    --#{$name}-l: clamp(0%, #{c.channel($color, "lightness", $space: hsl) + $lightness-offset}, 100%);
+    --#{$name}-h: #{c.channel($color, 'hue', $space: hsl)};
+    --#{$name}-s: #{c.channel($color, 'saturation', $space: hsl)};
+    --#{$name}-l: clamp(0%, #{c.channel($color, 'lightness', $space: hsl) + $lightness-offset}, 100%);
   }
 }

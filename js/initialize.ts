@@ -113,7 +113,7 @@ const setSchedule = (html: HTMLElement, jobs: readonly HtmlJob[]): void => {
       type: 'module',
     })
     .catch((error: unknown) => {
-      console.error(`Registration failed: ${error}`);
+      console.error('Registration failed:', error);
     });
 
   document.addEventListener(

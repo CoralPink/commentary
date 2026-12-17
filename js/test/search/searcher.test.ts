@@ -77,7 +77,7 @@ const makeSearchResult = (header: string, html: string): ArrayBuffer => {
   result.set(headerBytes, 8);
   result.set(htmlBytes, 8 + headerBytes.length);
 
-  return result.buffer as ArrayBuffer;
+  return result.buffer;
 };
 
 describe('searcher', () => {
@@ -128,7 +128,6 @@ describe('searcher', () => {
     };
 
     mocks.fetchAndDecompress.mockResolvedValue(new TextEncoder().encode(JSON.stringify(index)).buffer);
-
   });
 
   it('loads search, displays results, handles keys, and removes input listeners when closed', async () => {
@@ -138,9 +137,17 @@ describe('searcher', () => {
     const header = document.querySelector<HTMLDivElement>('#results-header')!;
 
     let finishInitialization!: () => void;
-    mocks.initializeSearch.mockReturnValueOnce(new Promise(resolve => { finishInitialization = resolve; }));
+    mocks.initializeSearch.mockReturnValueOnce(
+      new Promise(resolve => {
+        finishInitialization = resolve;
+      }),
+    );
     let finishStyles!: () => void;
-    mocks.loadStyleSheet.mockReturnValueOnce(new Promise(resolve => { finishStyles = resolve; }));
+    mocks.loadStyleSheet.mockReturnValueOnce(
+      new Promise(resolve => {
+        finishStyles = resolve;
+      }),
+    );
 
     startupSearch();
 
@@ -203,7 +210,11 @@ describe('searcher', () => {
 
     button.click();
     let resolveSearch!: (result: ArrayBuffer) => void;
-    mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+    mocks.searchInWorker.mockReturnValueOnce(
+      new Promise(resolve => {
+        resolveSearch = resolve;
+      }),
+    );
     searchBar.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }));
 
     // Native toggle events expose newState directly.
@@ -218,7 +229,11 @@ describe('searcher', () => {
     expect(mocks.resultsUpdate).toHaveBeenCalledTimes(updatesBeforeResponse);
     expect(mocks.focusFirstResult).toHaveBeenCalledOnce();
 
-    mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+    mocks.searchInWorker.mockReturnValueOnce(
+      new Promise(resolve => {
+        resolveSearch = resolve;
+      }),
+    );
     searchBar.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true }));
     popover.dispatchEvent(Object.assign(new Event('beforetoggle'), { oldState: 'open', newState: 'closed' }));
     mocks.popoverOpen = false;
@@ -233,7 +248,11 @@ describe('searcher', () => {
       for (const key of ['Enter', 'ArrowDown']) {
         const searchesBefore = mocks.searchInWorker.mock.calls.length;
         const focusesBefore = mocks.focusFirstResult.mock.calls.length;
-        mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+        mocks.searchInWorker.mockReturnValueOnce(
+          new Promise(resolve => {
+            resolveSearch = resolve;
+          }),
+        );
         searchBar.dispatchEvent(new Event('input'));
         searchBar.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
         await vi.advanceTimersByTimeAsync(100);
@@ -245,7 +264,11 @@ describe('searcher', () => {
       }
 
       const focusesBefore = mocks.focusFirstResult.mock.calls.length;
-      mocks.searchInWorker.mockReturnValueOnce(new Promise(resolve => { resolveSearch = resolve; }));
+      mocks.searchInWorker.mockReturnValueOnce(
+        new Promise(resolve => {
+          resolveSearch = resolve;
+        }),
+      );
       searchBar.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true }));
       searchBar.dispatchEvent(new Event('input'));
       resolveSearch(makeSearchResult('Old results', '<li>Old</li>'));

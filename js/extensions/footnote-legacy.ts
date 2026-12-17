@@ -113,11 +113,11 @@ const handleFootnoteClick = (ev: Event): void => {
 
   document.addEventListener(
     'click',
-    (ev: PointerEvent) => {
-      if (!(ev.target instanceof Node)) {
+    (pe: PointerEvent) => {
+      if (!(pe.target instanceof Node)) {
         return;
       }
-      if (pop.contains(ev.target) || target === ev.target) {
+      if (pop.contains(pe.target) || target === pe.target) {
         return;
       }
       close();

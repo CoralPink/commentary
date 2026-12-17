@@ -146,9 +146,10 @@ describe('mark', () => {
 
     let resolveMatch!: (result: MatchResult) => void;
     mocks.matchInWorker.mockImplementation(
-      () => new Promise<MatchResult>(resolve => {
-        resolveMatch = resolve;
-      }),
+      () =>
+        new Promise<MatchResult>(resolve => {
+          resolveMatch = resolve;
+        }),
     );
 
     mark.initMark(article, mocks.cycle);
@@ -167,9 +168,10 @@ describe('mark', () => {
 
     let resolveMatch!: (result: MatchResult) => void;
     mocks.matchInWorker.mockImplementation(
-      () => new Promise<MatchResult>(resolve => {
-        resolveMatch = resolve;
-      }),
+      () =>
+        new Promise<MatchResult>(resolve => {
+          resolveMatch = resolve;
+        }),
     );
 
     mark.initMark(article, mocks.cycle);
@@ -187,9 +189,10 @@ describe('mark', () => {
     const { article } = createFixture();
     const resolveMatch: Array<(result: MatchResult) => void> = [];
     mocks.matchInWorker.mockImplementation(
-      () => new Promise<MatchResult>(resolve => {
-        resolveMatch.push(resolve);
-      }),
+      () =>
+        new Promise<MatchResult>(resolve => {
+          resolveMatch.push(resolve);
+        }),
     );
 
     setMarkParam('old');
@@ -222,9 +225,10 @@ describe('mark', () => {
     const { article, button } = createFixture();
     const resolveMatch: Array<(result: MatchResult) => void> = [];
     mocks.matchInWorker.mockImplementation(
-      () => new Promise<MatchResult>(resolve => {
-        resolveMatch.push(resolve);
-      }),
+      () =>
+        new Promise<MatchResult>(resolve => {
+          resolveMatch.push(resolve);
+        }),
     );
 
     setMarkParam('old-no-match');
@@ -257,9 +261,10 @@ describe('mark', () => {
 
     let resolveMatch!: (result: MatchResult) => void;
     mocks.matchInWorker.mockImplementation(
-      () => new Promise<MatchResult>(resolve => {
-        resolveMatch = resolve;
-      }),
+      () =>
+        new Promise<MatchResult>(resolve => {
+          resolveMatch = resolve;
+        }),
     );
 
     mark.initMark(article, mocks.cycle);
@@ -316,7 +321,11 @@ describe('mark', () => {
 
     expect(mocks.matchInWorker).toHaveBeenCalledWith('old', 'abcdef');
     const highlight = mocks.highlights.set.mock.calls[0]?.[1] as TestHighlight;
-    expect(highlight.ranges.map(range => [range.startOffset, range.endOffset])).toEqual([[1, 2], [0, 2], [0, 1]]);
+    expect(highlight.ranges.map(range => [range.startOffset, range.endOffset])).toEqual([
+      [1, 2],
+      [0, 2],
+      [0, 1],
+    ]);
     expect(highlight.ranges.map(range => range.toString())).toEqual(['b', 'cd', 'e']);
   });
 

@@ -37,7 +37,7 @@
 
   &:target {
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       top: 0;
       left: 0;
@@ -50,7 +50,7 @@
       transform: translate3d(-100%, 0, 0);
       opacity: 0;
 
-      animation: glow-sweep-wide 1.2s cubic-bezier(.4, 0, .2, 1) forwards;
+      animation: glow-sweep-wide 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
   }
 

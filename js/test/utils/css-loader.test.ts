@@ -11,8 +11,7 @@ import { loadStyleSheet, unloadStyleSheet } from '@/utils/css-loader.ts';
 const FILE_NAME = 'css/theme.css';
 const FILE_URL = 'https://coralpink.github.io/commentary/css/theme.css';
 
-const preventStylesheetFetch = () =>
-  vi.spyOn(document.head, 'append').mockImplementation(() => {});
+const preventStylesheetFetch = () => vi.spyOn(document.head, 'append').mockImplementation(() => {});
 
 afterEach(() => {
   vi.restoreAllMocks();

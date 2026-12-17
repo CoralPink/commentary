@@ -1,10 +1,10 @@
-@use "utils" as utils;
+@use 'utils';
 
 $header: (
-  log: "📝",
-  info: "ℹ️",
-  warn: "⚠️",
-  error: "❌"
+  log: '📝',
+  info: 'ℹ️',
+  warn: '⚠️',
+  error: '❌',
 );
 
 .toast-container {

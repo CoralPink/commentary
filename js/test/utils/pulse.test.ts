@@ -32,7 +32,7 @@ let nextFrameId: number;
 let now: number;
 
 const runNextFrame = (): void => {
-  const entry = frameCallbacks.entries().next().value as [number, FrameRequestCallback] | undefined;
+  const entry = frameCallbacks.entries().next().value;
 
   if (!entry) {
     throw new Error('No animation frame is scheduled');
