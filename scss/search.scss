@@ -1,5 +1,5 @@
 @use 'variables' as var;
-@use "utils" as utils;
+@use 'utils';
 
 // Let outside clicks reach the page so the popover can dismiss normally.
 #search-btn:disabled {
@@ -16,7 +16,7 @@
   overflow-y: scroll;
 
   font-size: var.$base-font-size;
-  font-feature-settings: "palt";
+  font-feature-settings: 'palt';
 
   padding: 1rem;
   border-radius: 0.72rem;
@@ -56,8 +56,8 @@ results-list {
     flex-direction: column;
     gap: 0.4em;
 
-    font-size: .94em;
-    padding: .5rem;
+    font-size: 0.94em;
+    padding: 0.5rem;
 
     cursor: pointer;
 
@@ -65,7 +65,7 @@ results-list {
       outline: 2px solid var(--links);
 
       background-color: var(--searchresults-li-bg);
-      border-radius: 0.64rem
+      border-radius: 0.64rem;
     }
 
     .score {

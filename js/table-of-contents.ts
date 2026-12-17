@@ -38,7 +38,7 @@ const addActive = (entry: IntersectionObserverEntry): void => {
   const target = tocMap.get(entry.target as HTMLElement);
 
   if (target === undefined) {
-    console.error(`addActive: ${entry.target} does not exist`);
+    console.error('addActive: No TOC entry for', entry.target);
     return;
   }
   target.classList.add('active');
@@ -66,7 +66,7 @@ const removeActive = (entry: IntersectionObserverEntry): void => {
   const target = tocMap.get(entry.target as HTMLElement);
 
   if (target === undefined) {
-    console.error(`removeActive: ${entry.target} does not exist`);
+    console.error('removeActive: No TOC entry for', entry.target);
     return;
   }
   target.classList.remove('active');

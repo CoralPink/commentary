@@ -14,7 +14,7 @@ const TARGET_SIDEBAR_BUTTON = 'sidebar-btn';
 
 let sidebarButton: HTMLButtonElement;
 
-let doneFirstScroll = false;
+let scrollPending = false;
 
 let currentPage: HTMLAnchorElement | undefined = undefined;
 let abortController: AbortController | undefined = undefined;
@@ -48,7 +48,7 @@ const updateActive = (): void => {
     console.error(`sidebar: not found ${ID_SCROLLBOX}`);
     return;
   }
-  doneFirstScroll = false;
+  scrollPending = false;
 
   const targetPath = getCurrentUrl().pathname;
 
@@ -63,15 +63,27 @@ const updateActive = (): void => {
   currentPage.ariaCurrent = 'page';
 };
 
-const showSidebar = async (): Promise<void> => {
+const loadAndScrollToCurrentPage = async (sidebar: HTMLElement): Promise<void> => {
+  const skipScroll = scrollPending;
+  scrollPending = true;
+
+  await pagelist.load(sidebar);
+
+  if (skipScroll) {
+    return;
+  }
+
+  updateActive();
+  currentPage?.scrollIntoView({ block: 'center' });
+};
+
+const showSidebarAsync = async (): Promise<void> => {
   const sidebar = document.getElementById(ID_SIDEBAR);
 
   if (sidebar === null) {
     console.error(`sidebar: not found ${ID_SIDEBAR}`);
     return;
   }
-
-  const promiseLoad = pagelist.load(sidebar);
 
   document.getElementById(ID_PAGE)?.classList.add('show-sidebar');
 
@@ -94,15 +106,16 @@ const showSidebar = async (): Promise<void> => {
     { passive: true, signal: controller.signal },
   );
 
-  if (doneFirstScroll) {
-    return;
-  }
-  doneFirstScroll = true;
+  await loadAndScrollToCurrentPage(sidebar);
+};
 
-  await promiseLoad;
+const showSidebar = (): void => {
+  showSidebarAsync().catch((err: unknown) => {
+    scrollPending = false;
 
-  updateActive();
-  currentPage?.scrollIntoView({ block: 'center' });
+    console.error('Failed to show sidebar:', err);
+    toast.error('Sidebar is currently unavailable.');
+  });
 };
 
 const toggleSidebar = (): void => {

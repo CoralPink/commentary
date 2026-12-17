@@ -85,7 +85,7 @@ const createContext = (next: URL, titleText = 'Next page', html = '<p>New conten
   const article = document.createElement('article');
   article.innerHTML = html;
 
-  return { next, title, article } as unknown as NavigationContext;
+  return { next, title, article };
 };
 
 describe('navigation', () => {

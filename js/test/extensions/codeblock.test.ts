@@ -7,7 +7,12 @@ import { initialize } from '@/extensions/codeblock.ts';
 const createCommandEvent = (command: string, source?: Element): Event =>
   Object.assign(new Event('command'), { command, source });
 
-const createCodeBlock = (): { block: HTMLDivElement; button: HTMLButtonElement; code: HTMLElement; result: HTMLSpanElement } => {
+const createCodeBlock = (): {
+  block: HTMLDivElement;
+  button: HTMLButtonElement;
+  code: HTMLElement;
+  result: HTMLSpanElement;
+} => {
   const block = document.createElement('div');
   block.className = 'code-block';
 

@@ -1,11 +1,11 @@
-@use "sass:list";
+@use 'sass:list';
 
 @mixin apply($colors) {
   @each $types, $color in $colors {
     $classes: ();
 
     @each $type in $types {
-      $classes: list.append($classes, ".admonish-#{$type}", comma);
+      $classes: list.append($classes, '.admonish-#{$type}', comma);
     }
 
     .admonition:is(#{$classes}) {

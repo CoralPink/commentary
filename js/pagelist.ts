@@ -2,7 +2,6 @@ import { ROOT_PATH } from './constants.ts';
 
 import { fetchText } from './utils/fetch.ts';
 import { setHTML } from './utils/html-sanitizer.ts';
-import toast from './utils/toast.ts';
 
 const PAGE_LIST = `${ROOT_PATH}pagelist.html`;
 
@@ -22,7 +21,7 @@ export default (() => {
         isPageListLoadSuccess = true;
       } catch (err: unknown) {
         setHTML(elm, 'Sorry!!');
-        toast.error(`Failed to load pagelist - ${err}`);
+        throw err;
       } finally {
         elm.ariaBusy = 'false';
       }

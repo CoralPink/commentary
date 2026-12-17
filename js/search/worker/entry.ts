@@ -27,7 +27,10 @@ self.addEventListener('message', (event: MessageEvent<protocol.SearchWorkerReque
           await ensureWasm();
 
           finder = new Finder(request.rootPath, request.docUrls, request.docs);
-          self.postMessage({ type: protocol.RESPONSE_TYPE_READY, id: request.id } satisfies protocol.SearchWorkerResponse);
+          self.postMessage({
+            type: protocol.RESPONSE_TYPE_READY,
+            id: request.id,
+          } satisfies protocol.SearchWorkerResponse);
 
           break;
 

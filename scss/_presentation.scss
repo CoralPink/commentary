@@ -11,7 +11,7 @@
 }
 
 pre {
-  &>code {
+  & > code {
     display: block;
     overflow-x: auto;
     font-family: var.$mono-font;
@@ -19,10 +19,10 @@ pre {
     line-height: 1.3;
     padding: 1em;
 
-    border: .1em solid var(--quote-border);
+    border: 0.1em solid var(--quote-border);
 
     &.needs-nerd-font {
-      font-family: var.$mono-font, "Symbols Nerd Font Mono";
+      font-family: var.$mono-font, 'Symbols Nerd Font Mono';
     }
   }
 }
@@ -58,7 +58,9 @@ pre {
     max-width: 0;
     opacity: 0;
 
-    transition: max-width 240ms, opacity 240ms;
+    transition:
+      max-width 240ms,
+      opacity 240ms;
     white-space: nowrap;
   }
 
@@ -83,7 +85,7 @@ mark {
 .table-wrapper {
   overflow-x: auto; // make wide tables scroll if they overflow
 
-  &>table {
+  & > table {
     margin: 1rem auto;
     border-collapse: collapse;
 

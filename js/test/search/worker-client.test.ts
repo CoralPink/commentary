@@ -68,7 +68,12 @@ describe('search worker client', () => {
     expect(worker.options).toEqual({ type: 'module' });
     expect(worker.postMessage).toHaveBeenCalledOnce();
     const init = worker.request(0);
-    expect(init).toMatchObject({ type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH, rootPath: '/', docUrls: ['/page'], docs: { '0': { title: 'Page' } } });
+    expect(init).toMatchObject({
+      type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH,
+      rootPath: '/',
+      docUrls: ['/page'],
+      docs: { '0': { title: 'Page' } },
+    });
     worker.respond({ type: protocol.RESPONSE_TYPE_READY, id: init.id });
     await Promise.all([ready, alsoReady]);
     await vi.waitFor(() => expect(worker.postMessage).toHaveBeenCalledTimes(2));
@@ -105,7 +110,11 @@ describe('search worker client', () => {
 
     const retry = client.matchInWorker('b', 'b');
     const replacement = TestWorker.instances[1]!;
-    replacement.respond({ type: protocol.RESPONSE_TYPE_MARK_RESULT, id: replacement.request(0).id, result: { index: [], hadMatch: false } });
+    replacement.respond({
+      type: protocol.RESPONSE_TYPE_MARK_RESULT,
+      id: replacement.request(0).id,
+      result: { index: [], hadMatch: false },
+    });
     await expect(retry).resolves.toEqual({ index: [], hadMatch: false });
   });
 
@@ -149,7 +158,12 @@ describe('search worker client', () => {
     const second = client.searchInWorker('second');
     expect(replacement.postMessage).toHaveBeenCalledTimes(2);
     const init = replacement.request(1);
-    expect(init).toMatchObject({ type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH, rootPath: '/root/', docUrls: ['/page'], docs });
+    expect(init).toMatchObject({
+      type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH,
+      rootPath: '/root/',
+      docUrls: ['/page'],
+      docs,
+    });
     replacement.respond({ type: protocol.RESPONSE_TYPE_READY, id: init.id });
     await vi.waitFor(() => expect(replacement.postMessage).toHaveBeenCalledTimes(4));
 

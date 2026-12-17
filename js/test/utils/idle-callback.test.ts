@@ -15,8 +15,8 @@ describe('emulateIdleCallback', () => {
       port1: {
         onmessage: ((event: MessageEvent) => void) | null;
       } = {
-          onmessage: null,
-        };
+        onmessage: null,
+      };
 
       port2 = {
         postMessage: () => {

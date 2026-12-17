@@ -18,6 +18,18 @@ const mocks = vi.hoisted(() => ({
 
 type WorkerHandler = (event: unknown) => void;
 
+const makeEvent = (request: Request) => {
+  const respondWith = vi.fn();
+
+  return {
+    event: {
+      request,
+      respondWith,
+    },
+    respondWith,
+  };
+};
+
 const createRequest = (url: string, destination: RequestDestination = '', headers = new Headers()): Request =>
   ({ url, destination, headers }) as unknown as Request;
 
@@ -157,18 +169,6 @@ describe('serviceworker', () => {
     const fetchHandler = handlers.get('fetch');
     expect(fetchHandler).toBeDefined();
 
-    const makeEvent = (request: Request) => {
-      const respondWith = vi.fn();
-
-      return {
-        event: {
-          request,
-          respondWith,
-        },
-        respondWith,
-      };
-    };
-
     const crossOrigin = makeEvent(createRequest('https://other.example/file.js', 'script'));
     fetchHandler!(crossOrigin.event);
 
@@ -204,31 +204,41 @@ describe('serviceworker', () => {
     expect(mocks.fetch).not.toHaveBeenCalled();
   });
 
-  it('fetches cacheable resources and stores successful network responses', async () => {
+  it('returns the network response before the cache write finishes', async () => {
     const request = createRequest('https://example.test/app.js', 'script');
     const { response, clone } = createResponse();
-
-    mocks.cacheMatch.mockResolvedValue(undefined);
+    const write = Promise.withResolvers<void>();
+    mocks.cachePut.mockReturnValue(write.promise);
     mocks.fetch.mockResolvedValue(response);
 
-    let responsePromise: Promise<Response> | undefined;
+    const { event, respondWith } = makeEvent(request);
+    const waitUntil = vi.fn();
+    handlers.get('fetch')?.({ ...event, waitUntil });
 
-    handlers.get('fetch')?.({
-      request,
-      preloadResponse: Promise.resolve(undefined),
-      respondWith: (promise: Promise<Response>) => {
-        responsePromise = promise;
-      },
-    });
-
-    expect(responsePromise).toBeDefined();
-    await expect(responsePromise).resolves.toBe(response);
-
-    await Promise.resolve();
-
+    await expect(respondWith.mock.calls[0]?.[0]).resolves.toBe(response);
     expect(mocks.fetch).toHaveBeenCalledWith(request);
     expect(mocks.cacheOpen).toHaveBeenCalledWith(CACHE_VERSION);
     expect(mocks.cachePut).toHaveBeenCalledWith(request, clone);
+    expect(waitUntil).toHaveBeenCalledOnce();
+    write.resolve();
+    await expect(waitUntil.mock.calls[0]?.[0]).resolves.toBeUndefined();
+  });
+
+  it('keeps the preload response when the cache write fails', async () => {
+    const request = createRequest('https://example.test/app.js', 'script');
+    const { response, clone } = createResponse();
+    const error = new Error('Cache full');
+    mocks.cachePut.mockRejectedValue(error);
+    using warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { event, respondWith } = makeEvent(request);
+    const waitUntil = vi.fn();
+    handlers.get('fetch')?.({ ...event, waitUntil, preloadResponse: Promise.resolve(response) });
+
+    await expect(respondWith.mock.calls[0]?.[0]).resolves.toBe(response);
+    await expect(waitUntil.mock.calls[0]?.[0]).resolves.toBeUndefined();
+    expect(mocks.fetch).not.toHaveBeenCalled();
+    expect(mocks.cachePut).toHaveBeenCalledWith(request, clone);
+    expect(warn).toHaveBeenCalledWith('Cache write failed:', request.url, error);
   });
 
   it('returns the fallback image when the network request fails', async () => {
@@ -259,11 +269,20 @@ describe('serviceworker', () => {
     const unavailable = createResponse(503);
     const partial = createResponse(206);
     const success = createResponse();
-    mocks.fetch.mockResolvedValueOnce(unavailable.response).mockResolvedValueOnce(partial.response).mockResolvedValueOnce(success.response);
+    mocks.fetch
+      .mockResolvedValueOnce(unavailable.response)
+      .mockResolvedValueOnce(partial.response)
+      .mockResolvedValueOnce(success.response);
 
     const fetchResource = async (): Promise<Response> => {
       let result!: Promise<Response>;
-      handlers.get('fetch')?.({ request, respondWith: (promise: Promise<Response>) => { result = promise; } });
+      handlers.get('fetch')?.({
+        request,
+        waitUntil: vi.fn(),
+        respondWith: (promise: Promise<Response>) => {
+          result = promise;
+        },
+      });
       return result;
     };
 
@@ -283,7 +302,9 @@ describe('serviceworker', () => {
     handlers.get('fetch')?.({
       request,
       preloadResponse: Promise.resolve(response),
-      respondWith: (promise: Promise<Response>) => { result = promise; },
+      respondWith: (promise: Promise<Response>) => {
+        result = promise;
+      },
     });
     await expect(result).resolves.toBe(response);
     expect(mocks.cachePut).not.toHaveBeenCalled();

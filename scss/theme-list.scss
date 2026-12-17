@@ -5,7 +5,10 @@ code,
 kbd,
 .chapters,
 #menu {
-  transition: color 0.5s, border-color 0.4s, background-color 0.3s;
+  transition:
+    color 0.5s,
+    border-color 0.4s,
+    background-color 0.3s;
 }
 
 #theme-btn {
@@ -16,7 +19,7 @@ kbd,
   position-anchor: $pop-anchor;
   position-area: center y-end;
 
-  inset-block: .8rem auto;
+  inset-block: 0.8rem auto;
 
   margin-inline-start: 2rem;
 
