@@ -9,7 +9,7 @@
     inset: 0;
     background: radial-gradient(
       ellipse at top left,
-      hsl(var(--popup-bg-h), var(--popup-bg-s), var(--popup-bg-l), $overlay-alpha),
+      hsl(var(--popup-bg-h) var(--popup-bg-s) var(--popup-bg-l) / $overlay-alpha),
       transparent
     );
     z-index: 10;
@@ -22,6 +22,7 @@
     inset: 0;
     backdrop-filter: blur($blur) saturate($saturate) brightness($brightness);
     background: hsl(var(--popup-bg-h), var(--popup-bg-s), var(--popup-bg-l), $base-alpha);
+    background: hsl(var(--popup-bg-h) var(--popup-bg-s) var(--popup-bg-l) / $base-alpha);
     z-index: 1;
   }
 
