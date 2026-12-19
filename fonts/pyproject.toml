@@ -1,14 +1,12 @@
 [project]
 name = "font-generate"
-version = "0.1.0"
+version = "1.0.0"
 description = "Font conversion utilities"
-authors = [
-  { name = "CoralPink", email = "teqt6ytqt@mozmail.com>" }
-]
+authors = [{ name = "CoralPink", email = "teqt6ytqt@mozmail.com" }]
 readme = "README.md"
 requires-python = ">=3.15.2,<4.0"
 
-dependencies = [
-  "brotli ==1.2.1",
-  "fonttools ==4.69.1",
-]
+dependencies = ["brotli==1.2.1", "fonttools==4.69.1"]
+
+[tool.uv]
+exclude-newer = "2 days"
