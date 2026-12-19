@@ -28,7 +28,7 @@ cp pkg/search_core_bg.wasm ../../src
 popd
 
 pushd js
-npm run bundle
+vlt run bundle
 cp -r dist/. ../src/
 popd
 
@@ -40,7 +40,7 @@ if [ ! -s ./fonts/woff2/SymbolsNerdFontMono-Regular.woff2 ] ||
 fi
 
 pushd scss
-npm run build
+vlt run build
 cp -r dist/ ../src/css/
 popd
 

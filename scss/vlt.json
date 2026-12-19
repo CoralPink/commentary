@@ -1,0 +1,5 @@
+{
+  "config": {
+    "allow-scripts": ":scripts:not(:built):not(:malware)"
+  }
+}
