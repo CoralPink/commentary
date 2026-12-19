@@ -27,7 +27,6 @@ workflows:
         - 'browser-actions/setup-firefox@v1.7.2'
         - 'browser-actions/setup-geckodriver@latest'
         - 'taiki-e/install-action@v2.91.2'
-        - 'vltpkg/policies@v2.0.2'
         - 'vltpkg/setup-vlt@v1.0.1'
 dependencies:
     'actions-rust-lang/setup-rust-toolchain@v2.0.2':

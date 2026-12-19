@@ -245,7 +245,9 @@ jobs:
           show-results: always
           queries: |
             :malware --expect-results=0
-            :vulnerable --view=human
+            :vuln(critical) --expect-results=0
+            :vuln(high) --expect-results=0
+            :vuln(medium) --view=human
 
       - name: Type Check
         working-directory: js
@@ -305,7 +307,9 @@ jobs:
           show-results: always
           queries: |
             :malware --expect-results=0
-            :vulnerable --view=human
+            :vuln(critical) --expect-results=0
+            :vuln(high) --expect-results=0
+            :vuln(medium) --view=human
 
       - name: Build SCSS
         working-directory: scss

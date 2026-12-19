@@ -198,15 +198,6 @@ jobs:
         run: |
           vlt ci
 
-      - name: Check Dependency Security
-        uses: vltpkg/policies@v2.0.2
-        with:
-          working-directory: js
-          show-results: always
-          queries: |
-            :malware --expect-results=0
-            :vulnerable --view=human
-
       - name: Run Vitest
         working-directory: js
         run: |
