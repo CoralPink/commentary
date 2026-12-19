@@ -16,6 +16,8 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.2'
         - 'dorny/paths-filter@v4.0.3'
         - 'taiki-e/install-action@v2.91.2'
+        - 'vltpkg/policies@v2.0.2'
+        - 'vltpkg/setup-vlt@v1.0.1'
     '.github/workflows/tests.yml':
         - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
         - 'actions/checkout@v7.0.1'
@@ -25,6 +27,7 @@ workflows:
         - 'browser-actions/setup-firefox@v1.7.2'
         - 'browser-actions/setup-geckodriver@latest'
         - 'taiki-e/install-action@v2.91.2'
+        - 'vltpkg/setup-vlt@v1.0.1'
 dependencies:
     'actions-rust-lang/setup-rust-toolchain@v2.0.2':
         ref: 'v2.0.2'
@@ -115,3 +118,13 @@ dependencies:
         commit: 'sha1-796b71f44efba433c90f3fb578eeb2fc2e0c364c'
         owner_id: 43724913
         repo_id: 442947557
+    'vltpkg/policies@v2.0.2':
+        ref: 'v2.0.2'
+        commit: 'sha1-8c931ca98445eed29d42847ab84da13e968c2b09'
+        owner_id: 121986630
+        repo_id: 1168109931
+    'vltpkg/setup-vlt@v1.0.1':
+        ref: 'v1.0.1'
+        commit: 'sha1-33ed82786290f7273cdc1442ab01df5cfdd6d538'
+        owner_id: 121986630
+        repo_id: 1168090772

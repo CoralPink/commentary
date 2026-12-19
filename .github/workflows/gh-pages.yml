@@ -14,10 +14,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # renovate: datasource=npm depName=npm
-  NPM_VERSION: "12.2.3"
+  # renovate: datasource=npm depName=vlt
+  VLT_VERSION: '1.10.1'
   # renovate: datasource=github-releases depName=wasm-bindgen/wasm-bindgen
-  WASM_BINDGEN_VERSION: "0.2.130"
+  WASM_BINDGEN_VERSION: '0.2.130'
 
   WASM_SHARED_KEY: wasm-rs-v1
 
@@ -123,7 +123,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     env:
       # renovate: datasource=github-releases depName=WebAssembly/binaryen versioning=loose extractVersion=^version_(?<version>\d+(?:\.[a-z])?)$
-      BINARYEN_VERSION: "134.a"
+      BINARYEN_VERSION: '134.a'
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7.0.1
@@ -228,29 +228,42 @@ jobs:
           node-version-file: .tool-versions
           package-manager-cache: false
 
-      - name: Update Npm
-        run: |
-          npm install -g npm@${{ env.NPM_VERSION }}
+      - name: Setup vlt
+        uses: vltpkg/setup-vlt@v1.0.1
+        with:
+          vlt-version: ${{ env.VLT_VERSION }}
+          no-cache: 'true'
 
       - name: Install Dependencies
         working-directory: js
         run: |
-          npm ci
+          vlt ci
+
+      - name: Check Dependency Security
+        uses: vltpkg/policies@v2.0.2
+        with:
+          working-directory: js
+          show-results: always
+          queries: |
+            :malware --expect-results=0
+            :vuln(critical) --expect-results=0
+            :vuln(high) --expect-results=0
+            :vuln(medium) --view=human
 
       - name: Type Check
         working-directory: js
         run: |
-          npm run typecheck
+          vlt run typecheck
 
       - name: Lint Check
         working-directory: js
         run: |
-          npm run lint
+          vlt run lint
 
       - name: Build
         working-directory: js
         run: |
-          npm run bundle
+          vlt run bundle
 
       - name: Upload JS Artifact
         uses: actions/upload-artifact@v7.0.2
@@ -278,19 +291,32 @@ jobs:
           node-version-file: .tool-versions
           package-manager-cache: false
 
-      - name: Update Npm
-        run: |
-          npm install -g npm@${{ env.NPM_VERSION }}
+      - name: Setup vlt
+        uses: vltpkg/setup-vlt@v1.0.1
+        with:
+          vlt-version: ${{ env.VLT_VERSION }}
+          no-cache: 'true'
 
       - name: Install Dependencies
         working-directory: scss
         run: |
-          npm ci
+          vlt ci
+
+      - name: Check Dependency Security
+        uses: vltpkg/policies@v2.0.2
+        with:
+          working-directory: scss
+          show-results: always
+          queries: |
+            :malware --expect-results=0
+            :vuln(critical) --expect-results=0
+            :vuln(high) --expect-results=0
+            :vuln(medium) --view=human
 
       - name: Build SCSS
         working-directory: scss
         run: |
-          npm run build
+          vlt run build
 
       - name: Upload CSS Artifact
         uses: actions/upload-artifact@v7.0.2
@@ -324,7 +350,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.2
         with:
           version: latest-known
-          enable-cache: "false"
+          enable-cache: 'false'
           require-checksums: true
 
       - name: Download And Convert
@@ -356,9 +382,9 @@ jobs:
       - test
     env:
       # renovate: datasource=github-releases depName=rust-lang/mdBook
-      MDBOOK_VERSION: "0.5.4"
+      MDBOOK_VERSION: '0.5.4'
       # renovate: datasource=github-releases depName=CoralPink/mdbook-tailor versioning=loose
-      MDBOOK_TAILOR_VERSION: "3.0.0-beta.3"
+      MDBOOK_TAILOR_VERSION: '3.0.0-beta.3'
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7.0.1
@@ -479,8 +505,8 @@ jobs:
       - check-diff
       - publish
     permissions:
-      pages: write      # to deploy to Pages
-      id-token: write   # to verify the deployment originates from an appropriate source
+      pages: write # to deploy to Pages
+      id-token: write # to verify the deployment originates from an appropriate source
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
