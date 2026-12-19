@@ -34,4 +34,6 @@
     },
   ],
   "timezone": "Asia/Tokyo",
+  // NOTE: Temporarily Lift the Waiting Period
+  "ignorePresets": ["security:minimumReleaseAgeNpm"],
 }
