@@ -24,7 +24,10 @@
     'customManagers:githubActionsVersions',
     'customManagers:biomeVersions',
   ],
+  // Use npm's min-release-age setting instead of Renovate's default.
+  ignorePresets: ['security:minimumReleaseAgeNpm'],
   minimumReleaseAgePackageManagerSync: true,
+
   labels: ['dependencies'],
   packageRules: [
     {
@@ -34,6 +37,4 @@
     },
   ],
   timezone: 'Asia/Tokyo',
-  // NOTE: Temporarily Lift the Waiting Period
-  ignorePresets: ['security:minimumReleaseAgeNpm'],
 }
