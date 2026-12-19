@@ -1,39 +1,39 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices",
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:best-practices',
 
     // Require Dependency Dashboard approval for major updates.
-    ":approveMajorUpdates",
+    ':approveMajorUpdates',
 
     // Do not separate patch and minor upgrades into separate PRs for the same dependency.
-    ":combinePatchMinorReleases",
+    ':combinePatchMinorReleases',
 
     // Automerge patch and minor upgrades if they pass tests.
-    ":automergeMinor",
+    ':automergeMinor',
     // Automerge digest upgrades if they pass tests.
-    ":automergeDigest",
+    ':automergeDigest',
 
     // Run lock file maintenance (updates) early Monday mornings.
-    ":maintainLockFilesWeekly",
+    ':maintainLockFilesWeekly',
 
     // Preserve (but continue to upgrade) any existing SemVer ranges.
-    ":preserveSemverRanges",
+    ':preserveSemverRanges',
 
     // Custom Manager Presets
-    "customManagers:githubActionsVersions",
-    "customManagers:biomeVersions",
+    'customManagers:githubActionsVersions',
+    'customManagers:biomeVersions',
   ],
-  "minimumReleaseAgePackageManagerSync": true,
-  "labels": ["dependencies"],
-  "packageRules": [
+  minimumReleaseAgePackageManagerSync: true,
+  labels: ['dependencies'],
+  packageRules: [
     {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["patch"],
-      "schedule": ["before 4am on monday"],
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['patch'],
+      schedule: ['before 4am on monday'],
     },
   ],
-  "timezone": "Asia/Tokyo",
+  timezone: 'Asia/Tokyo',
   // NOTE: Temporarily Lift the Waiting Period
-  "ignorePresets": ["security:minimumReleaseAgeNpm"],
+  ignorePresets: ['security:minimumReleaseAgeNpm'],
 }
