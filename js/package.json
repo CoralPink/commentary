@@ -13,7 +13,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "happy-dom": "21.0.4",
     "oxlint": "1.98.0",
-    "rolldown": "1.5.0",
+    "rolldown": "1.5.1",
     "tsrs": "7.1.0-rc.4",
     "vitest": "5.1.2"
   }
