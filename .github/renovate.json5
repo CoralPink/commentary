@@ -22,7 +22,6 @@
 
     // Custom Manager Presets
     'customManagers:githubActionsVersions',
-    'customManagers:biomeVersions',
   ],
   // Use npm's min-release-age setting instead of Renovate's default.
   ignorePresets: ['security:minimumReleaseAgeNpm'],

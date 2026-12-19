@@ -1,31 +1,19 @@
-book
 commentary
-myenv
+dist
 node_modules
 pkg
 target
 
 js/coverage
-js/dist
-js/highlight.js
 js/search/search_core.js
-
-css/*.css
-css/*.css.map
-
-scss/dist
 
 *.tmp
 *.wasm
 *.d.ts
 
-fonts/tmp
 fonts/woff2
 
 src/*.js
 src/css
-
-theme/book.js
-theme/css
 
 .DS_Store
