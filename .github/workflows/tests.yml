@@ -7,10 +7,10 @@ permissions:
   contents: read
 
 env:
-  # renovate: datasource=npm depName=npm
-  NPM_VERSION: "12.2.3"
+  # renovate: datasource=npm depName=vlt
+  VLT_VERSION: '1.10.1'
   # renovate: datasource=github-releases depName=wasm-bindgen/wasm-bindgen
-  WASM_BINDGEN_VERSION: "0.2.130"
+  WASM_BINDGEN_VERSION: '0.2.130'
   WASM_SHARED_KEY: wasm-rs-v1
 
 jobs:
@@ -188,19 +188,29 @@ jobs:
           node-version-file: .tool-versions
           package-manager-cache: false
 
-      - name: Update Npm
-        run: |
-          npm install -g npm@${{ env.NPM_VERSION }}
+      - name: Setup vlt
+        uses: vltpkg/setup-vlt@v1.0.1
+        with:
+          vlt-version: ${{ env.VLT_VERSION }}
 
       - name: Install Dependencies
         working-directory: js
         run: |
-          npm ci
+          vlt ci
+
+      - name: Check Dependency Security
+        uses: vltpkg/policies@v2.0.2
+        with:
+          working-directory: js
+          show-results: always
+          queries: |
+            :malware --expect-results=0
+            :vulnerable --view=human
 
       - name: Run Vitest
         working-directory: js
         run: |
-          npm run test:ci
+          vlt run test:ci
 
       - name: Upload Vitest Report
         uses: actions/upload-artifact@v7.0.2
@@ -231,4 +241,3 @@ jobs:
         working-directory: rs/mdbook-footnote
         run: |
           cargo test --locked
-
