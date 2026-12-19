@@ -192,6 +192,7 @@ jobs:
         uses: vltpkg/setup-vlt@v1.0.1
         with:
           vlt-version: ${{ env.VLT_VERSION }}
+          no-cache: 'true'
 
       - name: Install Dependencies
         working-directory: js
