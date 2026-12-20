@@ -252,3 +252,32 @@ fn ignores_literals_and_allows_references_after_closing_tags() {
     );
     assert_eq!(result.matches("<button ").count(), 3);
 }
+
+#[test]
+fn nested_code_does_not_create_an_unused_note() {
+    let source = "<div><code><code>x</code>[^n]</code></div>\n\n";
+    assert_eq!(transform(&format!("{source}[^n]: hidden")), source);
+}
+
+#[test]
+fn nested_protected_elements_resume_only_after_the_outer_close() {
+    for prefix in [
+        "<div><code><CODE>x</code>[^n]</CODE>",
+        "<div><pre><code><code>x</code>[^n]</code>[^n]</pre>",
+        "inline <code><code>x</code>[^n]</code>",
+    ] {
+        let end = if prefix.starts_with("<div>") { "</div>" } else { "" };
+        let result = transform(&format!("{prefix}[^n]{end}\n\n[^n]: visible"));
+        assert!(result.starts_with(&format!("{prefix}<sup")), "{result}");
+        assert_eq!(result.matches("<button ").count(), 1);
+    }
+}
+
+#[test]
+fn tag_like_text_does_not_extend_protected_regions() {
+    for tag in ["script", "style", "textarea"] {
+        let prefix = format!("<div><{tag}>\"<code>\" [^n]</{tag}>");
+        let result = transform(&format!("{prefix}[^n]</div>\n\n[^n]: visible"));
+        assert!(result.starts_with(&format!("{prefix}<sup")), "{result}");
+    }
+}

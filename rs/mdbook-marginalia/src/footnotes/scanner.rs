@@ -14,7 +14,7 @@ pub(super) struct Reference {
 
 #[derive(Default)]
 pub(super) struct Scanner {
-    skip: Option<String>,
+    protected_tags: Vec<String>,
     in_anchor: bool,
     refs: Vec<Reference>,
 }
@@ -34,19 +34,26 @@ impl Scanner {
                 let name = tag.as_str().to_ascii_lowercase();
                 let closing = token.as_str().starts_with("</");
 
-                if self.skip.is_none() && name == "a" {
+                if closing && self.protected_tags.last() == Some(&name) {
+                    self.protected_tags.pop();
+                    continue;
+                }
+
+                // Inside these elements only the matching end tag is markup.
+                if matches!(
+                    self.protected_tags.last().map(String::as_str),
+                    Some("script" | "style" | "textarea")
+                ) {
+                    continue;
+                }
+
+                if self.protected_tags.is_empty() && name == "a" {
                     self.in_anchor = !closing;
-                } else if closing {
-                    if self.skip.as_ref() == Some(&name) {
-                        self.skip = None;
-                    }
-                } else if self.skip.is_none()
-                    && matches!(name.as_str(), "pre" | "code" | "script" | "style" | "textarea")
-                {
-                    self.skip = Some(name);
+                } else if !closing && matches!(name.as_str(), "pre" | "code" | "script" | "style" | "textarea") {
+                    self.protected_tags.push(name);
                 }
             } else if let Some(label) = caps.get(2)
-                && self.skip.is_none()
+                && self.protected_tags.is_empty()
             {
                 let escapes = block[..token.start()].bytes().rev().take_while(|&b| b == b'\\').count();
 
@@ -63,7 +70,7 @@ impl Scanner {
 
     pub(super) fn scan(&mut self, source: &str, event: &Event<'_>, range: &Range<usize>) {
         match event {
-            Event::FootnoteReference(label) if self.skip.is_none() => self.refs.push(Reference {
+            Event::FootnoteReference(label) if self.protected_tags.is_empty() => self.refs.push(Reference {
                 range: range.clone(),
                 label: UniCase::new(label.to_string()),
                 in_anchor: self.in_anchor,
