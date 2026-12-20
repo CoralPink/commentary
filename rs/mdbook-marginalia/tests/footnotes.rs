@@ -177,3 +177,78 @@ fn nested_chapters_have_independent_definitions_and_numbering() {
     assert!(child.contains("[^x]"));
     assert!(!child.contains("ft-2"));
 }
+
+fn chapter(path: &str, source: &str) -> Chapter {
+    Chapter::new(path, source.to_owned(), Path::new(path), vec![])
+}
+
+fn error_report(source: &str) -> String {
+    let mut book = Book::new();
+    book.push_item(BookItem::Chapter(chapter("test.md", source)));
+    replacing(book).unwrap_err().to_string()
+}
+
+#[test]
+fn reports_all_positions_in_reading_order_across_nested_chapters() {
+    let mut book = Book::new();
+    let mut parent = chapter(
+        "a.md",
+        "見出し\r\n\r\n🪶[日本[^注]](url)\r\n![絵[^注]](pic)\r\n\r\n[^注]: 説明",
+    );
+    parent.sub_items.push(BookItem::Chapter(chapter(
+        "sub/b.md",
+        "<div>\n<A href='url'><em>[^b]</em></A>\n</div>\n\n[^b]: note",
+    )));
+    book.push_item(BookItem::Chapter(parent));
+    book.push_item(BookItem::Chapter(chapter("c.md", "OK[^c]\n\n[^c]: valid")));
+    book.push_item(BookItem::Chapter(chapter(
+        "d.md",
+        "text <a href='x'>[^d]</a>\n\n[^d]: note",
+    )));
+    assert_eq!(
+        replacing(book).unwrap_err().to_string(),
+        "error: footnote reference [^注] is not allowed inside a link
+  --> a.md:3:5
+
+error: footnote reference [^注] is not allowed inside an image
+  --> a.md:4:4
+
+error: footnote reference [^b] is not allowed inside a link
+  --> sub/b.md:2:19
+
+error: footnote reference [^d] is not allowed inside a link
+  --> d.md:1:18
+
+error: aborting due to 4 previous errors"
+    );
+}
+
+#[test]
+fn distinguishes_nested_images_and_reference_style_links() {
+    let report = error_report("[![alt[^a]](pic)](url) [text[^b][^b]][target]\n\n[target]: /dest\n[^a]: A\n[^b]: B");
+    assert!(report.contains("[^a] is not allowed inside an image"), "{report}");
+    assert_eq!(report.matches("[^b] is not allowed inside a link").count(), 2);
+}
+
+#[test]
+fn rejects_invalid_links_inside_note_bodies() {
+    let report = error_report("Text[^x]\n\n[^x]: [text[^n]](url)\n[^n]: other");
+    assert!(report.contains("test.md:3:12"), "{report}");
+    assert!(report.ends_with("1 previous error"));
+}
+
+#[test]
+fn ignores_literals_and_allows_references_after_closing_tags() {
+    let result = transform(
+        r#"[link](url)[^n] ![alt](pic)[^n]
+[`[^n]` and \[^n]](url)
+
+<div>
+<a href="x" title="[^n]"><code>[^n]</code><!-- [^n] -->\[^n]</a>[^n]
+<img alt="[^n]">
+</div>
+
+[^n]: note"#,
+    );
+    assert_eq!(result.matches("<button ").count(), 3);
+}
