@@ -27,7 +27,7 @@ mod marginalia_lib {
         }
 
         fn supports_renderer(&self, renderer: &str) -> Result<bool> {
-            Ok(renderer != "not-supported")
+            Ok(renderer == "html")
         }
     }
 }
