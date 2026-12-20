@@ -1,5 +1,4 @@
-use bumpalo::Bump;
-use bumpalo::collections::Vec as BumpVec;
+use bumpalo::{Bump, collections::Vec as BumpVec};
 use js_sys::{Array, Object, Reflect};
 use unicode_segmentation::UnicodeSegmentation;
 use wasm_bindgen::prelude::*;

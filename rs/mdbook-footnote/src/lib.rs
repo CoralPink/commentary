@@ -1,6 +1,6 @@
-use bumpalo::Bump;
-use bumpalo::collections::Vec as BumpVec;
 use core::fmt::NumBuffer;
+
+use bumpalo::{Bump, collections::Vec as BumpVec};
 use mdbook_preprocessor::{book::Book, errors::Error};
 use regex::regex;
 
@@ -63,10 +63,12 @@ pub fn replacing(mut book: Book) -> Result<Book, Error> {
 
 #[cfg(test)]
 mod tests {
-    use crate::replacing;
+    use std::{fs, path::Path};
+
     use mdbook_preprocessor::book::{Book, BookItem, Chapter};
     use pretty_assertions::assert_eq;
-    use std::{fs, path::Path};
+
+    use crate::replacing;
 
     const TEST_DIR: &str = "test/";
     const TEST_MD: &str = "test.md";

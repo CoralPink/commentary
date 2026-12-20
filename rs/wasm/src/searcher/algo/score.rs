@@ -2,7 +2,6 @@
 //!
 //! ...Though it's not a perfect replica, to be honest.
 //! Sincere thanks to junegunn!
-//!
 
 use crate::searcher::algo::char_class::*;
 

@@ -1,6 +1,4 @@
-use crate::searcher::algo::score;
-use crate::searcher::constants::*;
-use crate::searcher::doc::DocObject;
+use crate::searcher::{algo::score, constants::*, doc::DocObject};
 
 /// Character used to split header breadcrumbs
 const SCORE_HEADER_PARSE: char = '»';

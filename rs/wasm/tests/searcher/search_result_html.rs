@@ -1,6 +1,5 @@
 use super::*;
-use crate::searcher::doc::DocObject;
-use crate::searcher::hits::HitScorer;
+use crate::searcher::{doc::DocObject, hits::HitScorer};
 
 fn render(body: &str, terms: &[String]) -> String {
     let doc = DocObject::dummy("999", body, "dam » my");

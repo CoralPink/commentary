@@ -1,6 +1,6 @@
-use crate::AnyResult;
-
 use std::{fs, path::Path};
+
+use crate::AnyResult;
 
 pub fn process(root: &Path) -> AnyResult<()> {
     let path = root.join("searchindex.js");

@@ -1,7 +1,7 @@
-use crate::{AnyResult, dom};
-
 use arborium::Highlighter;
 use scraper::{Html, Selector};
+
+use crate::{AnyResult, dom};
 
 fn escape_html(text: &str) -> String {
     text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")

@@ -1,4 +1,5 @@
 use core::fmt::NumBuffer;
+
 use memchr::{memchr2, memchr3};
 
 pub struct HtmlBuilder {

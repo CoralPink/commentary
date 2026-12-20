@@ -1,12 +1,14 @@
+use std::fs;
+
+use ego_tree::NodeId;
+use scraper::{Html, Selector};
+
 use crate::{
     AnyResult, HTML_TOC,
     cli::SiteContext,
     dom,
     html::{minify, serialize},
 };
-use ego_tree::NodeId;
-use scraper::{Html, Selector};
-use std::fs;
 
 pub fn process(site: &SiteContext) -> AnyResult<()> {
     let toc = fs::read_to_string(site.output.join(HTML_TOC))?;

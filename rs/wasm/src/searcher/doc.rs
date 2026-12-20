@@ -1,7 +1,7 @@
-use crate::searcher::utils::js_object::*;
-
 use js_sys::Reflect;
 use wasm_bindgen::JsValue;
+
+use crate::searcher::utils::js_object::*;
 
 pub struct DocObject {
     pub(super) id: String,

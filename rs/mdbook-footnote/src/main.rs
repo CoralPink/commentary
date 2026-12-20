@@ -1,13 +1,10 @@
-use crate::footnote_lib::Footnote;
+use std::{io, process};
 
 use clap::{Arg, ArgMatches, Command};
-use mdbook_preprocessor::{
-    book::Book,
-    errors::Result,
-    {Preprocessor, PreprocessorContext},
-};
+use mdbook_preprocessor::{Preprocessor, PreprocessorContext, book::Book, errors::Result};
 use semver::{Version, VersionReq};
-use std::{io, process};
+
+use crate::footnote_lib::Footnote;
 
 pub fn make_app() -> Command {
     Command::new("footnote-preprocessor")

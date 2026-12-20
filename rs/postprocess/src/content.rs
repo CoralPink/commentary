@@ -1,11 +1,12 @@
-use crate::{AnyResult, HTML_TOC, cli::SiteContext, highlight, html, links};
-
-use arborium::{Config, Highlighter, HtmlFormat};
-use scraper::Html;
 use std::{
     fs,
     path::{Path, PathBuf},
 };
+
+use arborium::{Config, Highlighter, HtmlFormat};
+use scraper::Html;
+
+use crate::{AnyResult, HTML_TOC, cli::SiteContext, highlight, html, links};
 
 fn collect_html(dir: &Path, files: &mut Vec<PathBuf>) -> AnyResult<()> {
     for entry in fs::read_dir(dir)? {

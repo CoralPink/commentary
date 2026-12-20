@@ -1,10 +1,9 @@
-use crate::searcher::constants::*;
-use crate::searcher::matching::find_ascii_case_insensitive;
-
-use bumpalo::Bump;
-use bumpalo::collections::Vec as BumpVec;
 use core::ops::Range;
+
+use bumpalo::{Bump, collections::Vec as BumpVec};
 use unicode_segmentation::UnicodeSegmentation;
+
+use crate::searcher::{constants::*, matching::find_ascii_case_insensitive};
 
 /// Default importance for normal words.
 const IMPORTANCE_DEFAULT: u16 = 8;

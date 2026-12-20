@@ -1,8 +1,10 @@
-use crate::searcher::excerpt::{compute_window_from_ranges, get_hitranges};
-use crate::searcher::hits::{Hit, HitList};
-use crate::searcher::utils::html_builder::HtmlBuilder;
-
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
+
+use crate::searcher::{
+    excerpt::{compute_window_from_ranges, get_hitranges},
+    hits::{Hit, HitList},
+    utils::html_builder::HtmlBuilder,
+};
 
 /// Type used in the result field.
 type ResultFieldType = u32;

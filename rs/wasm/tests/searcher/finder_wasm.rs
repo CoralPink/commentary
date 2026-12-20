@@ -1,7 +1,8 @@
-use super::super::*;
 use js_sys::{Object, Reflect};
 use wasm_bindgen::JsValue;
 use wasm_bindgen_test::*;
+
+use super::super::*;
 
 wasm_bindgen_test_configure!(run_in_browser);
 

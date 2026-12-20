@@ -1,7 +1,7 @@
-use crate::{AnyResult, dom};
-
 use scraper::{Html, Selector};
 use url::Url;
+
+use crate::{AnyResult, dom};
 
 pub fn process(document: &mut Html, site_url: &Url) -> AnyResult<()> {
     let links: Vec<_> = document

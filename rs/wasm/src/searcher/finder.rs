@@ -1,17 +1,15 @@
+use std::cell::RefCell;
+
+use js_sys::Array;
+use wasm_bindgen::prelude::*;
+
 ///
 /// The finder module provides WebAssembly-based search functionality.
 ///
 /// It includes methods for initializing the searcher, executing searches,
 /// perfrom a search, and return the serch results as an HTML string.
-///
 use crate::searcher::constants::*;
-use crate::searcher::doc::DocObject;
-use crate::searcher::hits::HitScorer;
-use crate::searcher::search_result_html::SearchResultHtmlBuilder;
-
-use js_sys::Array;
-use std::cell::RefCell;
-use wasm_bindgen::prelude::*;
+use crate::searcher::{doc::DocObject, hits::HitScorer, search_result_html::SearchResultHtmlBuilder};
 
 #[wasm_bindgen]
 pub struct Finder {

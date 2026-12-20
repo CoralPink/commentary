@@ -7,8 +7,9 @@ mod json;
 mod links;
 mod pagelist;
 
-use cli::parse_args;
 use std::{error::Error, time::Instant};
+
+use cli::parse_args;
 
 const CLR_RESET: &str = "\x1b[0m";
 const CLR_BC: &str = "\x1b[1;35m";

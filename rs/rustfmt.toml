@@ -1,4 +1,15 @@
-use_try_shorthand = true
-use_small_heuristics = "Default"
+edition = "2024"
+style_edition = "2024"
 
 max_width = 120
+use_small_heuristics = "Default"
+
+use_field_init_shorthand = true
+use_try_shorthand = true
+
+newline_style = "Unix"
+
+# Nightly only
+imports_granularity = "Crate"
+group_imports = "StdExternalCrate"
+format_code_in_doc_comments = true

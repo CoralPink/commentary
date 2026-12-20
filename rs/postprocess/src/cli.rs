@@ -1,7 +1,8 @@
-use crate::AnyResult;
-
 use std::{env, path::PathBuf};
+
 use url::Url;
+
+use crate::AnyResult;
 
 const URL_PRODUCTION: &str = "https://coralpink.github.io";
 const URL_LOCALHOST: &str = "http://localhost:8080";
