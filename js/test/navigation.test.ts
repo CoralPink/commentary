@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from '@/worker-version.ts';
 import type { NavigationContext } from '@/context.ts';
 
 const mocks = vi.hoisted(() => ({
@@ -23,6 +24,7 @@ vi.mock('@/context.ts', () => ({
 
 vi.mock('@/navigation-store.ts', () => ({
   default: {
+    current: new URL('https://example.test/current'),
     isSame: mocks.isSame,
     commit: mocks.commit,
   },
@@ -52,6 +54,8 @@ type NavigateEventOptions = {
   canIntercept?: boolean;
   downloadRequest?: unknown;
   navigationType?: string;
+  sameDocument?: boolean;
+  hashChange?: boolean;
 };
 
 const createNavigateEvent = (options: NavigateEventOptions) => {
@@ -66,7 +70,8 @@ const createNavigateEvent = (options: NavigateEventOptions) => {
   Object.defineProperties(event, {
     canIntercept: { value: options.canIntercept ?? true },
     downloadRequest: { value: options.downloadRequest ?? null },
-    destination: { value: { url: options.url } },
+    destination: { value: { url: options.url, sameDocument: options.sameDocument ?? false } },
+    hashChange: { value: options.hashChange ?? false },
     navigationType: { value: options.navigationType ?? 'push' },
     intercept: { value: intercept },
   });
@@ -88,8 +93,17 @@ const createContext = (next: URL, titleText = 'Next page', html = '<p>New conten
   return { next, title, article };
 };
 
+const worker = () => ({ postMessage: vi.fn() });
+
 describe('navigation', () => {
   let navigationTarget: EventTarget;
+  let sw: EventTarget & { controller: ReturnType<typeof worker> | null };
+
+  const reply = (version: string, source = sw.controller): void => {
+    const message = new Event('message');
+    Object.assign(message, { source, data: { type: VERSION_RESPONSE, version } });
+    sw.dispatchEvent(message);
+  };
   let frames: FrameRequestCallback[];
   let pageViews: unknown[];
   let startViewTransitionDescriptor: PropertyDescriptor | undefined;
@@ -119,6 +133,8 @@ describe('navigation', () => {
 
     navigationTarget = new EventTarget();
     vi.stubGlobal('navigation', navigationTarget);
+    sw = Object.assign(new EventTarget(), { controller: worker() });
+    vi.stubGlobal('navigator', { serviceWorker: sw });
 
     frames = [];
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
@@ -150,6 +166,68 @@ describe('navigation', () => {
     }
   });
 
+  const changeController = (): void => {
+    sw.controller = worker();
+    sw.dispatchEvent(new Event('controllerchange'));
+  };
+
+  const navigate = (options: NavigateEventOptions) => {
+    const { event, intercept } = createNavigateEvent(options);
+    navigationTarget.dispatchEvent(event);
+    return intercept;
+  };
+
+  it('detects a different build even when the controller changed before startup', () => {
+    expect(sw.controller?.postMessage).toHaveBeenCalledWith(VERSION_REQUEST);
+    reply('v99.0.0');
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
+  });
+
+  it('ignores a late version reply from a replaced controller', () => {
+    const previous = sw.controller;
+    reply(CACHE_VERSION);
+    changeController();
+    expect(sw.controller?.postMessage).toHaveBeenCalledWith(VERSION_REQUEST);
+    reply('v99.0.0');
+    reply(CACHE_VERSION, previous);
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
+  });
+
+  it('lets the browser load the next article after a worker update, even on retry', () => {
+    reply(CACHE_VERSION);
+    changeController();
+    expect(mocks.prepareNavigation).not.toHaveBeenCalled();
+    expect(navigate({ url: 'https://example.test/next#section' })).not.toHaveBeenCalled();
+    expect(navigate({ url: 'https://example.test/retry' })).not.toHaveBeenCalled();
+  });
+
+  it('ignores the first claim but handles subsequent updates', async () => {
+    vi.resetModules();
+    navigationTarget = new EventTarget();
+    vi.stubGlobal('navigation', navigationTarget);
+    sw = Object.assign(new EventTarget(), { controller: null });
+    vi.stubGlobal('navigator', { serviceWorker: sw });
+    await import('@/navigation.ts');
+
+    changeController();
+    reply(CACHE_VERSION);
+    expect(navigate({ url: 'https://example.test/next' })).toHaveBeenCalledOnce();
+    changeController();
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { url: 'https://example.test/current#ft-1', hashChange: true, sameDocument: true },
+    { url: 'https://example.test/current?search=term' },
+    { url: 'https://example.test/history', navigationType: 'traverse' },
+    { url: 'https://example.test/state', sameDocument: true },
+    { url: 'https://example.test/replace', navigationType: 'replace' },
+  ])('keeps an update pending during $url', options => {
+    changeController();
+    expect(navigate(options)).toHaveBeenCalledOnce();
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
+  });
+
   it('registers the navigate listener and boots the theme color', () => {
     expect(mocks.bootThemeColor).toHaveBeenCalledOnce();
 
@@ -160,6 +238,7 @@ describe('navigation', () => {
       canIntercept: false,
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     expect(intercept).not.toHaveBeenCalled();
@@ -187,6 +266,7 @@ describe('navigation', () => {
       url: next.href,
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     expect(intercept).toHaveBeenCalledOnce();
@@ -229,6 +309,7 @@ describe('navigation', () => {
       navigationType: 'traverse',
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     expect(getInterceptedOptions()?.scroll).toBe('after-transition');
@@ -272,11 +353,12 @@ describe('navigation', () => {
     const next = new URL('https://example.test/missing');
     mocks.prepareNavigation.mockResolvedValue(null);
 
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => { });
     const { event, getInterceptedOptions } = createNavigateEvent({
       url: next.href,
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     const intercepted = getInterceptedOptions();

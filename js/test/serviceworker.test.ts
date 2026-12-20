@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { VERSION_REQUEST, VERSION_RESPONSE } from '@/worker-version.ts';
 import { CACHE_URL, CACHE_VERSION } from '@/serviceworker.ts';
 
 const mocks = vi.hoisted(() => ({
@@ -123,9 +124,15 @@ describe('serviceworker', () => {
     vi.resetModules();
   });
 
-  it('precaches resources and skips waiting when an older cache exists', async () => {
-    mocks.cacheKeys.mockResolvedValue(['v11.19.0', 'v10.0.0', 'other-cache']);
+  it('reports its own build version only to the requesting page', () => {
+    const source = { postMessage: vi.fn() };
+    handlers.get('message')?.({ data: 'unrelated', source });
+    handlers.get('message')?.({ data: VERSION_REQUEST, source });
+    expect(source.postMessage).toHaveBeenCalledOnce();
+    expect(source.postMessage).toHaveBeenCalledWith({ type: VERSION_RESPONSE, version: CACHE_VERSION });
+  });
 
+  it('precaches resources and skips waiting without checking cache versions', async () => {
     let installPromise: Promise<void> | undefined;
 
     handlers.get('install')?.({
@@ -137,6 +144,7 @@ describe('serviceworker', () => {
     expect(installPromise).toBeDefined();
     await installPromise;
 
+    expect(mocks.cacheKeys).not.toHaveBeenCalled();
     expect(mocks.skipWaiting).toHaveBeenCalledOnce();
     expect(mocks.cacheOpen).toHaveBeenCalledWith(CACHE_VERSION);
     expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);

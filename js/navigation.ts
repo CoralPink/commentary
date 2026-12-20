@@ -2,6 +2,7 @@ import { CONTENT_READY } from './constants.ts';
 import { type NavigationContext, prepareNavigation } from './context.ts';
 import navigationState from './navigation-store.ts';
 import { bootThemeColor } from './theme-selector.ts';
+import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from './worker-version.ts';
 
 import { setHTML } from './utils/html-sanitizer.ts';
 import toast from './utils/toast.ts';
@@ -14,6 +15,8 @@ const resolveTitle = (title: string | null): string => {
 };
 
 const dataLayer = ((globalThis as { dataLayer?: DataLayerEvent[] }).dataLayer ??= []);
+
+let updatePending = false;
 
 const pushPageViewEvent = (ctx: NavigationContext): void => {
   dataLayer.push({
@@ -85,6 +88,30 @@ const applyNavigation = (ctx: NavigationContext, navigationType: string): void =
   scheduleScroll(ctx);
 };
 
+const watchController = (sw: ServiceWorkerContainer): void => {
+  const checkVersion = (): void => {
+    const controller = sw.controller;
+    if (!controller) {
+      return;
+    }
+
+    // A new worker may have claimed this page before navigation.js ran.
+    // Prefer a document navigation until this controller confirms a match.
+    updatePending = true;
+    if (controller.state !== 'redundant') {
+      controller.postMessage(VERSION_REQUEST);
+    }
+  };
+
+  sw.addEventListener('message', (event: MessageEvent) => {
+    if (event.source && event.source === sw.controller && event.data?.type === VERSION_RESPONSE) {
+      updatePending = event.data.version !== CACHE_VERSION;
+    }
+  });
+  sw.addEventListener('controllerchange', checkVersion);
+  checkVersion();
+};
+
 const navigateProc = (ev: NavigateEvent): void => {
   if (!ev.canIntercept || ev.downloadRequest !== null) {
     return;
@@ -93,6 +120,18 @@ const navigateProc = (ev: NavigateEvent): void => {
   const next = new URL(ev.destination.url);
 
   if (navigationState.isSame(next)) {
+    return;
+  }
+
+  // Let the browser load the new scripts with the next article. Keep the flag
+  // until the document is replaced in case the navigation is cancelled.
+  if (
+    updatePending &&
+    ev.navigationType === 'push' &&
+    !ev.destination.sameDocument &&
+    !ev.hashChange &&
+    next.pathname !== navigationState.current.pathname
+  ) {
     return;
   }
 
@@ -121,6 +160,10 @@ const navigateProc = (ev: NavigateEvent): void => {
 };
 
 (() => {
+  if (navigator.serviceWorker) {
+    watchController(navigator.serviceWorker);
+  }
+
   void bootThemeColor();
 
   navigation.addEventListener('navigate', navigateProc, {

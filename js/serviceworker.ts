@@ -1,6 +1,8 @@
+import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from './worker-version.ts';
+
 declare const self: ServiceWorkerGlobalScope;
 
-export const CACHE_VERSION = 'v12.1.0';
+export { CACHE_VERSION };
 export const CACHE_URL = '/commentary/';
 
 const FALLBACK_IMAGE = 'favicon.png';
@@ -34,38 +36,16 @@ const cacheableExtensions = new Set(['wasm', 'br', 'gz']);
 type PreloadResponsePromise = Promise<Response | undefined>;
 type NetworkStrategyResult = Promise<Response>;
 
-const extractVersionParts = (cacheName: string): { major: number; minor: number } | null => {
-  const m = cacheName.match(/^v(\d+)\.(\d+)/);
-
-  if (!m) {
-    return null;
+self.addEventListener('message', (event: ExtendableMessageEvent): void => {
+  if (event.data === VERSION_REQUEST) {
+    event.source?.postMessage({ type: VERSION_RESPONSE, version: CACHE_VERSION });
   }
-  return { major: Number(m[1]), minor: Number(m[2]) };
-};
-
-const shouldSkipWaiting = (cacheList: string[]): boolean => {
-  const target = extractVersionParts(CACHE_VERSION);
-
-  if (!target) {
-    return false;
-  }
-
-  return cacheList.some(cacheName => {
-    const current = extractVersionParts(cacheName);
-
-    if (!current) {
-      return false;
-    }
-    return current.major < target.major || (current.major === target.major && current.minor < target.minor);
-  });
-};
+});
 
 self.addEventListener('install', (event: ExtendableEvent): void => {
   event.waitUntil(
     (async (): Promise<void> => {
-      if (shouldSkipWaiting(await caches.keys())) {
-        await self.skipWaiting();
-      }
+      await self.skipWaiting();
 
       const cache = await caches.open(CACHE_VERSION);
 
