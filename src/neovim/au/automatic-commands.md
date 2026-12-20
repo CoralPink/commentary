@@ -20,11 +20,7 @@ WARNING: Using autocommands is very powerful, and may lead to unexpected side ef
 
 しかし、この`very powerful`な`autocmd`と戦って勝たなければ、"ヴィムバッジ" は手に入りません❗
 
-一人じゃ心細いところですが...大丈夫❗だってあなたは一人じゃない🤗{{footnote:
-わたしが一番最初にトモダチになったポケモンはヒトカゲです。
-"しっぽをふる" ようなことは絶対にしないけど "なきごえ" ができます🦎
-ヒトカゲをかわいがってあげてね❗
-}}
+一人じゃ心細いところですが...大丈夫❗だってあなたは一人じゃない🤗[^ft-1]
 
 ![ヒトカゲ](img/hitokage.jxl)
 
@@ -49,3 +45,7 @@ WARNING: Using autocommands is very powerful, and may lead to unexpected side ef
 
 チャンピオンも　ゆめ　じゃない❗
 ```
+
+[^ft-1]: わたしが一番最初にトモダチになったポケモンはヒトカゲです。
+    "しっぽをふる" ようなことは絶対にしないけど "なきごえ" ができます🦎
+    ヒトカゲをかわいがってあげてね❗

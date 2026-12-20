@@ -1,19 +1,7 @@
 # nvim-navic
 
 ```admonish warning title=""
-We've only just begun{{footnote:
-We've Only Just Begun (by [The Carpenters](https://en.wikipedia.org/wiki/The_Carpenters))
-1970年8月21日、A&Mレコードより、2ndアルバム[Close to You](https://en.wikipedia.org/wiki/Close_to_You_(The_Carpenters_album))からの2枚目のシングルとしてリリースされた。
-この曲はもともと、[Paul Williams](https://en.wikipedia.org/wiki/Paul_Williams_(songwriter))と[Roger Nichols](https://en.wikipedia.org/wiki/Roger_Nichols_(songwriter))がテレビCM用に制作したもので、
-Carpenters がそれを見てレコーディングを希望した。プロデュースは[Jack Daugherty](https://en.wikipedia.org/wiki/Jack_Daugherty_(musician))が担当した。
-この曲は、人生の旅を続けていくことを歌った[soft rock](https://en.wikipedia.org/wiki/Soft_rock)ナンバーである。
-
-We've Only Just Begun はリリース直後から大ヒットを記録し、[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)で2位に達し、その他4つのチャートで1位を獲得した。
-また、[Grammy Awards](https://en.wikipedia.org/wiki/Grammy_Awards)では[Song of the Year](https://en.wikipedia.org/wiki/Grammy_Award_for_Song_of_the_Year)および
-[Best Contemporary Song](https://en.wikipedia.org/wiki/Grammy_Award_for_Best_Contemporary_Country_Album)にノミネートされた。
-この曲は Close to You の成功を後押しし、その作曲、プロデュース、そして[Karen Carpenter](https://en.wikipedia.org/wiki/Karen_Carpenter)のボーカルが高く評価された。
-Carpenters を代表する不朽の名曲である。
-}} to live
+We've only just begun[^ft-1] to live
 
 二人の人生 まだほんの始まり
 ```
@@ -32,11 +20,7 @@ LSP を使用して現在のコードコンテキストを表示するシンプ�
 
 これも`LSP`を利用して動作するプラグインです。
 
-日本で衛星の話はまだだいぶお耳が痛いですが、インドの`NavIC`{{footnote:
-当初、インド地域航法衛星システム (Indian Regional Navigation Satellite System/IRNSS) と呼称されていたが、
-2016年4月に[Modi](https://hi.wikipedia.org/wiki/नरेन्द्र_मोदी)首相によって名称変更が行われ，NavIC (Navigation Indian Constellation) と呼ばれることになった。
-[Wikipedia](https://ja.wikipedia.org/wiki/インド地域航法衛星システム)より
-}}
+日本で衛星の話はまだだいぶお耳が痛いですが、インドの`NavIC`[^ft-2]
 はしっかり地球を飛び立った衛星です。
 
 ## Installation & Setup
@@ -457,27 +441,7 @@ vim.api.nvim_create_autocmd("BufEnter", {
 ~~~
 
 ```admonish warning title=""
-So much of life ahead{{footnote:
-この曲の誕生のきっかけは、1970年に[California](https://en.wikipedia.org/wiki/California)の
-[Crocker-Citizens National Bank](https://en.wikipedia.org/wiki/Crocker-Citizens_National_Bank)が放送したテレビCM に遡る。
-知名度の向上や競争への対応という課題を抱えていた同行は、社会人としての第一歩を踏み出そうとしている若い顧客層とのつながりを築こうとしていた。
-広告代理店[Hal Riney & Partners](https://en.wikipedia.org/wiki/Hal_Riney_&_Partners)でクリエイティブ面を主導していた[Hal Riney](https://en.wikipedia.org/wiki/Hal_Riney)は、
-商品を直接売り込むのではなく、音楽を通じて物語を伝えるという、新しいタイプの CM を構想した。
-
-Riney のチームは、作詞家の Paul Williams と作曲家の Roger Nichols に、
-"あなたにはまだ長い道のりがある。そこにたどり着くまで、私たちがお手伝いしたい" という広告のスローガンを提示した。
-そして、CMではあるカップルの結婚式と、その先に続く人生の歩みを描く予定だと説明した。
-
-Williams と Nichols は、Riney が求めていた温かさと希望に満ちた雰囲気を表現し、わずか午後のひとときでこの曲を書き上げた。
-結婚式の映像に Williams の心のこもった歌声を重ねたCMでは、意図的に銀行への直接的な言及を避け、誰にでも当てはまる普遍的なメッセージが伝えられた。
-
-このCMは放送されるやいなや大きな反響を呼んだ。若い顧客層の共感を得て、銀行の知名度向上につながっただけでなく、結婚式や卒業式でこの曲を使いたいという問い合わせも急増した。
-銀行の商品ではなく、物語と顧客の体験を中心に据えたこの独創的な手法は、広告業界に新たな基準をもたらした。
-
-しかし、キャンペーンによって主に集まったのは、まだ融資の担保となる十分な資産を持たない若年層であり、銀行が本来ターゲットとしていた顧客層とは異なっていた。
-そのため、CM 自体は人気を博したものの、Crocker-Citizens National Bank は最終的に放送を打ち切った。
-それでも、この CM が広告と音楽の世界に残した影響は、その後も長く続いた。
-}}
+So much of life ahead[^ft-3]
 
 これから先 まだまだ長い
 ```
@@ -487,9 +451,7 @@ Williams と Nichols は、Riney が求めていた温かさと希望に満ち�
 のほほんとできましたね😊
 
 ちゃんと`LSP`を動かせるようになったことによる賜物です。
-「胸を張っていい❗❗{{footnote:
-ドッジボールは続いている...❗
-}}」
+「胸を張っていい❗❗[^ft-4]」
 
 ところで〜...、`nvim-navic`のトップにこんな一文がありましたね。
 
@@ -518,22 +480,7 @@ We'll find a place where there's room to grow
 
 ```admonish success
 And yes, we've just begun
-{{footnote:
-We’ve Only Just Begun は、Roger Nichols の友人である Smokey Roberds によって、"Freddie Allen"という芸名で録音されていた。
-1970年3月に発売されたものの、ラジオで大きく取り上げられることはなかった。
-
-[Richard Carpenter](https://en.wikipedia.org/wiki/Richard_Carpenter_(musician))はテレビでこの CM を目にし、Paul Williams の特徴的な歌声にすぐさま気付いた。
-フルバージョンが存在する可能性に興味を持った Richard は、両者がともに契約を結んでいた[A&M Records](https://en.wikipedia.org/wiki/A&M_Records)で、
-Williams と Nichols にこの曲は CM で使われた部分以外にも曲が続くのか尋ねた。(テレビCMで使われたバージョンは、ブリッジを含まない2つのヴァースだけで構成されていた)
-Williams は、"実はもっと長いバージョンも既に書かれている" と答えたが、これは事実ではなかった。
-
-ドキュメンタリー[Close to You: Remembering The Carpenters](https://en.wikipedia.org/wiki/Close_to_You:_Remembering_The_Carpenters)の中で、Williams は当時を次のように振り返っている。
-"それまでにも、アルバム収録曲や B面曲として、何曲かはうまくいっていた。でも、シングルヒットはまだなかった。
-これは大きなチャンスだったんだ。A面曲を出せるかもしれないし、ヒットする可能性だってある。
-だから、もしフルバージョンが存在しなかったとしても、絶対に 'ある' って言い張っていたよ!!"
-
-Williams はその後、1971年のアルバム[Just an Old Fashioned Love Song](https://en.wikipedia.org/wiki/Just_an_Old_Fashioned_Love_Song)に、自身が歌うフルバージョンを収録した。
-}}
+[^ft-5]
 
 そう、僕たちは まだほんの始まり
 ```
@@ -582,27 +529,75 @@ We'll find a place where there's room to grow
 </div>
 
 <div style="margin-top: 4em">
-And yes, we've just begun{{footnote:
-Karen Carpenter がリードボーカルを務め、兄妹によるハーモニーが際立つ Carpenters のバージョンは、
-[(They Long to Be) Close to You](https://en.wikipedia.org/wiki/(They_Long_to_Be)_Close_to_You)のリリースから 3か月後の 1970年8月に発表されると、即座に大ヒットを記録した。
-この曲はグループにとって 2作連続のトップ10シングルとなり、[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)で2位、
-[Cash Box](https://en.wikipedia.org/wiki/Cashbox_Top_100_number-one_singles_of_1970)シングル・チャートで1位を記録した。
-
-また、Adult Contemporary chart では7週間にわたり1位を維持した。Cash Box 誌はこの曲を "魅力的な歌詞ときらめくようなプロダクション" と評した。
-
-UKシングルチャートでは最高28位にとどまり、さほど大きな成功を収めなかったものの、We've Only Just Begun の不朽の魅力がその歴史的な地位を確固たるものにした。
-2016年に ITV で放送された番組 The Nation's Favourite Carpenters Song では、英国のリスナーによる投票で、Carpenters の楽曲の中で 2番目に愛されている曲に選ばれた。
-Williams と Nichols にとって、この曲は転機となり、ソングライティング・チームとしてのキャリアを確固たるものにした。
-
-The Carpenters の1971年のアルバム Close to You では、Grammy賞の Best New Artist と Best Contemporary Performance by a Duo or Group の受賞につながった。
-1998年、この曲はその永続的な歴史的・文化的重要性が高く評価され、[Grammy Hall of Fame](https://en.wikipedia.org/wiki/Grammy_Hall_of_Fame)に選出された。
-2011年には、[Rolling Stone](https://en.wikipedia.org/wiki/Rolling_Stone)誌の
-[The 500 Greatest Songs of All Time](https://en.wikipedia.org/wiki/The_500_Greatest_Songs_of_All_Time)リストに選出された。
-[Wikipedia](https://en.wikipedia.org/wiki/We%27ve_Only_Just_Begun)より
-}}
+And yes, we've just begun[^ft-6]
 
 そう、二人はまだ ほんの始まり
 </div>
 </div>
 
 <div style="margin-top: 8em"></div>
+
+[^ft-1]: We've Only Just Begun (by [The Carpenters](https://en.wikipedia.org/wiki/The_Carpenters))
+    1970年8月21日、A&Mレコードより、2ndアルバム[Close to You](https://en.wikipedia.org/wiki/Close_to_You_(The_Carpenters_album))からの2枚目のシングルとしてリリースされた。
+    この曲はもともと、[Paul Williams](https://en.wikipedia.org/wiki/Paul_Williams_(songwriter))と[Roger Nichols](https://en.wikipedia.org/wiki/Roger_Nichols_(songwriter))がテレビCM用に制作したもので、
+    Carpenters がそれを見てレコーディングを希望した。プロデュースは[Jack Daugherty](https://en.wikipedia.org/wiki/Jack_Daugherty_(musician))が担当した。
+    この曲は、人生の旅を続けていくことを歌った[soft rock](https://en.wikipedia.org/wiki/Soft_rock)ナンバーである。
+    
+    We've Only Just Begun はリリース直後から大ヒットを記録し、[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)で2位に達し、その他4つのチャートで1位を獲得した。
+    また、[Grammy Awards](https://en.wikipedia.org/wiki/Grammy_Awards)では[Song of the Year](https://en.wikipedia.org/wiki/Grammy_Award_for_Song_of_the_Year)および
+    [Best Contemporary Song](https://en.wikipedia.org/wiki/Grammy_Award_for_Best_Contemporary_Country_Album)にノミネートされた。
+    この曲は Close to You の成功を後押しし、その作曲、プロデュース、そして[Karen Carpenter](https://en.wikipedia.org/wiki/Karen_Carpenter)のボーカルが高く評価された。
+    Carpenters を代表する不朽の名曲である。
+[^ft-2]: 当初、インド地域航法衛星システム (Indian Regional Navigation Satellite System/IRNSS) と呼称されていたが、
+    2016年4月に[Modi](https://hi.wikipedia.org/wiki/नरेन्द्र_मोदी)首相によって名称変更が行われ，NavIC (Navigation Indian Constellation) と呼ばれることになった。
+    [Wikipedia](https://ja.wikipedia.org/wiki/インド地域航法衛星システム)より
+[^ft-3]: この曲の誕生のきっかけは、1970年に[California](https://en.wikipedia.org/wiki/California)の
+    [Crocker-Citizens National Bank](https://en.wikipedia.org/wiki/Crocker-Citizens_National_Bank)が放送したテレビCM に遡る。
+    知名度の向上や競争への対応という課題を抱えていた同行は、社会人としての第一歩を踏み出そうとしている若い顧客層とのつながりを築こうとしていた。
+    広告代理店[Hal Riney & Partners](https://en.wikipedia.org/wiki/Hal_Riney_&_Partners)でクリエイティブ面を主導していた[Hal Riney](https://en.wikipedia.org/wiki/Hal_Riney)は、
+    商品を直接売り込むのではなく、音楽を通じて物語を伝えるという、新しいタイプの CM を構想した。
+    
+    Riney のチームは、作詞家の Paul Williams と作曲家の Roger Nichols に、
+    "あなたにはまだ長い道のりがある。そこにたどり着くまで、私たちがお手伝いしたい" という広告のスローガンを提示した。
+    そして、CMではあるカップルの結婚式と、その先に続く人生の歩みを描く予定だと説明した。
+    
+    Williams と Nichols は、Riney が求めていた温かさと希望に満ちた雰囲気を表現し、わずか午後のひとときでこの曲を書き上げた。
+    結婚式の映像に Williams の心のこもった歌声を重ねたCMでは、意図的に銀行への直接的な言及を避け、誰にでも当てはまる普遍的なメッセージが伝えられた。
+    
+    このCMは放送されるやいなや大きな反響を呼んだ。若い顧客層の共感を得て、銀行の知名度向上につながっただけでなく、結婚式や卒業式でこの曲を使いたいという問い合わせも急増した。
+    銀行の商品ではなく、物語と顧客の体験を中心に据えたこの独創的な手法は、広告業界に新たな基準をもたらした。
+    
+    しかし、キャンペーンによって主に集まったのは、まだ融資の担保となる十分な資産を持たない若年層であり、銀行が本来ターゲットとしていた顧客層とは異なっていた。
+    そのため、CM 自体は人気を博したものの、Crocker-Citizens National Bank は最終的に放送を打ち切った。
+    それでも、この CM が広告と音楽の世界に残した影響は、その後も長く続いた。
+[^ft-4]: ドッジボールは続いている...❗
+[^ft-5]: We’ve Only Just Begun は、Roger Nichols の友人である Smokey Roberds によって、"Freddie Allen"という芸名で録音されていた。
+    1970年3月に発売されたものの、ラジオで大きく取り上げられることはなかった。
+    
+    [Richard Carpenter](https://en.wikipedia.org/wiki/Richard_Carpenter_(musician))はテレビでこの CM を目にし、Paul Williams の特徴的な歌声にすぐさま気付いた。
+    フルバージョンが存在する可能性に興味を持った Richard は、両者がともに契約を結んでいた[A&M Records](https://en.wikipedia.org/wiki/A&M_Records)で、
+    Williams と Nichols にこの曲は CM で使われた部分以外にも曲が続くのか尋ねた。(テレビCMで使われたバージョンは、ブリッジを含まない2つのヴァースだけで構成されていた)
+    Williams は、"実はもっと長いバージョンも既に書かれている" と答えたが、これは事実ではなかった。
+    
+    ドキュメンタリー[Close to You: Remembering The Carpenters](https://en.wikipedia.org/wiki/Close_to_You:_Remembering_The_Carpenters)の中で、Williams は当時を次のように振り返っている。
+    "それまでにも、アルバム収録曲や B面曲として、何曲かはうまくいっていた。でも、シングルヒットはまだなかった。
+    これは大きなチャンスだったんだ。A面曲を出せるかもしれないし、ヒットする可能性だってある。
+    だから、もしフルバージョンが存在しなかったとしても、絶対に 'ある' って言い張っていたよ!!"
+    
+    Williams はその後、1971年のアルバム[Just an Old Fashioned Love Song](https://en.wikipedia.org/wiki/Just_an_Old_Fashioned_Love_Song)に、自身が歌うフルバージョンを収録した。
+[^ft-6]: Karen Carpenter がリードボーカルを務め、兄妹によるハーモニーが際立つ Carpenters のバージョンは、
+    [(They Long to Be) Close to You](https://en.wikipedia.org/wiki/(They_Long_to_Be)_Close_to_You)のリリースから 3か月後の 1970年8月に発表されると、即座に大ヒットを記録した。
+    この曲はグループにとって 2作連続のトップ10シングルとなり、[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)で2位、
+    [Cash Box](https://en.wikipedia.org/wiki/Cashbox_Top_100_number-one_singles_of_1970)シングル・チャートで1位を記録した。
+    
+    また、Adult Contemporary chart では7週間にわたり1位を維持した。Cash Box 誌はこの曲を "魅力的な歌詞ときらめくようなプロダクション" と評した。
+    
+    UKシングルチャートでは最高28位にとどまり、さほど大きな成功を収めなかったものの、We've Only Just Begun の不朽の魅力がその歴史的な地位を確固たるものにした。
+    2016年に ITV で放送された番組 The Nation's Favourite Carpenters Song では、英国のリスナーによる投票で、Carpenters の楽曲の中で 2番目に愛されている曲に選ばれた。
+    Williams と Nichols にとって、この曲は転機となり、ソングライティング・チームとしてのキャリアを確固たるものにした。
+    
+    The Carpenters の1971年のアルバム Close to You では、Grammy賞の Best New Artist と Best Contemporary Performance by a Duo or Group の受賞につながった。
+    1998年、この曲はその永続的な歴史的・文化的重要性が高く評価され、[Grammy Hall of Fame](https://en.wikipedia.org/wiki/Grammy_Hall_of_Fame)に選出された。
+    2011年には、[Rolling Stone](https://en.wikipedia.org/wiki/Rolling_Stone)誌の
+    [The 500 Greatest Songs of All Time](https://en.wikipedia.org/wiki/The_500_Greatest_Songs_of_All_Time)リストに選出された。
+    [Wikipedia](https://en.wikipedia.org/wiki/We%27ve_Only_Just_Begun)より

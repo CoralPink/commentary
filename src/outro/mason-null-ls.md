@@ -177,14 +177,7 @@ Sources found installed in `mason` will automatically be setup for null-ls.
 これを理解した上で使用する分にはいいんじゃないかな〜って思うことにします❗そうします😆
 
 ```admonish success title=""
-And so happy Christmas (War is over){{footnote:
-Happy Xmas (War Is Over) (by [John & Yoko / Plastic Ono Band](https://en.wikipedia.org/wiki/Plastic_Ono_Band)
-with the [Harlem](https://en.wikipedia.org/wiki/Harlem) Community Choir):
-1971年にシングルとしてリリースされたクリスマスソングであり、
-The Beatles 以外の活動において John Lennon が発表した 7枚目のシングル。
-[ベトナム戦争](https://en.wikipedia.org/wiki/Vietnam_War)へのアメリカ関与に抗議する歌として生まれた。
-[Wikipedia](https://en.wikipedia.org/wiki/Happy_Xmas_(War_Is_Over))より
-}}
+And so happy Christmas (War is over)[^ft-1]
 ```
 
 ```admonish success title=""
@@ -335,11 +328,7 @@ Happy Christmas from John & Yoko
 
 ```admonish success title=""
 War is over
-{{footnote:
-1969年の暮れ、John と Yoko は世界11都市
-(New York City, Los Angeles, Toronto, London, Ville de Paris, Amsterdam, Land Berlin, Roma, Αθήνα; Athína, 香港, 東京)
-の街頭にビルボードを使った大きな広告を掲げた。
-}}
+[^ft-2]
 
 戦争は終わる
 ```
@@ -352,12 +341,7 @@ If you want it
 
 ```admonish success title=""
 War is over
-{{footnote:
-1971年にレコーディングした Happy Christmas (War is Over) は、やがてクリスマス・ソングの定番となった。
-コーラスの「War is Over. If you want it (戦争は終わる あなたがそう望むなら)」には、いまだにビルボード・キャンペーンの精神が脈打っている。
-その一方で「さあ、クリスマスがやってきた。君にはどんな1年だった？」という普遍的な歌詞により、
-この歌とそれが伝えるメッセージは、毎年クリスマスシーズンのたびに人々へと届くようになった。
-}}
+[^ft-3]
 
 戦争は終わった
 ```
@@ -374,22 +358,7 @@ Now
 
 <div style="color: #999999; font-size: 90%; margin-left: 2rem">
 <div style="margin-top: 3rem">
-When Christmas time{{footnote:
-Christmas Time (Is Here Again) (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-1967年、The Beatles の 5枚目のファンクラブ向けクリスマスレコード
-[Christmas Time Is Here Again!](https://en.wikipedia.org/wiki/The_Beatles%27_Christmas_records#1967:_Christmas_Time_Is_Here_Again!)
-のために録音された。Beatles の 4人全員がクレジットされている数少ない楽曲のひとつで、
-Blues をベースにしたバックトラックと、バンドメンバー、[George Martin](https://en.wikipedia.org/wiki/George_Martin)、
-[Victor Spinetti](https://en.wikipedia.org/wiki/Victor_Spinetti)によるダブルトラックのヴォーカルで構成されている。
-
-1967年12月のリリース後、数十年にわたり公式には入手不可能だった。
-1984年に予定されていたリリースは、当時制作中だったアルバム[Sessions](https://en.wikipedia.org/wiki/Sessions_(Beatles_album))
-の制作中止に伴い頓挫した。[Apple Records](https://en.wikipedia.org/wiki/Apple_Records)は1995年12月、
-同曲を短縮版として[Free as a Bird](https://en.wikipedia.org/wiki/Free_as_a_Bird)の B面曲としてリリースした。
-オリジナルの1967年版は、2017年に The Beatles の オリジナル・クリスマス・レコードを収録した限定版ボックスセット
-[the Christmas Records](https://en.wikipedia.org/wiki/The_Beatles%27_Christmas_records)にて再発された。
-[Wikipedia](https://en.wikipedia.org/wiki/Christmas_Time_(Is_Here_Again))より
-}} is o'er,
+When Christmas time[^ft-4] is o'er,
 
 クリスマスの時期が終わり…
 </div>
@@ -439,22 +408,48 @@ To your arms once back again.
 <div style="margin-top: 6rem">
 Och away, ye bonnie.
 
-さあおいで、愛しい人よ…{{footnote:
-歌詞は 9つの詩で繰り返される曲のタイトルであるリフレインでほぼ構成されており、
-Beatles のメンバー全員と George Martin がファンに季節の挨拶を述べ、
-続いて Lennon が[Auld Lang Syne](https://en.wikipedia.org/wiki/Auld_Lang_Syne)
-(日本では[蛍の光](https://ja.wikipedia.org/wiki/蛍の光)の原曲として知られる。) をバックに
-"When Christmas Time is Over" と題した詩を朗読することで締めくくられる。
-}}
-{{footnote:
-わたしの手元には Free as a Bird の CD シングル版があるが、
-この部分の詩はライナーを見ても一部不明となっているし、世間的にも John が書いた意味のない詩だと思われていた...。が❗
-[reddit](https://www.reddit.com/r/beatles/comments/1hlnf5d/when_christmas_time_is_oer_by_john_lennon)
-に書き起こされているこの詩は、間違いなく Auld Lang Syne の世界観に近いものがある。
-2025年の暮れ、遂に納得のいく解釈を得ることができた...❗まじサンタクロース🎅 Thanks ❗❗
-}}
+さあおいで、愛しい人よ…[^ft-5]
+[^ft-6]
 </div>
 
 <div style="margin-top: 6rem"></div>
 
 </div>
+
+[^ft-1]: Happy Xmas (War Is Over) (by [John & Yoko / Plastic Ono Band](https://en.wikipedia.org/wiki/Plastic_Ono_Band)
+    with the [Harlem](https://en.wikipedia.org/wiki/Harlem) Community Choir):
+    1971年にシングルとしてリリースされたクリスマスソングであり、
+    The Beatles 以外の活動において John Lennon が発表した 7枚目のシングル。
+    [ベトナム戦争](https://en.wikipedia.org/wiki/Vietnam_War)へのアメリカ関与に抗議する歌として生まれた。
+    [Wikipedia](https://en.wikipedia.org/wiki/Happy_Xmas_(War_Is_Over))より
+[^ft-2]: 1969年の暮れ、John と Yoko は世界11都市
+    (New York City, Los Angeles, Toronto, London, Ville de Paris, Amsterdam, Land Berlin, Roma, Αθήνα; Athína, 香港, 東京)
+    の街頭にビルボードを使った大きな広告を掲げた。
+[^ft-3]: 1971年にレコーディングした Happy Christmas (War is Over) は、やがてクリスマス・ソングの定番となった。
+    コーラスの「War is Over. If you want it (戦争は終わる あなたがそう望むなら)」には、いまだにビルボード・キャンペーンの精神が脈打っている。
+    その一方で「さあ、クリスマスがやってきた。君にはどんな1年だった？」という普遍的な歌詞により、
+    この歌とそれが伝えるメッセージは、毎年クリスマスシーズンのたびに人々へと届くようになった。
+[^ft-4]: Christmas Time (Is Here Again) (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    1967年、The Beatles の 5枚目のファンクラブ向けクリスマスレコード
+    [Christmas Time Is Here Again!](https://en.wikipedia.org/wiki/The_Beatles%27_Christmas_records#1967:_Christmas_Time_Is_Here_Again!)
+    のために録音された。Beatles の 4人全員がクレジットされている数少ない楽曲のひとつで、
+    Blues をベースにしたバックトラックと、バンドメンバー、[George Martin](https://en.wikipedia.org/wiki/George_Martin)、
+    [Victor Spinetti](https://en.wikipedia.org/wiki/Victor_Spinetti)によるダブルトラックのヴォーカルで構成されている。
+    
+    1967年12月のリリース後、数十年にわたり公式には入手不可能だった。
+    1984年に予定されていたリリースは、当時制作中だったアルバム[Sessions](https://en.wikipedia.org/wiki/Sessions_(Beatles_album))
+    の制作中止に伴い頓挫した。[Apple Records](https://en.wikipedia.org/wiki/Apple_Records)は1995年12月、
+    同曲を短縮版として[Free as a Bird](https://en.wikipedia.org/wiki/Free_as_a_Bird)の B面曲としてリリースした。
+    オリジナルの1967年版は、2017年に The Beatles の オリジナル・クリスマス・レコードを収録した限定版ボックスセット
+    [the Christmas Records](https://en.wikipedia.org/wiki/The_Beatles%27_Christmas_records)にて再発された。
+    [Wikipedia](https://en.wikipedia.org/wiki/Christmas_Time_(Is_Here_Again))より
+[^ft-5]: 歌詞は 9つの詩で繰り返される曲のタイトルであるリフレインでほぼ構成されており、
+    Beatles のメンバー全員と George Martin がファンに季節の挨拶を述べ、
+    続いて Lennon が[Auld Lang Syne](https://en.wikipedia.org/wiki/Auld_Lang_Syne)
+    (日本では[蛍の光](https://ja.wikipedia.org/wiki/蛍の光)の原曲として知られる。) をバックに
+    "When Christmas Time is Over" と題した詩を朗読することで締めくくられる。
+[^ft-6]: わたしの手元には Free as a Bird の CD シングル版があるが、
+    この部分の詩はライナーを見ても一部不明となっているし、世間的にも John が書いた意味のない詩だと思われていた...。が❗
+    [reddit](https://www.reddit.com/r/beatles/comments/1hlnf5d/when_christmas_time_is_oer_by_john_lennon)
+    に書き起こされているこの詩は、間違いなく Auld Lang Syne の世界観に近いものがある。
+    2025年の暮れ、遂に納得のいく解釈を得ることができた...❗まじサンタクロース🎅 Thanks ❗❗

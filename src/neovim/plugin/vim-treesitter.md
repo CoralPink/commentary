@@ -25,12 +25,7 @@ changes. This documentation may also not fully reflect the latest changes.
 ```
 ~~~
 
-前のページで "destruction" などとイジってしまった{{footnote:
-2026年時点で実在する
-[真珠湾攻撃](https://ja.wikipedia.org/wiki/真珠湾攻撃)みたいな選挙を仕掛ける "れぇわ の武器商人" や、
-[Attack on Pearl Harbor](https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor)みたいな戦争を仕掛ける "ぱわぁ による ぴぃす推進者"
-の方を向いて言ってたつもりなんだけど...、ごめんなさい。
-}}わたしがこれをやるのも、なかなかに狂っているのだけれど...😓
+前のページで "destruction" などとイジってしまった[^ft-1]わたしがこれをやるのも、なかなかに狂っているのだけれど...😓
 
 ```admonish warning
 このページの内容は`macOS`上の`Neovim 0.12.1`で動作を確認しています。
@@ -351,25 +346,7 @@ Careful what you touch in case you burn
 </div>
 
 <div style="margin-top: 12em">
-Queenie eye{{footnote:
-Queenie Eye (by [Paul McCartney](https://en.wikipedia.org/wiki/Paul_McCartney)):
-プロデューサーの[Paul Eqworth](https://en.wikipedia.org/wiki/Paul_Epworth)と共に作詞作曲した楽曲である。
-2013年にリリースされた McCartney のソロアルバム[New](https://en.wikipedia.org/wiki/New_(album))からの 2枚目のシングルである。
-
-McCartney は、この曲のタイトルとサビの歌詞は、彼が幼い頃に遊んでいた
-[Queenie, Queenie, who's got the ball?](https://en.wikipedia.org/wiki/Queenie,_Queenie,_who%27s_got_the_ball%3F)
-という子供向けの遊びに由来すると説明している("Queenie"は "Queenie Eye" や "Queenio" とも呼ばれていた)。
-彼は、その遊びで覚えている掛け声をそのまま曲に取り入れたという。
-
-2014年の[56th Annual Grammy Awards](https://en.wikipedia.org/wiki/56th_Annual_Grammy_Awards)でのパフォーマンスでは、
-Beatle の仲間である[Ringo Starr](https://en.wikipedia.org/wiki/Ringo_Starr)がドラムを担当した。
-
-この曲のミュージックビデオは、McCartney の娘 Mary の夫である Simon Aboud が監督を務めた。俳優の
-[Johnny Depp](https://en.wikipedia.org/wiki/Johnny_Depp),[Jeremy Irons](https://en.wikipedia.org/wiki/Jeremy_Irons),
-[Chris Pine](https://en.wikipedia.org/wiki/Chris_Pine),[Jude Law](https://en.wikipedia.org/wiki/Jude_Law)をはじめ、
-プロデューサーの[Giles Martin](https://en.wikipedia.org/wiki/Giles_Martin), モデルの[Kate Moss](https://en.wikipedia.org/wiki/Kate_Moss)など、
-数多くの著名人がこの曲に合わせて踊る姿が映し出されている。[Wikipedia](https://en.wikipedia.org/wiki/Queenie_Eye)より
-}}, queenie eye, who's got the ball?
+Queenie eye[^ft-2], queenie eye, who's got the ball?
 
 Queenie eye, queenie eye, ボールを持ってるのはだあれ？
 </div>
@@ -475,18 +452,7 @@ I was nervous, but I did it
 <div style="margin-top: 4em">
 Now I'm going back for more
 
-ここからまた獲りにいくぞ{{footnote:
-McCartney と Depp は連絡先を交換するほどの仲であり、Depp の主演する映画
-[Pirates of the Caribbean: Dead Men Tell No Tales](https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales)に
-[Jack Sparrow](https://en.wikipedia.org/wiki/Jack_Sparrow)の叔父 "Uncle Jack" として McCartney が出演した。
-このキャラクターの名前は、MaCartney 自身の叔父である John "Jack" McCartney にちなんで付けられたものである。
-
-短時間ではあるが、[Maggie May](https://en.wikipedia.org/wiki/Maggie_May_%28folk_song%29?utm_source=chatgpt.com)や
-骸骨ジョークを用いて、ぼそっと [Barbossa](https://en.wikipedia.org/wiki/Hector_Barbossa) を示唆していて内容がなんか濃い気がしなくもない。
-
-Jack Sparrow のモデルは[Keith Richards](https://en.wikipedia.org/wiki/Keith_Richards)であり、彼もまた
-Jack の父[Captain Teague](https://en.wikipedia.org/wiki/List_of_Pirates_of_the_Caribbean_characters#Captain_Teague)としてシリーズに出演している。
-}}
+ここからまた獲りにいくぞ[^ft-3]
 </div>
 
 <div style="margin-top: 16em">
@@ -524,3 +490,35 @@ Hear the people shout...
 <div style="margin-top: 8em"></div>
 
 </div>
+
+[^ft-1]: 2026年時点で実在する
+    [真珠湾攻撃](https://ja.wikipedia.org/wiki/真珠湾攻撃)みたいな選挙を仕掛ける "れぇわ の武器商人" や、
+    [Attack on Pearl Harbor](https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor)みたいな戦争を仕掛ける "ぱわぁ による ぴぃす推進者"
+    の方を向いて言ってたつもりなんだけど...、ごめんなさい。
+[^ft-2]: Queenie Eye (by [Paul McCartney](https://en.wikipedia.org/wiki/Paul_McCartney)):
+    プロデューサーの[Paul Eqworth](https://en.wikipedia.org/wiki/Paul_Epworth)と共に作詞作曲した楽曲である。
+    2013年にリリースされた McCartney のソロアルバム[New](https://en.wikipedia.org/wiki/New_(album))からの 2枚目のシングルである。
+    
+    McCartney は、この曲のタイトルとサビの歌詞は、彼が幼い頃に遊んでいた
+    [Queenie, Queenie, who's got the ball?](https://en.wikipedia.org/wiki/Queenie,_Queenie,_who%27s_got_the_ball%3F)
+    という子供向けの遊びに由来すると説明している("Queenie"は "Queenie Eye" や "Queenio" とも呼ばれていた)。
+    彼は、その遊びで覚えている掛け声をそのまま曲に取り入れたという。
+    
+    2014年の[56th Annual Grammy Awards](https://en.wikipedia.org/wiki/56th_Annual_Grammy_Awards)でのパフォーマンスでは、
+    Beatle の仲間である[Ringo Starr](https://en.wikipedia.org/wiki/Ringo_Starr)がドラムを担当した。
+    
+    この曲のミュージックビデオは、McCartney の娘 Mary の夫である Simon Aboud が監督を務めた。俳優の
+    [Johnny Depp](https://en.wikipedia.org/wiki/Johnny_Depp),[Jeremy Irons](https://en.wikipedia.org/wiki/Jeremy_Irons),
+    [Chris Pine](https://en.wikipedia.org/wiki/Chris_Pine),[Jude Law](https://en.wikipedia.org/wiki/Jude_Law)をはじめ、
+    プロデューサーの[Giles Martin](https://en.wikipedia.org/wiki/Giles_Martin), モデルの[Kate Moss](https://en.wikipedia.org/wiki/Kate_Moss)など、
+    数多くの著名人がこの曲に合わせて踊る姿が映し出されている。[Wikipedia](https://en.wikipedia.org/wiki/Queenie_Eye)より
+[^ft-3]: McCartney と Depp は連絡先を交換するほどの仲であり、Depp の主演する映画
+    [Pirates of the Caribbean: Dead Men Tell No Tales](https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales)に
+    [Jack Sparrow](https://en.wikipedia.org/wiki/Jack_Sparrow)の叔父 "Uncle Jack" として McCartney が出演した。
+    このキャラクターの名前は、MaCartney 自身の叔父である John "Jack" McCartney にちなんで付けられたものである。
+    
+    短時間ではあるが、[Maggie May](https://en.wikipedia.org/wiki/Maggie_May_%28folk_song%29?utm_source=chatgpt.com)や
+    骸骨ジョークを用いて、ぼそっと [Barbossa](https://en.wikipedia.org/wiki/Hector_Barbossa) を示唆していて内容がなんか濃い気がしなくもない。
+    
+    Jack Sparrow のモデルは[Keith Richards](https://en.wikipedia.org/wiki/Keith_Richards)であり、彼もまた
+    Jack の父[Captain Teague](https://en.wikipedia.org/wiki/List_of_Pirates_of_the_Caribbean_characters#Captain_Teague)としてシリーズに出演している。

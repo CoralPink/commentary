@@ -91,30 +91,8 @@ nvim_set_var({name}, {value})
 ```
 ~~~
 
-`nvim_set_var`こと Captain Marvel{{footnote:
-このサイトでは、[nvim_set_var](../neovim/leader.html?highlight=nvim_set#nvim_set_var)をなんかたまに
-Captain Marvel と呼称することがあるんでしたねー...。時が経つのは早い。
-}}は[Shazam](https://en.wikipedia.org/wiki/Captain_Marvel_(DC_Comics))とも
-Superman{{footnote:
-Superman は DC Comics の出版するアメリカン・コミックで 1938年に誕生した架空のスーパーヒーロー。
-Krypton星から地球に降り立ったヒューマノイド型エイリアンの難民で、超人的な能力を身につけている。
-普段はメトロポリスの新聞社 Daily Planet でジャーナリスト Clark Kent として働く。
-テレビシリーズ冒頭のナレーションは「弾丸(たま) よりも速く、力は機関車よりも強く、高いビルディングもひとっ跳び❗」。
-[Wikipedia](https://en.wikipedia.org/wiki/Superman_(franchise))より
-}}ともスッパマンさん{{footnote:
-スッパマン は[Dr.スランプ](https://en.wikipedia.org/wiki/Dr._Slump)に登場する
-オカカウメ星からやってきた自称正義の味方。
-しかし行動はアホそのもので、なおかつ悪質、陰湿、陰険で根に持つタイプ。
-村人からは「アホのスッパマン」とコケにされている。
-普段はアルバイトでやっているPCB (ペンギン村文化放送局) テレビのレポーター暗悪健太 (くらあく けんた) として変装し、
-正体がばれないようにパトロールをしているが、変装はほとんどの村人にバレている。
-事件に遭遇すると電話ボックスでコスチュームに着替えて変身するが、敵が自分より強いとわかると相手に媚びへつらう。
-[ドラゴンボール](https://en.wikipedia.org/wiki/Dragon_Ball) に登場した際は、レッドリボン軍のブルー将軍に対し最初は立ち向かおうとするが、
-電話ボックスを簡単に破壊できることを見せつけられた途端、則巻千兵衛の家への道を教え、自分の車を使わせた。
-決め台詞は「ウメボシたべてスッパマン❗」自ら付けたキャッチフレーズ的なものは
-「オカメコオロギより速く、トノサマバッタより強く、(価格が) 高いカズノコなどひとっ飛び❗」
-[Wikipedia](https://en.wikipedia.org/wiki/List_of_Dr._Slump_characters#Suppaman)より
-}}ともまた違った魅力があるのです❗かぁっくいー❤️
+`nvim_set_var`こと Captain Marvel[^ft-1]は[Shazam](https://en.wikipedia.org/wiki/Captain_Marvel_(DC_Comics))とも
+Superman[^ft-2]ともスッパマンさん[^ft-3]ともまた違った魅力があるのです❗かぁっくいー❤️
 
 ```admonish tip
 `nvim_set_var`は`global`変数に対して値をセットする汎用的な`API`なので、この節での使い方はあくまでも一例です。
@@ -171,32 +149,7 @@ All the children sing
 ```
 
 ```admonish success title=""
-Hey, Bungalow Bill{{footnote:
-The Continuing Story of Bungalow Bill (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-この曲は The Beatles がインドで
-महर्षि महेश योगी (Maharishi Mahesh Yogi) のもとに滞在していた時、
-母親の Nancy Cooke de Herrera を訪ねていた若いアメリカ人、
-Rik こと Richard A. Cooke III の虚勢と無教養な態度を嘲笑するものとして Lennon によって書かれた。
-
-発端は象に乗って虎狩りに出かけたときのことだった (伝統的な行為として現地ガイドが提示したとされる)。
-象の群れが虎に襲われ、Rik が虎を射殺した。
-Nancy によれば、その場にいた全員が Rik の行動の必要性を認識していたが、Lennon の反応は軽蔑的で皮肉なものだったという。
-
-Lennon は後に Playboy のインタビューで、この曲について
-「"Bungalow Bill" は、短い休暇を取って哀れな虎を2、3頭撃ち殺した男が、神と共に部落に帰ってくるというストーリーで書いた。
-[Jungle Jim](https://en.wikipedia.org/wiki/Jungle_Jim)というキャラクターがいて、
-それを[Buffalo Bill](https://en.wikipedia.org/wiki/Buffalo_Bill)と組み合わせた。
-10代の社会的コメントのような歌で、ちょっとしたジョークなんだ」と語っている。
-
-McCartney は本作について
-「今も僕のお気に入りの一つ。それは今の僕のスタンスとすごく共通するところがあるからだ。
-この曲のメッセージは "本当にあの虎を撃つ必要があったのか? お前は立派な男ではなかったのか? お前は勇敢な男ではなかったのか?" というところ。
-John はそれを、すごくうまく表現していると思う」と評している。
-
-この曲は Lennon と共に オノ・ヨーコがリード・ヴォーカルをとっており、
-The Beatles のメンバー以外がリード・ヴォーカルをとった唯一の曲である。
-(...と、日本語のWikipediaには記載があるが、You Know My Name (Look Up The Number) はどういう扱いになっているのか判然としない...)
-}}
+Hey, Bungalow Bill[^ft-4]
 
 What did you kill, Bungalow Bill?
 
@@ -586,35 +539,76 @@ All the children sing
 ![toyama-canal](img/toyama-canal.jxl)
 
 ```admonish success
-Eh up!{{footnote:
-冒頭のリフレインを繰り返しながらフェード・アウトし、
-拍手の後にLennon の "Eh up!" という掛け声が入り、曲間を置かずに While My Guitar Gently Weeps へと移行する。
-[Wikipedia](https://en.wikipedia.org/wiki/The_Continuing_Story_of_Bungalow_Bill)より
-}}
+Eh up![^ft-5]
 
 よお 元気か❗
 ```
 
 <div style="margin-top: 6em"></div>
-...最終回じゃないぞよ もうちっとだけ続くんじゃ。{{footnote:
-亀仙人 (かめせんにん) は、[鳥山明](https://ja.wikipedia.org/wiki/鳥山明)の漫画
-[ドラゴンボール](https://ja.wikipedia.org/wiki/ドラゴンボール)に登場する架空の人物。
-武道家としては武術の神 "武天老師" と称されるほどの人物である。
-体内の潜在エネルギーを一気に放出する "かめはめ波" という大技を 50年かけて編み出した。
-亀仙流のモットーは "よく動き、よく学び、よく遊び、よく食べて、よく休む。人生を面白おかしく張り切って過ごす" という
-ハードな修行内容とは裏腹に実におおらかなもの。ピッコロ大魔王との戦いの後も自らを鍛え、
-武道とは "敵を倒すためではなく、己に負けないために励むもの" と掲げており、
-「ギャルにもてたい」という[クリリン](https://ja.wikipedia.org/wiki/クリリン)
-の不純な動機を改めさせると共に後々のサイヤ人やフリーザとの戦いでも悟空の基盤になっている。
-[Wikipedia](https://ja.wikipedia.org/wiki/亀仙人)より
-}}
-{{footnote:
-[孫悟空](https://ja.wikipedia.org/wiki/孫悟空_%28ドラゴンボール%29)がマジュニアを倒した後、
-悟空はチチと共に筋斗雲に乗りみんなに別れを告げ飛び去っていく。
-そしてこの最終回のような雰囲気の中、最後のコマで亀仙人はこう言うのだった。「最終回じゃないぞよ もうちっとだけ続くんじゃ」
-[ピクシブ百科事典](https://dic.pixiv.net/a/もうちょっとだけ続くんじゃ)より
-}}
+...最終回じゃないぞよ もうちっとだけ続くんじゃ。[^ft-6]
+[^ft-7]
 
 ![master-roshi](img/master-roshi.jxl)
 
 <div style="margin-top: 2em"></div>
+
+[^ft-1]: このサイトでは、[nvim_set_var](../neovim/leader.html?highlight=nvim_set#nvim_set_var)をなんかたまに
+    Captain Marvel と呼称することがあるんでしたねー...。時が経つのは早い。
+[^ft-2]: Superman は DC Comics の出版するアメリカン・コミックで 1938年に誕生した架空のスーパーヒーロー。
+    Krypton星から地球に降り立ったヒューマノイド型エイリアンの難民で、超人的な能力を身につけている。
+    普段はメトロポリスの新聞社 Daily Planet でジャーナリスト Clark Kent として働く。
+    テレビシリーズ冒頭のナレーションは「弾丸(たま) よりも速く、力は機関車よりも強く、高いビルディングもひとっ跳び❗」。
+    [Wikipedia](https://en.wikipedia.org/wiki/Superman_(franchise))より
+[^ft-3]: スッパマン は[Dr.スランプ](https://en.wikipedia.org/wiki/Dr._Slump)に登場する
+    オカカウメ星からやってきた自称正義の味方。
+    しかし行動はアホそのもので、なおかつ悪質、陰湿、陰険で根に持つタイプ。
+    村人からは「アホのスッパマン」とコケにされている。
+    普段はアルバイトでやっているPCB (ペンギン村文化放送局) テレビのレポーター暗悪健太 (くらあく けんた) として変装し、
+    正体がばれないようにパトロールをしているが、変装はほとんどの村人にバレている。
+    事件に遭遇すると電話ボックスでコスチュームに着替えて変身するが、敵が自分より強いとわかると相手に媚びへつらう。
+    [ドラゴンボール](https://en.wikipedia.org/wiki/Dragon_Ball) に登場した際は、レッドリボン軍のブルー将軍に対し最初は立ち向かおうとするが、
+    電話ボックスを簡単に破壊できることを見せつけられた途端、則巻千兵衛の家への道を教え、自分の車を使わせた。
+    決め台詞は「ウメボシたべてスッパマン❗」自ら付けたキャッチフレーズ的なものは
+    「オカメコオロギより速く、トノサマバッタより強く、(価格が) 高いカズノコなどひとっ飛び❗」
+    [Wikipedia](https://en.wikipedia.org/wiki/List_of_Dr._Slump_characters#Suppaman)より
+[^ft-4]: The Continuing Story of Bungalow Bill (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    この曲は The Beatles がインドで
+    महर्षि महेश योगी (Maharishi Mahesh Yogi) のもとに滞在していた時、
+    母親の Nancy Cooke de Herrera を訪ねていた若いアメリカ人、
+    Rik こと Richard A. Cooke III の虚勢と無教養な態度を嘲笑するものとして Lennon によって書かれた。
+    
+    発端は象に乗って虎狩りに出かけたときのことだった (伝統的な行為として現地ガイドが提示したとされる)。
+    象の群れが虎に襲われ、Rik が虎を射殺した。
+    Nancy によれば、その場にいた全員が Rik の行動の必要性を認識していたが、Lennon の反応は軽蔑的で皮肉なものだったという。
+    
+    Lennon は後に Playboy のインタビューで、この曲について
+    「"Bungalow Bill" は、短い休暇を取って哀れな虎を2、3頭撃ち殺した男が、神と共に部落に帰ってくるというストーリーで書いた。
+    [Jungle Jim](https://en.wikipedia.org/wiki/Jungle_Jim)というキャラクターがいて、
+    それを[Buffalo Bill](https://en.wikipedia.org/wiki/Buffalo_Bill)と組み合わせた。
+    10代の社会的コメントのような歌で、ちょっとしたジョークなんだ」と語っている。
+    
+    McCartney は本作について
+    「今も僕のお気に入りの一つ。それは今の僕のスタンスとすごく共通するところがあるからだ。
+    この曲のメッセージは "本当にあの虎を撃つ必要があったのか? お前は立派な男ではなかったのか? お前は勇敢な男ではなかったのか?" というところ。
+    John はそれを、すごくうまく表現していると思う」と評している。
+    
+    この曲は Lennon と共に オノ・ヨーコがリード・ヴォーカルをとっており、
+    The Beatles のメンバー以外がリード・ヴォーカルをとった唯一の曲である。
+    (...と、日本語のWikipediaには記載があるが、You Know My Name (Look Up The Number) はどういう扱いになっているのか判然としない...)
+[^ft-5]: 冒頭のリフレインを繰り返しながらフェード・アウトし、
+    拍手の後にLennon の "Eh up!" という掛け声が入り、曲間を置かずに While My Guitar Gently Weeps へと移行する。
+    [Wikipedia](https://en.wikipedia.org/wiki/The_Continuing_Story_of_Bungalow_Bill)より
+[^ft-6]: 亀仙人 (かめせんにん) は、[鳥山明](https://ja.wikipedia.org/wiki/鳥山明)の漫画
+    [ドラゴンボール](https://ja.wikipedia.org/wiki/ドラゴンボール)に登場する架空の人物。
+    武道家としては武術の神 "武天老師" と称されるほどの人物である。
+    体内の潜在エネルギーを一気に放出する "かめはめ波" という大技を 50年かけて編み出した。
+    亀仙流のモットーは "よく動き、よく学び、よく遊び、よく食べて、よく休む。人生を面白おかしく張り切って過ごす" という
+    ハードな修行内容とは裏腹に実におおらかなもの。ピッコロ大魔王との戦いの後も自らを鍛え、
+    武道とは "敵を倒すためではなく、己に負けないために励むもの" と掲げており、
+    「ギャルにもてたい」という[クリリン](https://ja.wikipedia.org/wiki/クリリン)
+    の不純な動機を改めさせると共に後々のサイヤ人やフリーザとの戦いでも悟空の基盤になっている。
+    [Wikipedia](https://ja.wikipedia.org/wiki/亀仙人)より
+[^ft-7]: [孫悟空](https://ja.wikipedia.org/wiki/孫悟空_%28ドラゴンボール%29)がマジュニアを倒した後、
+    悟空はチチと共に筋斗雲に乗りみんなに別れを告げ飛び去っていく。
+    そしてこの最終回のような雰囲気の中、最後のコマで亀仙人はこう言うのだった。「最終回じゃないぞよ もうちっとだけ続くんじゃ」
+    [ピクシブ百科事典](https://dic.pixiv.net/a/もうちょっとだけ続くんじゃ)より

@@ -30,25 +30,7 @@ so I just started!
 
 君が前に言ってたろ、“最後までやり遂げるのがベスト" だって。
 
-だから始めたんだ！{{footnote:
-2021 年公開のドキュメンタリー・シリーズ
-[The Beatles: Get Back](https://www.disneyplus.com/ja-jp/series/the-beatles-get-back/7DcWEeWVqrkE)の中で
-George Harrison が「昨夜は作曲で夜更かしして、なんなら朝食もまだだよー」みたいな感じで話してるシーンから抜粋。
-
-The Beatles の1970 年のアルバム Let It Be（Get Back という作業タイトルがあった）のメイキングをカバーし、
-Michael Lindsay-Hogg による 1970 年のアルバムのドキュメンタリーから、
-主に未使用の映像や音声素材を使用し、オリジナルの映像を再利用している。
-
-監督・制作の Peter Jackson は、これまで Let It Be に抱いていたネガティブなイメージとは全く違うものがそこにあることを知り、
-全く新しいドキュメンタリーを制作することを目指すことにした。
-
-このドキュメンタリーは、3つのエピソードで構成され、
-それぞれ2時間から3時間、約1週間、合わせて21日間のスタジオで撮影されたもので、総収録時間は約8時間である。
-
-Paul McCartney, Ringo Starr, オノ・ヨーコ, Olivia Harrison が共同制作したこのシリーズは、
-Walt Disney Studios が Apple Corps, WingNut Films と共同で制作した。
-[Wikipedia](https://en.wikipedia.org/wiki/The_Beatles:_Get_Back)より
-}}
+だから始めたんだ！[^ft-1]
 ```
 
 このリポジトリの [Initial commit](https://github.com/CoralPink/commentary/commit/a336b83211d09692ab7d3ad9e966f3146536e098)
@@ -61,3 +43,21 @@ Walt Disney Studios が Apple Corps, WingNut Films と共同で制作した。
 ```admonish success
 ここまで来たらやり遂げなきゃね❗
 ```
+
+[^ft-1]: 2021 年公開のドキュメンタリー・シリーズ
+    [The Beatles: Get Back](https://www.disneyplus.com/ja-jp/series/the-beatles-get-back/7DcWEeWVqrkE)の中で
+    George Harrison が「昨夜は作曲で夜更かしして、なんなら朝食もまだだよー」みたいな感じで話してるシーンから抜粋。
+    
+    The Beatles の1970 年のアルバム Let It Be（Get Back という作業タイトルがあった）のメイキングをカバーし、
+    Michael Lindsay-Hogg による 1970 年のアルバムのドキュメンタリーから、
+    主に未使用の映像や音声素材を使用し、オリジナルの映像を再利用している。
+    
+    監督・制作の Peter Jackson は、これまで Let It Be に抱いていたネガティブなイメージとは全く違うものがそこにあることを知り、
+    全く新しいドキュメンタリーを制作することを目指すことにした。
+    
+    このドキュメンタリーは、3つのエピソードで構成され、
+    それぞれ2時間から3時間、約1週間、合わせて21日間のスタジオで撮影されたもので、総収録時間は約8時間である。
+    
+    Paul McCartney, Ringo Starr, オノ・ヨーコ, Olivia Harrison が共同制作したこのシリーズは、
+    Walt Disney Studios が Apple Corps, WingNut Films と共同で制作した。
+    [Wikipedia](https://en.wikipedia.org/wiki/The_Beatles:_Get_Back)より

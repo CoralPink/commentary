@@ -11,36 +11,7 @@
 ```admonish success title=""
 I look at you all, see the love there that's sleeping
 
-While my guitar gently weeps{{footnote:
-While My Guitar Gently Weeps (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-George Harrison によって書かれ、彼が "眠っている愛" と呼ぶ "普遍的な愛" に対する世界の実現不可能な可能性への落胆を歌っている。
-
-Harrison が Warrington の両親を訪ねていたときにこの曲のインスピレーションが湧き、"易経 (変化の書)" を読み始めた。
-「物事は単なる偶然に過ぎないという西洋的な見方とは対照的に、
-全てのものは他の全てのものに対して相対的であるという東洋的な概念に基づいているように僕には思えた」。
-この相対主義という考え方を受け入れ、本を開いてたまたま最初に目にした言葉が「優しく泣く」であったことに基づいて曲を書くことにした。
-
-1968年の春に महर्षि महेश योगी (Maharishi Mahesh Yogi) の下で超越瞑想を学んでいたインドから帰国後の The Beatles 内での不調和な雰囲気を反映している。
-バンドメンバーの仲間意識の欠如に対し、
-Harrison は友人の [Eric Clapton](https://en.wikipedia.org/wiki/Eric_Clapton) をレコーディングに招くことで対抗した。
-
-9月6日、Surrey から London へ向かう車中で、Harrison は Clapton にこの曲でギターを弾いてほしいと頼んだ。
-
-Clapton は、ソングライターとしての Harrison の才能を認めており、
-その能力は長い間 Lennon と McCartney の陰に隠れていると考えていたが、それでも最初は参加を渋った。
-「それはできない。The Beatles のレコードで演奏する人なんて誰もいないよ。」
-
-結果として Clapton はリード・ギターをオーヴァーダビングしたが、その貢献については正式にクレジットされなかった。
-
-Clapton は「"While My Guitar Gently Weeps" はグループ内での George の精神的な孤立を訴えている」と述べている。
-
-歌詞の中で、Harrison は普遍的な愛というテーマと、
-インド音楽の影響を受けた[Within You Without You](https://en.wikipedia.org/wiki/Within_You_Without_You)
-のような楽曲で顕著であった哲学的な懸念を再び取り上げている。
-
-この曲は、多くの聴衆が Harrison の作品を Lennon-McCartney の作品と互角とも言えるほど素晴らしいことに気付くきっかけとなった。
-[Wikipedia](https://en.wikipedia.org/wiki/While_My_Guitar_Gently_Weeps)より
-}}
+While my guitar gently weeps[^ft-1]
 
 君たちを見ていると、そこに眠っている愛が見える
 
@@ -60,15 +31,7 @@ Clapton は「"While My Guitar Gently Weeps" はグループ内での George の
 [井の頭公園](https://www.kensetsu.metro.tokyo.lg.jp/jimusho/seibuk/inokashira/index.html)には、
 もはや通ってるのかと言われるぐらい能天気に来まくってます。
 
-ここ数ヶ月ぐらいは池のボート乗り場を改修していて、しばらくはスワン{{footnote:
-Harrison は [Cream](https://en.wikipedia.org/wiki/Cream_(band)) のレコーディングに参加することで Clapton に応酬した。
-「Eric が曲を書くのを手伝ったんだ。Cream のアルバムのために曲を考えなければならなかったんだけど、Eric はまだ書いていなかったんだ。
-僕たちは向かい合って仕事をしていて、僕は歌詞を書いていた。Eric はそれを逆さまにして読んで、'BADGE って何だ？'
-(手書きの 'Bridge' という文字を読み間違えた)。その後、酔っ払った Ringo が入ってきて、
-'I told you 'bout the swans that they live in the park (白鳥が公園に住んでいることも話した)' という一節をくれたんだ。」
-この時に制作された Badge は1969年、Cream の最後のアルバム Goodbye に収録された。
-[The Beatles Bible](https://www.beatlesbible.com/1968/11/21/george-harrison-performs-on-badge-cream/)より
-}}もボートもいませんでした。
+ここ数ヶ月ぐらいは池のボート乗り場を改修していて、しばらくはスワン[^ft-2]もボートもいませんでした。
 
 が❗
 
@@ -76,27 +39,7 @@ Harrison は [Cream](https://en.wikipedia.org/wiki/Cream_(band)) のレコーデ
 
 ```admonish note
 駅北口のバスロータリーの真ん中に "象の銅像" がありますが、
-あの はな子🐘{{footnote:
-はな子は、東京都台東区の[上野動物園](https://ja.wikipedia.org/wiki/恩賜上野動物園)と
-東京都武蔵野市の[井の頭自然文化園](https://ja.wikipedia.org/wiki/井の頭自然文化園)で飼育されていた
-メスの[アジアゾウ](https://ja.wikipedia.org/wiki/アジアゾウ)である。
-
-1947年春頃に[タイ王国](https://ja.wikipedia.org/wiki/タイ王国)にて生まれた。
-タイでの名前は คชา (カチャー)。日本にやって来る前はバンコクの農園で暮らしていた。
-
-元タイ国軍事顧問で実業家の[สมหวัง สารสาส](https://th.wikipedia.org/wiki/สมหวัง_สารสาส)(ソムアン・サラサス)が、
-"戦争で傷ついた子どもたちの心を癒そう" と私財を投じて発起人となり、日本に贈られることとなった。
-
-[第二次大戦](https://en.wikipedia.org/wiki/World_War_II)後に初めて日本にやって来たゾウであり、
-2013年1月に 66歳でアジアゾウの国内最高齢記録を更新し、日本で飼育された中で最も長寿のゾウとなった。
-
-はな子の死後、[武蔵野市](https://ja.wikipedia.org/wiki/武蔵野市)が銅像設置のための募金を募り、
-同市出身の美術家・笛田亜希により9カ月かけて制作。
-
-2017年5月5日、[吉祥寺駅](https://ja.wikipedia.org/wiki/吉祥寺駅)前北口広場に銅像が完成し、除幕式が行われた。
-以後、はな子の銅像は吉祥寺駅前の待ち合わせ場所として親しまれている。
-[Wikipedia](https://ja.wikipedia.org/wiki/はな子)より
-}}がいたのもここです😇
+あの はな子🐘[^ft-3]がいたのもここです😇
 
 ![hanako](img/hanako.jxl)
 ```
@@ -527,10 +470,7 @@ They bought and sold you
 ```
 
 ```admonish success title=""
-With every mistake, we must surely be learning{{footnote:
-Bridge の間、Harrison は [Bob Dylan](https://en.wikipedia.org/wiki/Bob_Dylan) 風の繰り返しの韻律を採用し、
-人々がいかにこの愛を顕在化させる能力から遠ざかってしまったかを伝えている。
-}}
+With every mistake, we must surely be learning[^ft-4]
 
 全ての過ちに、学び取るものがあるはずなんだ
 ```
@@ -583,9 +523,7 @@ No one alerted you
 ```admonish quote title="🪸 Thanks for reading !"
 前を向いて、まわりに目を向けてごらん。
 
-...ほら❗わるくないだろ❓🤗{{footnote:
-この言い回しはもちろん John Lennon のまね〜🤪
-}}
+...ほら❗わるくないだろ❓🤗[^ft-5]
 
 ```
 
@@ -634,21 +572,7 @@ No one alerted you
 
 <div style="color: #999999; font-size: 90%; text-align: center;">
 <div style="margin-top: 4em">
-Free as a bird{{footnote:Free as a Bird (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)): 1995年12月にリリースしたシングル。
-この曲はもともと 1977年に[John Lennon](https://en.wikipedia.org/wiki/John_Lennon) が自宅デモとして作曲・録音したものである。
-The Beatles の解散から 25年、Lennon の死去から 15年後の 1995年、
-[Paul McCartney](https://en.wikipedia.org/wiki/Paul_McCartney),
-[George Harrison](https://en.wikipedia.org/wiki/George_Harrison),
-[Ringo Starr](https://en.wikipedia.org/wiki/Ringo_Starr)が、このデモを組み込んだスタジオバージョンをリリースした。
-
-このシングルは、映像ドキュメンタリー[The Beatles Anthology](https://en.wikipedia.org/wiki/The_Beatles_Anthology)と
-コンピレーション・アルバム[Anthology 1](https://en.wikipedia.org/wiki/Anthology_1)のプロモーションの一環としてリリースされた。
-Anthology project において、McCartney は Lennon の未発表音源の提供を[オノ・ヨーコ](https://en.wikipedia.org/wiki/Yoko_Ono)に依頼し、
-残る3人の Beatles が参加できる形とした。
-Free as a Bird は McCartney, Harrison, Starr が追加の楽器演奏、ヴォーカル、アレンジを提供した 3曲
-(他、[Real Love](https://en.wikipedia.org/wiki/Real_Love_(Beatles_song)),
-[Now and Then](https://en.wikipedia.org/wiki/Now_and_Then_(Beatles_song))がある) のうちの 1曲である。
-}}
+Free as a bird[^ft-6]
 
 </div>
 
@@ -704,23 +628,7 @@ The life that we once knew?
 </div>
 
 <div style="margin-top: 4em">
-Can we really live without each other?{{footnote:
-Lennon はこの曲を完成させていなかった。
-3人は、中間部の歌詞は "John が「あとは頼む」" と言っているんだと考え、歌詞を書き加えることにした。
-
-McCartney は 「素晴らしいことだよ。John とまた一緒に曲を作ることができたんだから。
-John がやりたかったことはすぐにわかったから、僕らの手で書き加えることができた。
-色が指定された "ぬり絵" に、色をつけるみたいな感覚だったね。」と語っている。
-
-Starr は McCartney と Harrison のハーモニー、そして完成曲を聴き "まさに彼ら (The Beatles) そのものだ" と評した。
-彼はその感想について「自分はこのプロジェクトを “外側から見ている者” として感じた」と説明している。
-
-共同プロデュースを担当した[Jeff Lynne](https://en.wikipedia.org/wiki/Jeff_Lynne)は、
-最初から "完成した曲が Beatles のように聞こえるだろう" と予想していた。それがこのプロジェクトの前提でもあったからだ。
-
-そして Harrison はこう付け加えている。
-"それが本当に彼ら (Beatles) なら Beatles のように聞こえるに決まってるさ...。もう既に彼らのように聞こえているだろう？"
-}}
+Can we really live without each other?[^ft-7]
 </div>
 
 <div style="margin-top: 2em">
@@ -848,30 +756,117 @@ Free as a bird
 </div>
 
 <div style="margin-top: 8em; margin-bottom: 8em">
-Free…{{footnote: Harrison は曲の終わりに、Beatles のメンバーがファンだった北イングランドのコメディアン
-[George Formby](https://en.wikipedia.org/wiki/George_Formby) へのオマージュを捧げ、
-[バンジョー](https://en.wikipedia.org/wiki/Banjo_ukulele)を弾きながら短いコーダを加えた。
-}}
+Free…[^ft-8]
 </div>
 
 ![bird1](img/bird.jxl)
 
 <div style="margin-top: 8em; margin-bottom: 8em; font-size: 70%">
 ( !niaga ecin tuo denruT )
-{{footnote: さらに Lennon が Formby の決まり文句 "Turned out nice again!" と話しているアーカイブ音源を逆再生して挿入した。
-その結果、偶然にも "Made by John Lennon" と聴こえるようになった。
-McCartney によれば、これはまったく意図したものではなく、メンバーが最終ミックスを聴き直したときに初めて気付いたという。
-}}
-{{footnote: 2025年8月、[Anthology 4](https://en.wikipedia.org/wiki/Anthology_4)収録のため、
-Lennon のヴォーカルを抽出する音声復元技術を用いたリマスター版リミックスがアルバムに先駆けてデジタル配信された🎉
-同様に[Helter Skelter](https://en.wikipedia.org/wiki/Helter_Skelter_(song)),
-[While My Guiter Gently Weeps](https://en.wikipedia.org/wiki/While_My_Guitar_Gently_Weeps),
-[I've Just Seen a Face](https://en.wikipedia.org/wiki/I%27ve_Just_Seen_a_Face),
-[In My Life](https://en.wikipedia.org/wiki/In_My_Life)が順次先行して配信された後、
-2025年11月21日に[Apple Records](https://en.wikipedia.org/wiki/Apple_Records)より Anthology 4 がリリースされた。
-[Wikipedia](https://en.wikipedia.org/wiki/Free_as_a_Bird)より
-}}
+[^ft-9]
+[^ft-10]
 
 ( ！ねたっがあしにきでいよたま )
 </div>
 </div>
+
+[^ft-1]: While My Guitar Gently Weeps (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    George Harrison によって書かれ、彼が "眠っている愛" と呼ぶ "普遍的な愛" に対する世界の実現不可能な可能性への落胆を歌っている。
+    
+    Harrison が Warrington の両親を訪ねていたときにこの曲のインスピレーションが湧き、"易経 (変化の書)" を読み始めた。
+    「物事は単なる偶然に過ぎないという西洋的な見方とは対照的に、
+    全てのものは他の全てのものに対して相対的であるという東洋的な概念に基づいているように僕には思えた」。
+    この相対主義という考え方を受け入れ、本を開いてたまたま最初に目にした言葉が「優しく泣く」であったことに基づいて曲を書くことにした。
+    
+    1968年の春に महर्षि महेश योगी (Maharishi Mahesh Yogi) の下で超越瞑想を学んでいたインドから帰国後の The Beatles 内での不調和な雰囲気を反映している。
+    バンドメンバーの仲間意識の欠如に対し、
+    Harrison は友人の [Eric Clapton](https://en.wikipedia.org/wiki/Eric_Clapton) をレコーディングに招くことで対抗した。
+    
+    9月6日、Surrey から London へ向かう車中で、Harrison は Clapton にこの曲でギターを弾いてほしいと頼んだ。
+    
+    Clapton は、ソングライターとしての Harrison の才能を認めており、
+    その能力は長い間 Lennon と McCartney の陰に隠れていると考えていたが、それでも最初は参加を渋った。
+    「それはできない。The Beatles のレコードで演奏する人なんて誰もいないよ。」
+    
+    結果として Clapton はリード・ギターをオーヴァーダビングしたが、その貢献については正式にクレジットされなかった。
+    
+    Clapton は「"While My Guitar Gently Weeps" はグループ内での George の精神的な孤立を訴えている」と述べている。
+    
+    歌詞の中で、Harrison は普遍的な愛というテーマと、
+    インド音楽の影響を受けた[Within You Without You](https://en.wikipedia.org/wiki/Within_You_Without_You)
+    のような楽曲で顕著であった哲学的な懸念を再び取り上げている。
+    
+    この曲は、多くの聴衆が Harrison の作品を Lennon-McCartney の作品と互角とも言えるほど素晴らしいことに気付くきっかけとなった。
+    [Wikipedia](https://en.wikipedia.org/wiki/While_My_Guitar_Gently_Weeps)より
+[^ft-2]: Harrison は [Cream](https://en.wikipedia.org/wiki/Cream_(band)) のレコーディングに参加することで Clapton に応酬した。
+    「Eric が曲を書くのを手伝ったんだ。Cream のアルバムのために曲を考えなければならなかったんだけど、Eric はまだ書いていなかったんだ。
+    僕たちは向かい合って仕事をしていて、僕は歌詞を書いていた。Eric はそれを逆さまにして読んで、'BADGE って何だ？'
+    (手書きの 'Bridge' という文字を読み間違えた)。その後、酔っ払った Ringo が入ってきて、
+    'I told you 'bout the swans that they live in the park (白鳥が公園に住んでいることも話した)' という一節をくれたんだ。」
+    この時に制作された Badge は1969年、Cream の最後のアルバム Goodbye に収録された。
+    [The Beatles Bible](https://www.beatlesbible.com/1968/11/21/george-harrison-performs-on-badge-cream/)より
+[^ft-3]: はな子は、東京都台東区の[上野動物園](https://ja.wikipedia.org/wiki/恩賜上野動物園)と
+    東京都武蔵野市の[井の頭自然文化園](https://ja.wikipedia.org/wiki/井の頭自然文化園)で飼育されていた
+    メスの[アジアゾウ](https://ja.wikipedia.org/wiki/アジアゾウ)である。
+    
+    1947年春頃に[タイ王国](https://ja.wikipedia.org/wiki/タイ王国)にて生まれた。
+    タイでの名前は คชา (カチャー)。日本にやって来る前はバンコクの農園で暮らしていた。
+    
+    元タイ国軍事顧問で実業家の[สมหวัง สารสาส](https://th.wikipedia.org/wiki/สมหวัง_สารสาส)(ソムアン・サラサス)が、
+    "戦争で傷ついた子どもたちの心を癒そう" と私財を投じて発起人となり、日本に贈られることとなった。
+    
+    [第二次大戦](https://en.wikipedia.org/wiki/World_War_II)後に初めて日本にやって来たゾウであり、
+    2013年1月に 66歳でアジアゾウの国内最高齢記録を更新し、日本で飼育された中で最も長寿のゾウとなった。
+    
+    はな子の死後、[武蔵野市](https://ja.wikipedia.org/wiki/武蔵野市)が銅像設置のための募金を募り、
+    同市出身の美術家・笛田亜希により9カ月かけて制作。
+    
+    2017年5月5日、[吉祥寺駅](https://ja.wikipedia.org/wiki/吉祥寺駅)前北口広場に銅像が完成し、除幕式が行われた。
+    以後、はな子の銅像は吉祥寺駅前の待ち合わせ場所として親しまれている。
+    [Wikipedia](https://ja.wikipedia.org/wiki/はな子)より
+[^ft-4]: Bridge の間、Harrison は [Bob Dylan](https://en.wikipedia.org/wiki/Bob_Dylan) 風の繰り返しの韻律を採用し、
+    人々がいかにこの愛を顕在化させる能力から遠ざかってしまったかを伝えている。
+[^ft-5]: この言い回しはもちろん John Lennon のまね〜🤪
+[^ft-6]: Free as a Bird (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)): 1995年12月にリリースしたシングル。
+    この曲はもともと 1977年に[John Lennon](https://en.wikipedia.org/wiki/John_Lennon) が自宅デモとして作曲・録音したものである。
+    The Beatles の解散から 25年、Lennon の死去から 15年後の 1995年、
+    [Paul McCartney](https://en.wikipedia.org/wiki/Paul_McCartney),
+    [George Harrison](https://en.wikipedia.org/wiki/George_Harrison),
+    [Ringo Starr](https://en.wikipedia.org/wiki/Ringo_Starr)が、このデモを組み込んだスタジオバージョンをリリースした。
+    
+    このシングルは、映像ドキュメンタリー[The Beatles Anthology](https://en.wikipedia.org/wiki/The_Beatles_Anthology)と
+    コンピレーション・アルバム[Anthology 1](https://en.wikipedia.org/wiki/Anthology_1)のプロモーションの一環としてリリースされた。
+    Anthology project において、McCartney は Lennon の未発表音源の提供を[オノ・ヨーコ](https://en.wikipedia.org/wiki/Yoko_Ono)に依頼し、
+    残る3人の Beatles が参加できる形とした。
+    Free as a Bird は McCartney, Harrison, Starr が追加の楽器演奏、ヴォーカル、アレンジを提供した 3曲
+    (他、[Real Love](https://en.wikipedia.org/wiki/Real_Love_(Beatles_song)),
+    [Now and Then](https://en.wikipedia.org/wiki/Now_and_Then_(Beatles_song))がある) のうちの 1曲である。
+[^ft-7]: Lennon はこの曲を完成させていなかった。
+    3人は、中間部の歌詞は "John が「あとは頼む」" と言っているんだと考え、歌詞を書き加えることにした。
+    
+    McCartney は 「素晴らしいことだよ。John とまた一緒に曲を作ることができたんだから。
+    John がやりたかったことはすぐにわかったから、僕らの手で書き加えることができた。
+    色が指定された "ぬり絵" に、色をつけるみたいな感覚だったね。」と語っている。
+    
+    Starr は McCartney と Harrison のハーモニー、そして完成曲を聴き "まさに彼ら (The Beatles) そのものだ" と評した。
+    彼はその感想について「自分はこのプロジェクトを “外側から見ている者” として感じた」と説明している。
+    
+    共同プロデュースを担当した[Jeff Lynne](https://en.wikipedia.org/wiki/Jeff_Lynne)は、
+    最初から "完成した曲が Beatles のように聞こえるだろう" と予想していた。それがこのプロジェクトの前提でもあったからだ。
+    
+    そして Harrison はこう付け加えている。
+    "それが本当に彼ら (Beatles) なら Beatles のように聞こえるに決まってるさ...。もう既に彼らのように聞こえているだろう？"
+[^ft-8]: Harrison は曲の終わりに、Beatles のメンバーがファンだった北イングランドのコメディアン
+    [George Formby](https://en.wikipedia.org/wiki/George_Formby) へのオマージュを捧げ、
+    [バンジョー](https://en.wikipedia.org/wiki/Banjo_ukulele)を弾きながら短いコーダを加えた。
+[^ft-9]: さらに Lennon が Formby の決まり文句 "Turned out nice again!" と話しているアーカイブ音源を逆再生して挿入した。
+    その結果、偶然にも "Made by John Lennon" と聴こえるようになった。
+    McCartney によれば、これはまったく意図したものではなく、メンバーが最終ミックスを聴き直したときに初めて気付いたという。
+[^ft-10]: 2025年8月、[Anthology 4](https://en.wikipedia.org/wiki/Anthology_4)収録のため、
+    Lennon のヴォーカルを抽出する音声復元技術を用いたリマスター版リミックスがアルバムに先駆けてデジタル配信された🎉
+    同様に[Helter Skelter](https://en.wikipedia.org/wiki/Helter_Skelter_(song)),
+    [While My Guiter Gently Weeps](https://en.wikipedia.org/wiki/While_My_Guitar_Gently_Weeps),
+    [I've Just Seen a Face](https://en.wikipedia.org/wiki/I%27ve_Just_Seen_a_Face),
+    [In My Life](https://en.wikipedia.org/wiki/In_My_Life)が順次先行して配信された後、
+    2025年11月21日に[Apple Records](https://en.wikipedia.org/wiki/Apple_Records)より Anthology 4 がリリースされた。
+    [Wikipedia](https://en.wikipedia.org/wiki/Free_as_a_Bird)より

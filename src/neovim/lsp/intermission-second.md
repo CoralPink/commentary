@@ -2,9 +2,7 @@
 
 <div style="color: #999999; font-size: 90%; text-align: center;">
 <div style="margin-top: 8em">
-Let me count the ways how I love you{{footnote:
-"John は毎日、'私を愛している'と伝えてくれた。でも私は照れ臭くて、'ええ、どうもありがとう' としか言えなかったの。"
-}}
+Let me count the ways how I love you[^ft-1]
 
 ねえ 数えさせて 私がどんなふうに貴方を愛しているか
 </div>
@@ -104,19 +102,12 @@ Thank you, thank you, thank you
 <div style="margin-top: 20em"></div>
 
 <div style="text-align: center;">
-You finally said I love you.{{footnote:
-"だから、彼は Let Me Count the Ways を聴いてとても喜んで、'You finally said I love you (やっと愛してると言ってくれたね)' と言ってくれたの。
-そして、Grow Old with Me を私のために書いてくれたのよ。"
-}}
+You finally said I love you.[^ft-2]
 </div>
 
 <div style="color: #999999; font-size: 90%; text-align: center;">
 <div style="margin-top: 20em">
-Grow old along with me{{footnote:
-歳を重ねることについて、Ono は 1984年のインタビューで次のように語っている。
-"彼はそれを楽しみにしていたの。いつも '80歳になって、もう苦労しなくて済むようになったら、ロッキングチェアに座って、
-[Sean](https://en.wikipedia.org/wiki/Sean_Lennon)から手紙をもらうんだ。なんて素晴らしいだろう' って話していたわ。"
-}}
+Grow old along with me[^ft-3]
 
 一緒に歳を重ねよう
 </div>
@@ -230,25 +221,30 @@ For our love is true
 </div>
 
 <div style="margin-top: 4em">
-God bless our love{{footnote:
-Grow Old with Me と Let Me Count the Ways の2曲は、もともと[Double Fantasy](https://en.wikipedia.org/wiki/Double_Fantasy)に収録される予定だった。
-実際、これら2曲はアルバムの "中核" として構想されていたが、クリスマスまでにアルバムをリリースするという厳しい締め切りに追われていた Lennon と Ono は、
-これらの曲のレコーディングを翌年 (1981年) に予定されていた Double Fantasy の続編アルバム
-[Milk and Honey](https://en.wikipedia.org/wiki/Milk_and_Honey_(album))まで延期することを決めたが、この計画は実現しなかった。
-二人は Grow Old with Me が完成したら "教会の結婚式で演奏されるようなスタンダード曲" となることを願っていた。
-}}
+God bless our love[^ft-4]
 
 二人の愛に祝福あれ
 </div>
 
 <div style="margin-top: 4em">
-God bless our love{{footnote:
-Let Me Count the Ways (by [Yoko Ono](https://en.wikipedia.org/wiki/Yoko_Ono)) / Grow Old with Me (by [John Lennon](https://en.wikipedia.org/wiki/John_Lennon)):
-[Wikipedia](https://en.wikipedia.org/wiki/Grow_Old_with_Me)より
-}}
+God bless our love[^ft-5]
 
 二人の愛に祝福あれ
 </div>
 </div>
 
 <div style="margin-top: 8em"></div>
+
+[^ft-1]: "John は毎日、'私を愛している'と伝えてくれた。でも私は照れ臭くて、'ええ、どうもありがとう' としか言えなかったの。"
+[^ft-2]: "だから、彼は Let Me Count the Ways を聴いてとても喜んで、'You finally said I love you (やっと愛してると言ってくれたね)' と言ってくれたの。
+    そして、Grow Old with Me を私のために書いてくれたのよ。"
+[^ft-3]: 歳を重ねることについて、Ono は 1984年のインタビューで次のように語っている。
+    "彼はそれを楽しみにしていたの。いつも '80歳になって、もう苦労しなくて済むようになったら、ロッキングチェアに座って、
+    [Sean](https://en.wikipedia.org/wiki/Sean_Lennon)から手紙をもらうんだ。なんて素晴らしいだろう' って話していたわ。"
+[^ft-4]: Grow Old with Me と Let Me Count the Ways の2曲は、もともと[Double Fantasy](https://en.wikipedia.org/wiki/Double_Fantasy)に収録される予定だった。
+    実際、これら2曲はアルバムの "中核" として構想されていたが、クリスマスまでにアルバムをリリースするという厳しい締め切りに追われていた Lennon と Ono は、
+    これらの曲のレコーディングを翌年 (1981年) に予定されていた Double Fantasy の続編アルバム
+    [Milk and Honey](https://en.wikipedia.org/wiki/Milk_and_Honey_(album))まで延期することを決めたが、この計画は実現しなかった。
+    二人は Grow Old with Me が完成したら "教会の結婚式で演奏されるようなスタンダード曲" となることを願っていた。
+[^ft-5]: Let Me Count the Ways (by [Yoko Ono](https://en.wikipedia.org/wiki/Yoko_Ono)) / Grow Old with Me (by [John Lennon](https://en.wikipedia.org/wiki/John_Lennon)):
+    [Wikipedia](https://en.wikipedia.org/wiki/Grow_Old_with_Me)より

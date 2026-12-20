@@ -117,10 +117,7 @@ init.luaの最初の部分でnetrwを無効にする (強く推奨)
 ```
 
 ```admonish note
-この節で唐突に Captain Marvel{{footnote:
-このサイトでは、[nvim_set_var](../leader.html?highlight=nvim_set#nvim_set_var)をなんかたまに
-Captain Marvel と呼称することがあるんですよねー。
-}} が登場してきましたね✨
+この節で唐突に Captain Marvel[^ft-1] が登場してきましたね✨
 
 ここで出番があるなんて、わたしもうっかりさんでした❗
 ```
@@ -615,16 +612,7 @@ on_attachが関数でない場合、nvim-tree-mappings-default が呼び出さ�
 ## Have You Never Been Mellow
 
 ```admonish quote title=""
-Have you never been mellow?{{footnote:
-Have You Never Been Mellow (by: [Olivia Newton-John](https://en.wikipedia.org/wiki/Olivia_Newton-John)):
-[John Farrar](https://en.wikipedia.org/wiki/John_Farrar)のプロデュースで書かれたこの曲は、
-1975年1月にアルバムのリードシングルとしてリリースされた。
-アメリカでは、Newton-John にとって2作連続となる[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)の
-ナンバーワン・ヒットとなり、1975年3月に同チャートのトップに立った。
-このシングルは彼女の4作連続となる[全米レコード協会](https://en.wikipedia.org/wiki/Recording_Industry_Association_of_America) (RIAA)
-による[ゴールド認定](https://en.wikipedia.org/wiki/RIAA_certification)を受けた。
-[Wikipedia](https://en.wikipedia.org/wiki/Have_You_Never_Been_Mellow_(song))より
-}}
+Have you never been mellow?[^ft-2]
 
 風に心をほどかれて やさしくなれるでしょう？
 ```
@@ -672,3 +660,14 @@ Have you never let someone else be strong?
 
 でもまだまだ❗次回に続く...❗
 ```
+
+[^ft-1]: このサイトでは、[nvim_set_var](../leader.html?highlight=nvim_set#nvim_set_var)をなんかたまに
+    Captain Marvel と呼称することがあるんですよねー。
+[^ft-2]: Have You Never Been Mellow (by: [Olivia Newton-John](https://en.wikipedia.org/wiki/Olivia_Newton-John)):
+    [John Farrar](https://en.wikipedia.org/wiki/John_Farrar)のプロデュースで書かれたこの曲は、
+    1975年1月にアルバムのリードシングルとしてリリースされた。
+    アメリカでは、Newton-John にとって2作連続となる[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)の
+    ナンバーワン・ヒットとなり、1975年3月に同チャートのトップに立った。
+    このシングルは彼女の4作連続となる[全米レコード協会](https://en.wikipedia.org/wiki/Recording_Industry_Association_of_America) (RIAA)
+    による[ゴールド認定](https://en.wikipedia.org/wiki/RIAA_certification)を受けた。
+    [Wikipedia](https://en.wikipedia.org/wiki/Have_You_Never_Been_Mellow_(song))より

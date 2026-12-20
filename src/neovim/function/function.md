@@ -78,10 +78,7 @@ Der vergaß dabei die Gefahr
 
 <div style="text-align: center">
 <div style="margin-top: 4em">
-Loreley{{footnote: Loreley (by [Dschinghis Khan](https://de.wikipedia.org/wiki/Dschinghis_Khan)):
-Dshinghis Khan が発表した3枚目のアルバム[Wir sitzen alle im selben Boot](https://en.wikipedia.org/wiki/Wir_sitzen_alle_im_selben_Boot)
-("我々は皆同じ船に乗っている") に収録された楽曲。
-}} ley ley
+Loreley[^ft-1] ley ley
 
 Unter dir da fließt der Rhein
 </div>
@@ -395,3 +392,7 @@ Loreley ley ley...
 </div>
 
 <div style="margin-top: 4em"></div>
+
+[^ft-1]: Loreley (by [Dschinghis Khan](https://de.wikipedia.org/wiki/Dschinghis_Khan)):
+    Dshinghis Khan が発表した3枚目のアルバム[Wir sitzen alle im selben Boot](https://en.wikipedia.org/wiki/Wir_sitzen_alle_im_selben_Boot)
+    ("我々は皆同じ船に乗っている") に収録された楽曲。

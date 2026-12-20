@@ -1,18 +1,7 @@
 # nvim-lspconfig
 
 ```admonish success title=""
-And now, the end is near{{footnote:
-[Paul Anka](https://en.wikipedia.org/wiki/Paul_Anka)は、南フランスで休暇を過ごしていたときに、フランス語の原曲を耳にした。
-彼は Paris へ飛び、曲の権利について交渉した。 Anka は、名目上は正式な対価として1ドルを支払うことで、楽曲の翻案、録音、出版に関する権利を取得した。
-(Anka や彼の指定した人物が新たに制作・発表するどのバージョンについても、3人の作曲者が原曲に対して持つロイヤリティの取り分はそのまま維持する、という条件が付いていた。)
-
-その後しばらくして、 Anka は Florida で [Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra) と "マフィアの連中を2、3人" 交えた夕食を共にした。
-その席で Sinatra はこう言った。"俺はもう仕事を辞める。うんざりしたよ。もうここから出ていくんだ。"
-
-New York に戻った Anka は、Sinatra のために原曲を書き直した。メロディーの構成もわずかに変更し、歌詞のテーマは大きく変えた。
-"午前1時、古い IBM の電動タイプライターの前に座って、 "もし Frank がこれを書くとしたら、何を言うだろう? と考えた。
-そして、比喩的に言えば、'And now the end is near' から書き始めたんだ。"
-}}
+And now, the end is near[^ft-1]
 
 And so I face the final curtain
 
@@ -232,10 +221,7 @@ LSPクライアントがバッファにアタッチした後 (に発生するイ
 うん。まず何よりもはっきりさせておきたいのは、auというのはautocmdの先頭2文字からきているようですね。
 ```
 
-ここはもう "nvimトレーナー{{footnote:
-このサイトの[10章](../options/options.html)・[11章](../au/automatic-commands.html)の主人公。
-現チャンピオン❗
-}}" に任せておけば安心ですね。
+ここはもう "nvimトレーナー[^ft-2]" に任せておけば安心ですね。
 
 ![lspconfig](img/lspconfig.jxl)
 
@@ -342,13 +328,7 @@ When I bit off more than I could chew
 <div style="margin-top: 4em">
 But through it all, when there was doubt
 
-I ate it up and spit it out{{footnote:
-"いろいろな雑誌を読んでいて、何もかもが 'my this' だの 'my that' だのと言っていることに気付いた。
-あの頃は 'me generation' の真っ只中で、 Frank は、俺がそれを言わせるのにぴったりの人物だった。
-俺なら絶対に使わないような言葉も使ったよ。'I ate it up and spit it out' なんてね。でも、それが Frank の話し方だったんだ。
-[Rat Pack](https://en.wikipedia.org/wiki/Rat_Pack)の連中とスチームルームにいることもあったけど、彼らはマフィアみたいな話し方をするのが好きだったよ。
-実際には、自分の影にさえ怯えていたような連中なのにね。"
-}}
+I ate it up and spit it out[^ft-3]
 
 だがそんな状況に在っても 迷った時には
 
@@ -362,16 +342,7 @@ I faced it all, and I stood tall
 </div>
 
 <div style="margin-top: 4em">
-And did it my way{{footnote:
-Anka は午前5時に曲を書き終えた。
-"[Nevada](https://en.wikipedia.org/wiki/Nevada)にいる Frank に電話したんだ。彼は[Caesars Palace](https://en.wikipedia.org/wiki/Caesars_Palace)にいた。
-それで、'君のために、本当に特別なものができた' と言った。" Anka はさらにこう語っている。
-"俺のレコード会社がこの曲のことを知ったとき、俺が自分のために取っておかなかったことに本気で腹を立てていた。俺は言ったよ。
-'俺は書くことはできる。でも、俺はこれを歌う人間じゃない。これは Frank のための曲だ。他の誰でもない'って。"
-1968年12月30日、Sinatra はこの曲を一発録りでレコーディングした。
-バンドにはセッション・ドラマーの[Buddy Saltzman](https://en.wikipedia.org/wiki/Buddy_Saltzman)も参加していた。
-My Way は1969年初頭に、同名アルバム及びシングルとしてリリースされた。
-}}
+And did it my way[^ft-4]
 
 そうして 私は旅を進めてきたんだ
 </div>
@@ -413,25 +384,7 @@ Oh, no, oh, no, not me
 </div>
 
 <div style="margin-top: 4em">
-I did it my way{{footnote:
-アメリカでは[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)で27位、
-[Easy Listening](https://en.wikipedia.org/wiki/Adult_Contemporary_(chart))チャートで2位を記録した。
-イギリスではさらに長くチャートに残り、1969年4月から 1971年9月まで、通算 75週間にわたってトップ40入りを果たした。
-これは現在に至るまで破られていない記録である。
-トップ75 にはさらに 47週間ランクインしたが、最初のチャート登場時に記録した 5位を上回ることはなかった。
-
-[Billboard](https://en.wikipedia.org/wiki/Billboard_(magazine))は、"力強く、
-豊かで商業的な[Don Costa](https://en.wikipedia.org/wiki/Don_Costa)のアレンジとプロデュースが、
-Sinatra の最高傑作のひとつとも言える歌唱をさらに引き立てている" と評した。
-[Cash Box](https://en.wikipedia.org/wiki/Cash_Box)も、"力強い楽曲に、見事に心を動かすパフォーマンスが加わっている。
-この曲はティーンから大人まで幅広いリスナーを持つ番組のプログラマーたちから、きっと絶賛されるだろう" と評した。
-
-この曲は Sinatra の代表曲となったが、娘の[Tina](https://en.wikipedia.org/wiki/Tina_Sinatra)によれば、本人は次第にこの曲を嫌うようになったという。
-"彼はあの曲が好きじゃなかった。あの曲が付きまとって、靴から取れない泥みたいになっていたのよ。"
-"彼はいつも、あの曲は自分を大きく見せるための、自己満足的なものだと思っていた。"
-2000年、Sinatraが 1969年に[Reprise Records](https://en.wikipedia.org/wiki/Reprise_Records)から発表した My Way は、
-[Grammy殿堂入り](https://en.wikipedia.org/wiki/Grammy_Hall_of_Fame)を果たした。
-}}
+I did it my way[^ft-5]
 
 自ら進み 歩んできたんだ
 </div>
@@ -471,27 +424,7 @@ And did it my way
 </div>
 
 <div style="margin-top: 4em">
-Yes, it was my way{{footnote:
-My Way (by [Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra)):
-Jacques Revaux が作曲し、Gilles Thibaut と Claude François が作詞した。
-
-Claude François が 1967年に初演したフランス歌曲[Comme d'habitude](https://fr.wikipedia.org/wiki/Comme_d%27habitude)の音楽に乗せて
-Frank Sinatra が 1969年に広めた曲である。
-
-英語の歌詞はフランス語の原曲をアレンジしたものであり、[Paul Anka](https://en.wikipedia.org/wiki/Paul_Anka)が書いた。
-
-原曲では "愛が冷めていく関係の中での日常" を歌っているが、
-本作は曲中の語り手が、自分の死・生涯の終わりが近付く中で、人生で起こったすべての苦難に対し
-"他人に流されることなく、自信を持って人生を歩んできたことに "誇り" を持っている" と伝える内容であり、
-[Édith Piaf](https://fr.wikipedia.org/wiki/Édith_Piaf)の
-[Non, je ne regrette rien](https://fr.wikipedia.org/wiki/Non,_je_ne_regrette_rien)に近い感情表現となっている。
-
-Sinatra の他にも、[Elvis Presley](https://en.wikipedia.org/wiki/Elvis_Presley)、
-[Sid Vicious](https://en.wikipedia.org/wiki/Sid_Vicious)など、さまざまなパフォーマーによって歌われた。
-この曲は、自分自身を毅然と持ち、人生を悔いなく生きることの大切さを象徴するものとして多くの人々に共感を与え、
-2026年6月、[CBS News](https://en.wikipedia.org/wiki/CBS_News)は、過去250年間に生まれたアメリカの必聴曲250曲の一つに My Way を選出した。
-[Wikipedia](https://en.wikipedia.org/wiki/My_Way)より
-}}
+Yes, it was my way[^ft-6]
 
 これこそ 私の人生…
 </div>
@@ -502,3 +435,65 @@ Sinatra の他にも、[Elvis Presley](https://en.wikipedia.org/wiki/Elvis_Presl
 ![nagashima-matsui](img/nagashima-matsui.jxl)
 
 <div style="margin-top: 4em"></div>
+
+[^ft-1]: [Paul Anka](https://en.wikipedia.org/wiki/Paul_Anka)は、南フランスで休暇を過ごしていたときに、フランス語の原曲を耳にした。
+    彼は Paris へ飛び、曲の権利について交渉した。 Anka は、名目上は正式な対価として1ドルを支払うことで、楽曲の翻案、録音、出版に関する権利を取得した。
+    (Anka や彼の指定した人物が新たに制作・発表するどのバージョンについても、3人の作曲者が原曲に対して持つロイヤリティの取り分はそのまま維持する、という条件が付いていた。)
+    
+    その後しばらくして、 Anka は Florida で [Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra) と "マフィアの連中を2、3人" 交えた夕食を共にした。
+    その席で Sinatra はこう言った。"俺はもう仕事を辞める。うんざりしたよ。もうここから出ていくんだ。"
+    
+    New York に戻った Anka は、Sinatra のために原曲を書き直した。メロディーの構成もわずかに変更し、歌詞のテーマは大きく変えた。
+    "午前1時、古い IBM の電動タイプライターの前に座って、 "もし Frank がこれを書くとしたら、何を言うだろう? と考えた。
+    そして、比喩的に言えば、'And now the end is near' から書き始めたんだ。"
+[^ft-2]: このサイトの[10章](../options/options.html)・[11章](../au/automatic-commands.html)の主人公。
+    現チャンピオン❗
+[^ft-3]: "いろいろな雑誌を読んでいて、何もかもが 'my this' だの 'my that' だのと言っていることに気付いた。
+    あの頃は 'me generation' の真っ只中で、 Frank は、俺がそれを言わせるのにぴったりの人物だった。
+    俺なら絶対に使わないような言葉も使ったよ。'I ate it up and spit it out' なんてね。でも、それが Frank の話し方だったんだ。
+    [Rat Pack](https://en.wikipedia.org/wiki/Rat_Pack)の連中とスチームルームにいることもあったけど、彼らはマフィアみたいな話し方をするのが好きだったよ。
+    実際には、自分の影にさえ怯えていたような連中なのにね。"
+[^ft-4]: Anka は午前5時に曲を書き終えた。
+    "[Nevada](https://en.wikipedia.org/wiki/Nevada)にいる Frank に電話したんだ。彼は[Caesars Palace](https://en.wikipedia.org/wiki/Caesars_Palace)にいた。
+    それで、'君のために、本当に特別なものができた' と言った。" Anka はさらにこう語っている。
+    "俺のレコード会社がこの曲のことを知ったとき、俺が自分のために取っておかなかったことに本気で腹を立てていた。俺は言ったよ。
+    '俺は書くことはできる。でも、俺はこれを歌う人間じゃない。これは Frank のための曲だ。他の誰でもない'って。"
+    1968年12月30日、Sinatra はこの曲を一発録りでレコーディングした。
+    バンドにはセッション・ドラマーの[Buddy Saltzman](https://en.wikipedia.org/wiki/Buddy_Saltzman)も参加していた。
+    My Way は1969年初頭に、同名アルバム及びシングルとしてリリースされた。
+[^ft-5]: アメリカでは[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)で27位、
+    [Easy Listening](https://en.wikipedia.org/wiki/Adult_Contemporary_(chart))チャートで2位を記録した。
+    イギリスではさらに長くチャートに残り、1969年4月から 1971年9月まで、通算 75週間にわたってトップ40入りを果たした。
+    これは現在に至るまで破られていない記録である。
+    トップ75 にはさらに 47週間ランクインしたが、最初のチャート登場時に記録した 5位を上回ることはなかった。
+    
+    [Billboard](https://en.wikipedia.org/wiki/Billboard_(magazine))は、"力強く、
+    豊かで商業的な[Don Costa](https://en.wikipedia.org/wiki/Don_Costa)のアレンジとプロデュースが、
+    Sinatra の最高傑作のひとつとも言える歌唱をさらに引き立てている" と評した。
+    [Cash Box](https://en.wikipedia.org/wiki/Cash_Box)も、"力強い楽曲に、見事に心を動かすパフォーマンスが加わっている。
+    この曲はティーンから大人まで幅広いリスナーを持つ番組のプログラマーたちから、きっと絶賛されるだろう" と評した。
+    
+    この曲は Sinatra の代表曲となったが、娘の[Tina](https://en.wikipedia.org/wiki/Tina_Sinatra)によれば、本人は次第にこの曲を嫌うようになったという。
+    "彼はあの曲が好きじゃなかった。あの曲が付きまとって、靴から取れない泥みたいになっていたのよ。"
+    "彼はいつも、あの曲は自分を大きく見せるための、自己満足的なものだと思っていた。"
+    2000年、Sinatraが 1969年に[Reprise Records](https://en.wikipedia.org/wiki/Reprise_Records)から発表した My Way は、
+    [Grammy殿堂入り](https://en.wikipedia.org/wiki/Grammy_Hall_of_Fame)を果たした。
+[^ft-6]: My Way (by [Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra)):
+    Jacques Revaux が作曲し、Gilles Thibaut と Claude François が作詞した。
+    
+    Claude François が 1967年に初演したフランス歌曲[Comme d'habitude](https://fr.wikipedia.org/wiki/Comme_d%27habitude)の音楽に乗せて
+    Frank Sinatra が 1969年に広めた曲である。
+    
+    英語の歌詞はフランス語の原曲をアレンジしたものであり、[Paul Anka](https://en.wikipedia.org/wiki/Paul_Anka)が書いた。
+    
+    原曲では "愛が冷めていく関係の中での日常" を歌っているが、
+    本作は曲中の語り手が、自分の死・生涯の終わりが近付く中で、人生で起こったすべての苦難に対し
+    "他人に流されることなく、自信を持って人生を歩んできたことに "誇り" を持っている" と伝える内容であり、
+    [Édith Piaf](https://fr.wikipedia.org/wiki/Édith_Piaf)の
+    [Non, je ne regrette rien](https://fr.wikipedia.org/wiki/Non,_je_ne_regrette_rien)に近い感情表現となっている。
+    
+    Sinatra の他にも、[Elvis Presley](https://en.wikipedia.org/wiki/Elvis_Presley)、
+    [Sid Vicious](https://en.wikipedia.org/wiki/Sid_Vicious)など、さまざまなパフォーマーによって歌われた。
+    この曲は、自分自身を毅然と持ち、人生を悔いなく生きることの大切さを象徴するものとして多くの人々に共感を与え、
+    2026年6月、[CBS News](https://en.wikipedia.org/wiki/CBS_News)は、過去250年間に生まれたアメリカの必聴曲250曲の一つに My Way を選出した。
+    [Wikipedia](https://en.wikipedia.org/wiki/My_Way)より

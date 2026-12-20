@@ -158,18 +158,7 @@ use {
 もし`git`の管理下に居たのなら、もうこの時点で`sigincolumn`に装飾🎄がされてますね❗yeah!! 🍾
 
 ```admonish success title=""
-God only knows{{footnote: God Only Knows (by [The Beach Boys](https://en.wikipedia.org/wiki/The_Beach_Boys)):
-1966年のアルバム[Pet Sounds](https://en.wikipedia.org/wiki/Pet_Sounds)に収録されている曲。
-[Brian Wilson](https://en.wikipedia.org/wiki/Brian_Wilson)と[Tony Asher](https://en.wikipedia.org/wiki/Tony_Asher)によって書かれたこの曲は、
-[バロック](https://en.wikipedia.org/wiki/Baroque_pop)スタイルのラブソングで、そのハーモニーの革新性と複雑さ、珍しい楽器編成、
-歌詞と音楽の両面における典型的なポピュラー音楽の慣習の破壊によって際立っている。
-この曲は、史上最も偉大な曲のひとつであり、The Beach Boys の最高傑作であると賞賛されている。
-
-この曲の洗練された音楽性は、3つの対位法的なヴォーカルパートと弱い調性中心 (EキーとAキーの間で競い合う) によって示されている。
-歌詞は、恋人のいない人生は神によってのみ理解できると主張する語り手の視点から表現されている。
-Wilson はこの曲のきっかけを、Asher が[Stella by Starlight](https://en.wikipedia.org/wiki/Stella_by_Starlight)のような
-スタンダード・ナンバーに親しんでいたことに求めていた。
-}}
+God only knows[^ft-1]
 what I’d be without you
 
 君がいてくれなかったら 僕がどうなっていたか
@@ -520,9 +509,7 @@ Neovim 組み込みのクイックフィックスまたはロケーションリ�
 言うまでもなく、そんなの全然気にしないで、必要ならどんどんインストールしていきましょう❗
 
 ```admonish success title=""
-Though life would still go on, believe me{{footnote:
-God Only Knows を自殺願望を助長する曲と解釈する論者もいるが、そのような解釈は作曲者が意図したものではない。
-}}
+Though life would still go on, believe me[^ft-2]
 
 The world could show nothing to me
 
@@ -546,14 +533,26 @@ So what good would living do me?
 下手しても失敗しても、未来で笑い飛ばせばいいんです❗❗...はい、ごめんなさい🥹
 
 ```admonish success title="Assemble"
-God only knows what I’d be without you{{footnote:
-この曲の高度な和声構造は、
-[Delibes](https://en.wikipedia.org/wiki/Léo_Delibes), [Bach](https://en.wikipedia.org/wiki/Johann_Sebastian_Bach),
-[Stravinsky](https://en.wikipedia.org/wiki/Igor_Stravinsky)といったクラシック作曲家の作品と比較されることがある。
-[Wikipedia](https://en.wikipedia.org/wiki/God_Only_Knows)より
-}}
+God only knows what I’d be without you[^ft-3]
 
 君がいてくれなかったら 僕がどうなっていたか
 
 それは 神様だけが知っている
 ```
+
+[^ft-1]: God Only Knows (by [The Beach Boys](https://en.wikipedia.org/wiki/The_Beach_Boys)):
+    1966年のアルバム[Pet Sounds](https://en.wikipedia.org/wiki/Pet_Sounds)に収録されている曲。
+    [Brian Wilson](https://en.wikipedia.org/wiki/Brian_Wilson)と[Tony Asher](https://en.wikipedia.org/wiki/Tony_Asher)によって書かれたこの曲は、
+    [バロック](https://en.wikipedia.org/wiki/Baroque_pop)スタイルのラブソングで、そのハーモニーの革新性と複雑さ、珍しい楽器編成、
+    歌詞と音楽の両面における典型的なポピュラー音楽の慣習の破壊によって際立っている。
+    この曲は、史上最も偉大な曲のひとつであり、The Beach Boys の最高傑作であると賞賛されている。
+    
+    この曲の洗練された音楽性は、3つの対位法的なヴォーカルパートと弱い調性中心 (EキーとAキーの間で競い合う) によって示されている。
+    歌詞は、恋人のいない人生は神によってのみ理解できると主張する語り手の視点から表現されている。
+    Wilson はこの曲のきっかけを、Asher が[Stella by Starlight](https://en.wikipedia.org/wiki/Stella_by_Starlight)のような
+    スタンダード・ナンバーに親しんでいたことに求めていた。
+[^ft-2]: God Only Knows を自殺願望を助長する曲と解釈する論者もいるが、そのような解釈は作曲者が意図したものではない。
+[^ft-3]: この曲の高度な和声構造は、
+    [Delibes](https://en.wikipedia.org/wiki/Léo_Delibes), [Bach](https://en.wikipedia.org/wiki/Johann_Sebastian_Bach),
+    [Stravinsky](https://en.wikipedia.org/wiki/Igor_Stravinsky)といったクラシック作曲家の作品と比較されることがある。
+    [Wikipedia](https://en.wikipedia.org/wiki/God_Only_Knows)より

@@ -213,11 +213,7 @@ require("scrollbar").setup({
 ...でもまあ、そんなこんなありましたということで❗
 
 ```admonish success title="Assemble"
-A very merry Christmas❗🍾 {{footnote:
-[Happy Xmas (War Is Over)](https://en.wikipedia.org/wiki/Happy_Xmas_(War_Is_Over)):
-by [John & Yoko / Plastic Ono Band](https://en.wikipedia.org/wiki/Plastic_Ono_Band)
-with the [Harlem](https://en.wikipedia.org/wiki/Harlem) Community Choir
-}}
+A very merry Christmas❗🍾 [^ft-1]
 ```
 
 ```admonish success title=""
@@ -243,17 +239,7 @@ IF YOU WANT IT
 ```
 
 ```admonish quote title=""
-And I can change the world{{footnote:
-[Change The World](https://en.wikipedia.org/wiki/Change_the_World):
-この曲は、名も知らぬ女性に愛を伝えたいという願望を表現している。
-最も有名なのは [Eric Clapton](https://en.wikipedia.org/wiki/Eric_Clapton) のバージョンだが、
-これよりも先に[Wynonna Judd](https://en.wikipedia.org/wiki/Wynonna_Judd) がアルバム収録曲としてリリースしている。
-
-2013年、Clapton は Mojo 誌のインタビューで、
-楽曲制作者の一人である[Tommy Sims](https://en.wikipedia.org/wiki/Tommy_Sims)が作成したデモテープを聴いたとき、
-"なんだか[Paul McCartney](https://en.wikipedia.org/wiki/Paul_McCartney) が演奏しているように感じられた" と語っている。
-[Wikipedia](https://en.wikipedia.org/wiki/Change_the_World)より
-}}
+And I can change the world[^ft-2]
 
 ぼくは 世界を変えられる
 ```
@@ -269,21 +255,32 @@ You would think my love was really something good
 ```
 
 ```admonish quote title=""
-Baby if I could change the world{{footnote:
-曲中の語り手は、自分の人生に劇的な変化が起こらない限り、この愛が報われることはないだろうと恐れている。
-}}
+Baby if I could change the world[^ft-3]
 
 もし世界を変えられるなら きみに...
 ```
 
 <div style="margin-top: 2em"></div>
 
-なんかまた気まぐれで 2026年まで Let it Go しちゃいます。{{footnote:
-このシチュエーションよくわか...いや、怒られるよ🤫
-}}
+なんかまた気まぐれで 2026年まで Let it Go しちゃいます。[^ft-4]
 
 <youtube-video data-id="k2_HsERDNZM"></youtube-video>
 
 2年なんて、ぼーっとしてたらあっという間にスクロールしていきます🙄
 
 <div style="margin-top: 2em"></div>
+
+[^ft-1]: [Happy Xmas (War Is Over)](https://en.wikipedia.org/wiki/Happy_Xmas_(War_Is_Over)):
+    by [John & Yoko / Plastic Ono Band](https://en.wikipedia.org/wiki/Plastic_Ono_Band)
+    with the [Harlem](https://en.wikipedia.org/wiki/Harlem) Community Choir
+[^ft-2]: [Change The World](https://en.wikipedia.org/wiki/Change_the_World):
+    この曲は、名も知らぬ女性に愛を伝えたいという願望を表現している。
+    最も有名なのは [Eric Clapton](https://en.wikipedia.org/wiki/Eric_Clapton) のバージョンだが、
+    これよりも先に[Wynonna Judd](https://en.wikipedia.org/wiki/Wynonna_Judd) がアルバム収録曲としてリリースしている。
+    
+    2013年、Clapton は Mojo 誌のインタビューで、
+    楽曲制作者の一人である[Tommy Sims](https://en.wikipedia.org/wiki/Tommy_Sims)が作成したデモテープを聴いたとき、
+    "なんだか[Paul McCartney](https://en.wikipedia.org/wiki/Paul_McCartney) が演奏しているように感じられた" と語っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Change_the_World)より
+[^ft-3]: 曲中の語り手は、自分の人生に劇的な変化が起こらない限り、この愛が報われることはないだろうと恐れている。
+[^ft-4]: このシチュエーションよくわか...いや、怒られるよ🤫

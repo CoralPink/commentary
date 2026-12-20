@@ -9,28 +9,7 @@
 ![musicforest-foutain](img/musicforest-foutain.jxl)
 
 ```admonish info title=""
-A dream is a wish your heart makes{{footnote:
-A Dream Is a Wish Your Heart Makes は[Walt Disney](https://en.wikipedia.org/wiki/Walt_Disney)film の
-1950年の映画[Cinderella](https://en.wikipedia.org/wiki/Cinderella_(1950_film))のために
-[Mack David](https://en.wikipedia.org/wiki/Mack_David),
-[Al Hoffman](https://en.wikipedia.org/wiki/Al_Hoffman),
-[Jerry Livingston](https://en.wikipedia.org/wiki/Jerry_Livingston)が作詞・作曲した曲である。
-
-シンデレラは劇中で、友達の動物たちに "夢見ることをやめないように" と励ましている。これは物語全体を通して続くテーマでもある。
-この曲は[Franz Liszt](https://en.wikipedia.org/wiki/Franz_Liszt)の
-[Transcendental Étude No. 9](https://en.wikipedia.org/wiki/Transcendental_Étude_No._9_(Liszt))にインスパイアされており、
-詞にあるテーマとしては 1940年の[Pinocchio](https://en.wikipedia.org/wiki/Pinocchio_(1940_film))の
-[When You Wish Upon a Star](https://en.wikipedia.org/wiki/When_You_Wish_Upon_a_Star)で表現された感情を想起させる。
-
-夢と願いを同一視するシンデレラの歌う詞が約束するように、
-叶う "夢" と比喩的な意味で 眠りの中で見る "夢" という言葉を使っており、
-When You Wish Upon A Star や、他の Disney 作品でも同じ約束をしている。
-
-"When you're fast asleep" という文字通りの意味 ("眠りの中で見る夢") としては、
-1959年の[Sleeping Beauty](https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film))で歌われる
-[Once Upon a Dream (Sleeping Beauty song)](https://en.wikipedia.org/wiki/Once_Upon_a_Dream_(Sleeping_Beauty_song))で再び登場する。
-[Wikipedia](https://en.wikipedia.org/wiki/A_Dream_Is_a_Wish_Your_Heart_Makes)より
-}}
+A dream is a wish your heart makes[^ft-1]
 
 夢ってね あなたの心が描く願いごとなんだよ
 ```
@@ -256,20 +235,7 @@ There’ s so much that we share that it’s time we’re aware
 </div>
 
 <div style="margin-top: 4em">
-it’s a small world{{footnote:
-"I need one song that can be easily translated into many languages and be played as a round.
-(多くの言語に簡単に翻訳できて、輪唱として演奏できる、たった一曲が必要なんだ)"
-
-この Walt の言葉を受けた[Sherman Brothers](https://en.wikipedia.org/wiki/Sherman_Brothers)は 1962年、
-[キューバ危機](https://en.wikipedia.org/wiki/Cuban_Missile_Crisis)を背景に、
-平和と兄弟愛をテーマとした "It’s a Small World (After All)" を書き上げた。
-最初に Walt に披露したときは、ゆったりとしたバラード調だったが、
-Walt は "もっと明るい感じにしてほしい" と要望し、テンポを上げ、対位法 (カウンターポイント) で歌う形に変更された。
-完成形を聴いた Walt はこれをとても気に入っていた。
-
-この曲と、この曲の同名アトラクションのテーマ・コンセプトは 60年以上の時を経た今もなお、世代を超えて通じる力を持っている。
-[Wikipedia](https://en.wikipedia.org/wiki/It%27s_a_Small_World#Song)より
-}}
+it’s a small world[^ft-2]
 after all
 
 それは 小さな世界なんだって
@@ -351,3 +317,36 @@ it’s a small, small world
 
 <div style="margin-top: 8em"></div>
 </div>
+
+[^ft-1]: A Dream Is a Wish Your Heart Makes は[Walt Disney](https://en.wikipedia.org/wiki/Walt_Disney)film の
+    1950年の映画[Cinderella](https://en.wikipedia.org/wiki/Cinderella_(1950_film))のために
+    [Mack David](https://en.wikipedia.org/wiki/Mack_David),
+    [Al Hoffman](https://en.wikipedia.org/wiki/Al_Hoffman),
+    [Jerry Livingston](https://en.wikipedia.org/wiki/Jerry_Livingston)が作詞・作曲した曲である。
+    
+    シンデレラは劇中で、友達の動物たちに "夢見ることをやめないように" と励ましている。これは物語全体を通して続くテーマでもある。
+    この曲は[Franz Liszt](https://en.wikipedia.org/wiki/Franz_Liszt)の
+    [Transcendental Étude No. 9](https://en.wikipedia.org/wiki/Transcendental_Étude_No._9_(Liszt))にインスパイアされており、
+    詞にあるテーマとしては 1940年の[Pinocchio](https://en.wikipedia.org/wiki/Pinocchio_(1940_film))の
+    [When You Wish Upon a Star](https://en.wikipedia.org/wiki/When_You_Wish_Upon_a_Star)で表現された感情を想起させる。
+    
+    夢と願いを同一視するシンデレラの歌う詞が約束するように、
+    叶う "夢" と比喩的な意味で 眠りの中で見る "夢" という言葉を使っており、
+    When You Wish Upon A Star や、他の Disney 作品でも同じ約束をしている。
+    
+    "When you're fast asleep" という文字通りの意味 ("眠りの中で見る夢") としては、
+    1959年の[Sleeping Beauty](https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film))で歌われる
+    [Once Upon a Dream (Sleeping Beauty song)](https://en.wikipedia.org/wiki/Once_Upon_a_Dream_(Sleeping_Beauty_song))で再び登場する。
+    [Wikipedia](https://en.wikipedia.org/wiki/A_Dream_Is_a_Wish_Your_Heart_Makes)より
+[^ft-2]: "I need one song that can be easily translated into many languages and be played as a round.
+    (多くの言語に簡単に翻訳できて、輪唱として演奏できる、たった一曲が必要なんだ)"
+    
+    この Walt の言葉を受けた[Sherman Brothers](https://en.wikipedia.org/wiki/Sherman_Brothers)は 1962年、
+    [キューバ危機](https://en.wikipedia.org/wiki/Cuban_Missile_Crisis)を背景に、
+    平和と兄弟愛をテーマとした "It’s a Small World (After All)" を書き上げた。
+    最初に Walt に披露したときは、ゆったりとしたバラード調だったが、
+    Walt は "もっと明るい感じにしてほしい" と要望し、テンポを上げ、対位法 (カウンターポイント) で歌う形に変更された。
+    完成形を聴いた Walt はこれをとても気に入っていた。
+    
+    この曲と、この曲の同名アトラクションのテーマ・コンセプトは 60年以上の時を経た今もなお、世代を超えて通じる力を持っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/It%27s_a_Small_World#Song)より

@@ -220,15 +220,7 @@ end)
 ...だって、今日はこれだけじゃないもんね❓😉
 
 ```admonish success title=""
-時々{{footnote:
-Now and Then (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-"Now and Then "は John Lennon の曲で、元々は1979年頃にピアノ/ヴォーカルのソロ・デモとしてレコーディングされた。
-The Beatles の他のメンバーが後にオーバーダブを施した後、
-この曲はバンドのファースト・シングル "Love Me Do"（1962年）のニュー・ミックスと対になったダブルAサイド・シングルとして、
-2023年11月2日に単独でリリースされる予定だ❗🎉
-このリリースは、コンピレーション "1962-1966(The Red Album)" と "1967-1970(The Blue Album)" の再リリースと共に行われ、
-後者には "Now and Then" も収録される。[Wikipedia](https://en.wikipedia.org/wiki/Now_and_Then_(Beatles_song))より
-}}不思議に思う。
+時々[^ft-1]不思議に思う。
 ```
 
 このニュースを取り上げないわけないもんね❗😆
@@ -288,3 +280,11 @@ Starr も同意している。
 ```admonish success
 インタビューの締めとしては、なかなかいいね。
 ```
+
+[^ft-1]: Now and Then (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    "Now and Then "は John Lennon の曲で、元々は1979年頃にピアノ/ヴォーカルのソロ・デモとしてレコーディングされた。
+    The Beatles の他のメンバーが後にオーバーダブを施した後、
+    この曲はバンドのファースト・シングル "Love Me Do"（1962年）のニュー・ミックスと対になったダブルAサイド・シングルとして、
+    2023年11月2日に単独でリリースされる予定だ❗🎉
+    このリリースは、コンピレーション "1962-1966(The Red Album)" と "1967-1970(The Blue Album)" の再リリースと共に行われ、
+    後者には "Now and Then" も収録される。[Wikipedia](https://en.wikipedia.org/wiki/Now_and_Then_(Beatles_song))より

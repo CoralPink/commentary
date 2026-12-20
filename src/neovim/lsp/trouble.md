@@ -25,22 +25,7 @@ Mother Mary comes to me
 ```admonish success title=""
 Speaking words of wisdom
 
-Let it be{{footnote: Let It Be (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-McCartney は、1968年の The Beatles ("the White Album") のセッションにまつわる緊迫した時期に、
-母親の夢を見たことがきっかけで "Let It Be" のアイデアを思いついたと語っている。
-(Mary Patricia McCartney は、彼が14歳の時に癌で亡くなっている。)
-「母と再会できて嬉しかった。その夢を見ることができて、とても恵まれていると思った。それで "Let It Be" を書いたんだ」。
-
-この曲は 1970年3月6日、McCartney が The Beatles 脱退を表明する前の最後のシングルとなった。
-
-[George Martin](https://en.wikipedia.org/wiki/George_Martin)がプロデュースしたシングル版では、
-柔らかなギター・ソロと控えめなオーケストラでミックスされているのに対し、
-[Phil Spector](https://en.wikipedia.org/wiki/Phil_Spector)がプロデュースしたアルバム版では、
-ハードなギター・ソロと強調されたオーケストラでミックスされている。
-McCartney は Spector のプロデュース手法 (特にオーケストラやコーラスの大規模な追加) を好ましく思っておらず、
-これらの装飾を排除し、よりシンプルでオリジナルの意図に近い形に戻すことを目指して制作したアルバム
-[Let It Be... Naked](https://en.wikipedia.org/wiki/Let_It_Be..._Naked)を 2003年にリリースした。
-}}
+Let it be[^ft-1]
 
 言葉をかけてくれたんだ
 
@@ -456,11 +441,26 @@ vim.diagnostic.config {
 
 ```admonish success
 It will be all right, just let it be.
-{{footnote:
-後のインタビューで McCartney はその夢について、
-母親から "It will be all right, just let it be." と言われたと語っている。
-[Wikipedia](https://en.wikipedia.org/wiki/Let_It_Be_(Beatles_song))より
-}}
+[^ft-2]
 
 きっと大丈夫、そのままでいいんだよ。
 ```
+
+[^ft-1]: Let It Be (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    McCartney は、1968年の The Beatles ("the White Album") のセッションにまつわる緊迫した時期に、
+    母親の夢を見たことがきっかけで "Let It Be" のアイデアを思いついたと語っている。
+    (Mary Patricia McCartney は、彼が14歳の時に癌で亡くなっている。)
+    「母と再会できて嬉しかった。その夢を見ることができて、とても恵まれていると思った。それで "Let It Be" を書いたんだ」。
+    
+    この曲は 1970年3月6日、McCartney が The Beatles 脱退を表明する前の最後のシングルとなった。
+    
+    [George Martin](https://en.wikipedia.org/wiki/George_Martin)がプロデュースしたシングル版では、
+    柔らかなギター・ソロと控えめなオーケストラでミックスされているのに対し、
+    [Phil Spector](https://en.wikipedia.org/wiki/Phil_Spector)がプロデュースしたアルバム版では、
+    ハードなギター・ソロと強調されたオーケストラでミックスされている。
+    McCartney は Spector のプロデュース手法 (特にオーケストラやコーラスの大規模な追加) を好ましく思っておらず、
+    これらの装飾を排除し、よりシンプルでオリジナルの意図に近い形に戻すことを目指して制作したアルバム
+    [Let It Be... Naked](https://en.wikipedia.org/wiki/Let_It_Be..._Naked)を 2003年にリリースした。
+[^ft-2]: 後のインタビューで McCartney はその夢について、
+    母親から "It will be all right, just let it be." と言われたと語っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Let_It_Be_(Beatles_song))より

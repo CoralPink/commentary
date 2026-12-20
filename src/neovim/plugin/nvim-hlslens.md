@@ -31,12 +31,7 @@ nvim-ufo (optional)
   ![asakusa-samba-carnival-2024-6](img/asakusa-samba-carnival-2024-6.jxl)
 ```
 
-踊りながらいきましょう❗{{footnote:
-浅草サンバ・カーニバル・コンテストは、東京都台東区浅草で行われるサンバ・パレードのコンテスト。
-毎年8月最終土曜日の一日限りの開催だが、約50万人の人出があり、
-ブラジル以外の国で最大級、そして北半球最大のサンバカーニバルへと発展した。
-[Wikipedia](https://ja.wikipedia.org/wiki/浅草サンバカーニバル)より
-}}
+踊りながらいきましょう❗[^ft-1]
 
 ブラジルのみなさん🕺 南半球のみなさん💃 聴こえますかー❗
 
@@ -209,15 +204,7 @@ Please see |kcc| below or visit the Kuwasha web site, available at the following
 Vim はチャリティーウェアです。
 
 自由に使用・複製できますが、ウガンダの恵まれない子供たちへの寄付を行うよう推奨されています。
-{{footnote: [Bram Moolenaar](https://en.wikipedia.org/wiki/Bram_Moolenaar)氏の慈善団体である
-[ICCF オランダ](https://en.wikipedia.org/wiki/ICCF_Holland)は、
-Kibaale 児童センターを通じて長年ウガンダの子供たちの教育を支援してきました。
-2023 年に Bram 氏が逝去した後、ICCF オランダは全ての活動をカナダの姉妹慈善団体[Kuwasha](https://www.kuwasha.net)に移管し、
-2025 年末に解散しました。
-
-Vim ユーザーからの寄付は引き続き歓迎され、直接ウガンダへ送られます。
-この活動を継続的に支援するには、寄付を Kuwasha へお送りください。 :help iccf より
-}}
+[^ft-2]
 詳細は下記 |kcc| を参照するか、以下の URL で Kuwasha ウェブサイトをご覧ください:
 
 [https://www.kuwasha.net](https://www.kuwasha.net)
@@ -250,3 +237,16 @@ Vim の開発を支援することも可能です。Vim スポンサーは機能
 ```admonish success title="Assemble"
 Bram and Uganda Forever!!
 ```
+
+[^ft-1]: 浅草サンバ・カーニバル・コンテストは、東京都台東区浅草で行われるサンバ・パレードのコンテスト。
+    毎年8月最終土曜日の一日限りの開催だが、約50万人の人出があり、
+    ブラジル以外の国で最大級、そして北半球最大のサンバカーニバルへと発展した。
+    [Wikipedia](https://ja.wikipedia.org/wiki/浅草サンバカーニバル)より
+[^ft-2]: [Bram Moolenaar](https://en.wikipedia.org/wiki/Bram_Moolenaar)氏の慈善団体である
+    [ICCF オランダ](https://en.wikipedia.org/wiki/ICCF_Holland)は、
+    Kibaale 児童センターを通じて長年ウガンダの子供たちの教育を支援してきました。
+    2023 年に Bram 氏が逝去した後、ICCF オランダは全ての活動をカナダの姉妹慈善団体[Kuwasha](https://www.kuwasha.net)に移管し、
+    2025 年末に解散しました。
+    
+    Vim ユーザーからの寄付は引き続き歓迎され、直接ウガンダへ送られます。
+    この活動を継続的に支援するには、寄付を Kuwasha へお送りください。 :help iccf より

@@ -98,9 +98,7 @@ Parameters:
 
 [Neovim Discourse](https://neovim.discourse.group/t/what-exactly-changed-in-nvim-get-keymap/1881)の会話を盗み見た🤫感じだと、
 `vim.keymap.set()`は`vim.api.nvim_set_keymap()`の`Syntactic sugar`
-{{footnote:
-`Syntactic sugar`については [https://ja.wikipedia.org/wiki/糖衣構文](https://ja.wikipedia.org/wiki/糖衣構文) に丸投げします😃
-}}
+[^ft-1]
 だと思われます。
 
 ```admonish note
@@ -343,3 +341,5 @@ LEADER IS COMING
 リーダーがやって来る
 </div>
 ```
+
+[^ft-1]: `Syntactic sugar`については [https://ja.wikipedia.org/wiki/糖衣構文](https://ja.wikipedia.org/wiki/糖衣構文) に丸投げします😃

@@ -104,14 +104,7 @@ You’re gonna hear my voice when I shout it out loud
 ドッジボールで言ったら[キルア](https://ja.wikipedia.org/wiki/ゾルディック家#キルア＝ゾルディック)です❗
 
 ```admonish success title=""
-It’s my life!{{footnote: It's My Life (by [Bon Jovi](https://en.wikipedia.org/wiki/Bon_Jovi)):
-2000年5月8日、7枚目のスタジオ・アルバム[Crush](https://en.wikipedia.org/wiki/Crush_(Bon_Jovi_album))のリードシングルとしてリリースされた。
-作詞・作曲は[Jon Bon Jovi](https://en.wikipedia.org/wiki/Jon_Bon_Jovi),[Richie Sambora](https://en.wikipedia.org/wiki/Richie_Sambora),
-[Max Martin](https://en.wikipedia.org/wiki/Max_Martin)が担当し、[Luke Ebbin](https://en.wikipedia.org/wiki/Luke_Ebbin)が共同プロデュースを務めた。
-この曲は、オーストリア、[フランダース](https://en.wikipedia.org/wiki/Flanders)、イタリア、オランダ、ポルトガル、ルーマニア、スペイン、スイスで1位を記録し、
-その他多くの国でもトップ10入りを果たしたほか、アメリカの[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)では33位を記録した。
-It's My Life は、Bon Jovi にとって 2000年代で最も成功したシングルであり、1980年代以来の最大のヒット曲である。
-}}
+It’s my life![^ft-1]
 
 it’s now or never
 
@@ -185,20 +178,7 @@ I just wanna live while I’m alive
 ```
 
 ```admonish success title=""
-Like Frankie{{footnote:
-同じ[New Jersey](https://en.wikipedia.org/wiki/New_Jersey)出身の[Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra)に言及した詩が特徴の一つであり、
-"My heart is like an open highway / Like Frankie said, I did it '[My Way](https://en.wikipedia.org/wiki/My_Way)'"というセリフでも知られている。
-
-Jon Bon Jovi と Sambora は、このセリフを巡って意見が対立したようで、Bon Jovi は次のように回想している。
-
-俺は[U-571](https://en.wikipedia.org/wiki/U-571_(film))の製作から帰ってきたばかりで、こう言ったんだ。
-"Sinatra は16本の映画を作り、80歳までツアーをした。これは俺のロールモデルだ。"
-すると Sambora は "そんな詞は書くなよ。君以外、誰も Sinatra のことを気にかけてはいないんだから。"
-...それでもとにかくやってみたんだ。
-
-2005年、[Paul Anka](https://en.wikipedia.org/wiki/Paul_Anka)がアルバム[Rock Swings](https://en.wikipedia.org/wiki/Rock_Swings)でこの曲をカバーした際、
-2行目を "Frankie said he did it my way" と歌っている。これは、Anka 自身が My Way の英語歌詞を書いたためである。
-}}said, I did it my way
+Like Frankie[^ft-2]said, I did it my way
 
 フランキーが歌ったように 俺は俺の道を歩いて来た
 ```
@@ -285,11 +265,7 @@ This is for the ones who stood their ground
 </div>
 
 <div style="margin-top: 8em">
-For Tommy and Gina{{footnote:
-歌詞にある "For Tommy and Gina who never backed down" というセリフは、
-1986年に Bon Jovi と Sambora が書いた[Livin' on a Prayer](https://en.wikipedia.org/wiki/Livin%27_on_a_Prayer)で登場した
-[労働者階級](https://en.wikipedia.org/wiki/Working_class)のカップルを指している。
-}} who never backed down
+For Tommy and Gina[^ft-3] who never backed down
 
 決して一歩も引かなかった トミーとジーナのために
 </div>
@@ -347,19 +323,7 @@ I just wanna live while I’m alive
 </div>
 
 <div style="margin-top: 8em">
-'Cause it's my life{{footnote:
-"It’s My Life がこれほど話題になるとは、誰も予想していなかった" と、2007年に Jon Bon Jovi は語っている。"俺たちを除いてね。俺たちはヒットするって分かっていたよ。"
-この曲は多くのファンの心を掴み、ひとつのアンセムとなった。後に Bon Joviは、こう振り返っている:
-俺は、自分自身の人生と、その中で自分がどこにいるのかについて、かなり自己陶酔的に書いているだけのつもりだった。
-でも、"It’s My Life" というフレーズが、まさか誰にでも当てはまるものとして受け取られるとは思っていなかった。
-10代の若者にも、年配の男たちにも、整備工にも、誰にだってね。"これは俺の人生だ。俺が自分で舵を取るんだ"
--- 誰もが時折、そんな気持ちになるものだ。
-
-ベテラン音楽評論家の[Robert Christgau](https://en.wikipedia.org/wiki/Robert_Christgau)は後に
-It’s My Life を "スロック・ロックの傑作"、そして "万人のためのアンセム" と評した。
-その歌詞について彼は、"誰にでも通じる存在としての、善意に満ちた民主党員 Jon Bon Jovi そのもの" であると評した。
-[Wikipedia](https://en.wikipedia.org/wiki/It%27s_My_Life_(Bon_Jovi_song))より
-}}
+'Cause it's my life[^ft-4]
 
 これが 俺の人生だからだ
 </div>
@@ -378,3 +342,37 @@ Don’t bend, don’t break, baby, don’t back down
 </div>
 
 <div style="margin-top: 8em"></div>
+
+[^ft-1]: It's My Life (by [Bon Jovi](https://en.wikipedia.org/wiki/Bon_Jovi)):
+    2000年5月8日、7枚目のスタジオ・アルバム[Crush](https://en.wikipedia.org/wiki/Crush_(Bon_Jovi_album))のリードシングルとしてリリースされた。
+    作詞・作曲は[Jon Bon Jovi](https://en.wikipedia.org/wiki/Jon_Bon_Jovi),[Richie Sambora](https://en.wikipedia.org/wiki/Richie_Sambora),
+    [Max Martin](https://en.wikipedia.org/wiki/Max_Martin)が担当し、[Luke Ebbin](https://en.wikipedia.org/wiki/Luke_Ebbin)が共同プロデュースを務めた。
+    この曲は、オーストリア、[フランダース](https://en.wikipedia.org/wiki/Flanders)、イタリア、オランダ、ポルトガル、ルーマニア、スペイン、スイスで1位を記録し、
+    その他多くの国でもトップ10入りを果たしたほか、アメリカの[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)では33位を記録した。
+    It's My Life は、Bon Jovi にとって 2000年代で最も成功したシングルであり、1980年代以来の最大のヒット曲である。
+[^ft-2]: 同じ[New Jersey](https://en.wikipedia.org/wiki/New_Jersey)出身の[Frank Sinatra](https://en.wikipedia.org/wiki/Frank_Sinatra)に言及した詩が特徴の一つであり、
+    "My heart is like an open highway / Like Frankie said, I did it '[My Way](https://en.wikipedia.org/wiki/My_Way)'"というセリフでも知られている。
+    
+    Jon Bon Jovi と Sambora は、このセリフを巡って意見が対立したようで、Bon Jovi は次のように回想している。
+    
+    俺は[U-571](https://en.wikipedia.org/wiki/U-571_(film))の製作から帰ってきたばかりで、こう言ったんだ。
+    "Sinatra は16本の映画を作り、80歳までツアーをした。これは俺のロールモデルだ。"
+    すると Sambora は "そんな詞は書くなよ。君以外、誰も Sinatra のことを気にかけてはいないんだから。"
+    ...それでもとにかくやってみたんだ。
+    
+    2005年、[Paul Anka](https://en.wikipedia.org/wiki/Paul_Anka)がアルバム[Rock Swings](https://en.wikipedia.org/wiki/Rock_Swings)でこの曲をカバーした際、
+    2行目を "Frankie said he did it my way" と歌っている。これは、Anka 自身が My Way の英語歌詞を書いたためである。
+[^ft-3]: 歌詞にある "For Tommy and Gina who never backed down" というセリフは、
+    1986年に Bon Jovi と Sambora が書いた[Livin' on a Prayer](https://en.wikipedia.org/wiki/Livin%27_on_a_Prayer)で登場した
+    [労働者階級](https://en.wikipedia.org/wiki/Working_class)のカップルを指している。
+[^ft-4]: "It’s My Life がこれほど話題になるとは、誰も予想していなかった" と、2007年に Jon Bon Jovi は語っている。"俺たちを除いてね。俺たちはヒットするって分かっていたよ。"
+    この曲は多くのファンの心を掴み、ひとつのアンセムとなった。後に Bon Joviは、こう振り返っている:
+    俺は、自分自身の人生と、その中で自分がどこにいるのかについて、かなり自己陶酔的に書いているだけのつもりだった。
+    でも、"It’s My Life" というフレーズが、まさか誰にでも当てはまるものとして受け取られるとは思っていなかった。
+    10代の若者にも、年配の男たちにも、整備工にも、誰にだってね。"これは俺の人生だ。俺が自分で舵を取るんだ"
+    -- 誰もが時折、そんな気持ちになるものだ。
+    
+    ベテラン音楽評論家の[Robert Christgau](https://en.wikipedia.org/wiki/Robert_Christgau)は後に
+    It’s My Life を "スロック・ロックの傑作"、そして "万人のためのアンセム" と評した。
+    その歌詞について彼は、"誰にでも通じる存在としての、善意に満ちた民主党員 Jon Bon Jovi そのもの" であると評した。
+    [Wikipedia](https://en.wikipedia.org/wiki/It%27s_My_Life_(Bon_Jovi_song))より
