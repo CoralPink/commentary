@@ -18,8 +18,7 @@ When using mdbook-admonish, run it before this preprocessor.
 after = ["admonish"]
 ```
 
-Use Markdown note references in prose or HTML text. Put definitions
-outside raw HTML blocks, separated from them by a blank line.
+Use Markdown note references in prose or HTML text. Put definitions outside raw HTML blocks, separated from them by a blank line.
 
 ```markdown
 <div class="example">
@@ -33,15 +32,22 @@ Another mention[^note].
     A second paragraph.
 ```
 
-Numbers follow the first reference in each chapter. Repeated references
-share a definition, whose backlink targets the first mention. Unreferenced
-definitions are omitted. The old `{{footnote: ...}}` syntax is no longer expanded.
+Numbers follow the first reference in each chapter. Repeated references share a definition, whose backlink targets the first mention.
+Unreferenced definitions are omitted. The old `{{footnote: ...}}` syntax is no longer expanded.
+
+## Invalid references
+
+Place references after links and images, as in `[text](url)[^note]` or `![alt](image.png)[^note]`.
+A reference inside a Markdown link, image description, or HTML anchor would put a button inside a link or image.
+Marginalia reports all such references with matching definitions across the book and stops the build.
+
+Line and column numbers start at 1 and refer to the Markdown received from earlier preprocessors.
+For example, expanding an admonition can shift line numbers.
+Columns count Unicode characters, not bytes.
 
 ## Acknowledgements
 
-mdbook-marginalia was originally based on
-[mdbook-footnote](https://github.com/daviddrysdale/mdbook-footnote)
-by David Drysdale, and has since been substantially rewritten.
+mdbook-marginalia was originally based on [mdbook-footnote](https://github.com/daviddrysdale/mdbook-footnote) by David Drysdale, and has since been substantially rewritten.
 
 ## License
 
