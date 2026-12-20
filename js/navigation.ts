@@ -15,6 +15,8 @@ const resolveTitle = (title: string | null): string => {
 
 const dataLayer = ((globalThis as { dataLayer?: DataLayerEvent[] }).dataLayer ??= []);
 
+let updatePending = false;
+
 const pushPageViewEvent = (ctx: NavigationContext): void => {
   dataLayer.push({
     event: 'page_view',
@@ -85,6 +87,20 @@ const applyNavigation = (ctx: NavigationContext, navigationType: string): void =
   scheduleScroll(ctx);
 };
 
+const watchController = (sw: ServiceWorkerContainer): void => {
+  let controller = sw.controller;
+
+  sw.addEventListener('controllerchange', () => {
+    // The first claim on an uncontrolled page is not an update.
+    const next = sw.controller;
+
+    if (controller && next && controller !== next) {
+      updatePending = true;
+    }
+    controller = next;
+  });
+};
+
 const navigateProc = (ev: NavigateEvent): void => {
   if (!ev.canIntercept || ev.downloadRequest !== null) {
     return;
@@ -93,6 +109,18 @@ const navigateProc = (ev: NavigateEvent): void => {
   const next = new URL(ev.destination.url);
 
   if (navigationState.isSame(next)) {
+    return;
+  }
+
+  // Let the browser load the new scripts with the next article. Keep the flag
+  // until the document is replaced in case the navigation is cancelled.
+  if (
+    updatePending &&
+    ev.navigationType === 'push' &&
+    !ev.destination.sameDocument &&
+    !ev.hashChange &&
+    next.pathname !== navigationState.current.pathname
+  ) {
     return;
   }
 
@@ -121,6 +149,10 @@ const navigateProc = (ev: NavigateEvent): void => {
 };
 
 (() => {
+  if (navigator.serviceWorker) {
+    watchController(navigator.serviceWorker);
+  }
+
   void bootThemeColor();
 
   navigation.addEventListener('navigate', navigateProc, {

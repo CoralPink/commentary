@@ -123,9 +123,7 @@ describe('serviceworker', () => {
     vi.resetModules();
   });
 
-  it('precaches resources and skips waiting when an older cache exists', async () => {
-    mocks.cacheKeys.mockResolvedValue(['v11.19.0', 'v10.0.0', 'other-cache']);
-
+  it('precaches resources and skips waiting without checking cache versions', async () => {
     let installPromise: Promise<void> | undefined;
 
     handlers.get('install')?.({
@@ -137,6 +135,7 @@ describe('serviceworker', () => {
     expect(installPromise).toBeDefined();
     await installPromise;
 
+    expect(mocks.cacheKeys).not.toHaveBeenCalled();
     expect(mocks.skipWaiting).toHaveBeenCalledOnce();
     expect(mocks.cacheOpen).toHaveBeenCalledWith(CACHE_VERSION);
     expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);

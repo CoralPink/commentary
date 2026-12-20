@@ -23,6 +23,7 @@ vi.mock('@/context.ts', () => ({
 
 vi.mock('@/navigation-store.ts', () => ({
   default: {
+    current: new URL('https://example.test/current'),
     isSame: mocks.isSame,
     commit: mocks.commit,
   },
@@ -52,6 +53,8 @@ type NavigateEventOptions = {
   canIntercept?: boolean;
   downloadRequest?: unknown;
   navigationType?: string;
+  sameDocument?: boolean;
+  hashChange?: boolean;
 };
 
 const createNavigateEvent = (options: NavigateEventOptions) => {
@@ -66,7 +69,8 @@ const createNavigateEvent = (options: NavigateEventOptions) => {
   Object.defineProperties(event, {
     canIntercept: { value: options.canIntercept ?? true },
     downloadRequest: { value: options.downloadRequest ?? null },
-    destination: { value: { url: options.url } },
+    destination: { value: { url: options.url, sameDocument: options.sameDocument ?? false } },
+    hashChange: { value: options.hashChange ?? false },
     navigationType: { value: options.navigationType ?? 'push' },
     intercept: { value: intercept },
   });
@@ -90,6 +94,7 @@ const createContext = (next: URL, titleText = 'Next page', html = '<p>New conten
 
 describe('navigation', () => {
   let navigationTarget: EventTarget;
+  let sw: EventTarget & { controller: object | null };
   let frames: FrameRequestCallback[];
   let pageViews: unknown[];
   let startViewTransitionDescriptor: PropertyDescriptor | undefined;
@@ -119,6 +124,8 @@ describe('navigation', () => {
 
     navigationTarget = new EventTarget();
     vi.stubGlobal('navigation', navigationTarget);
+    sw = Object.assign(new EventTarget(), { controller: {} });
+    vi.stubGlobal('navigator', { serviceWorker: sw });
 
     frames = [];
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
@@ -148,6 +155,50 @@ describe('navigation', () => {
     } else {
       Reflect.deleteProperty(document, 'startViewTransition');
     }
+  });
+
+  const changeController = (): void => {
+    sw.controller = {};
+    sw.dispatchEvent(new Event('controllerchange'));
+  };
+
+  const navigate = (options: NavigateEventOptions) => {
+    const { event, intercept } = createNavigateEvent(options);
+    navigationTarget.dispatchEvent(event);
+    return intercept;
+  };
+
+  it('lets the browser load the next article after a worker update, even on retry', () => {
+    changeController();
+    expect(mocks.prepareNavigation).not.toHaveBeenCalled();
+    expect(navigate({ url: 'https://example.test/next#section' })).not.toHaveBeenCalled();
+    expect(navigate({ url: 'https://example.test/retry' })).not.toHaveBeenCalled();
+  });
+
+  it('ignores the first claim but handles subsequent updates', async () => {
+    vi.resetModules();
+    navigationTarget = new EventTarget();
+    vi.stubGlobal('navigation', navigationTarget);
+    sw = Object.assign(new EventTarget(), { controller: null });
+    vi.stubGlobal('navigator', { serviceWorker: sw });
+    await import('@/navigation.ts');
+
+    changeController();
+    expect(navigate({ url: 'https://example.test/next' })).toHaveBeenCalledOnce();
+    changeController();
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { url: 'https://example.test/current#ft-1', hashChange: true, sameDocument: true },
+    { url: 'https://example.test/current?search=term' },
+    { url: 'https://example.test/history', navigationType: 'traverse' },
+    { url: 'https://example.test/state', sameDocument: true },
+    { url: 'https://example.test/replace', navigationType: 'replace' },
+  ])('keeps an update pending during $url', options => {
+    changeController();
+    expect(navigate(options)).toHaveBeenCalledOnce();
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
   });
 
   it('registers the navigate listener and boots the theme color', () => {
@@ -272,7 +323,7 @@ describe('navigation', () => {
     const next = new URL('https://example.test/missing');
     mocks.prepareNavigation.mockResolvedValue(null);
 
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => { });
     const { event, getInterceptedOptions } = createNavigateEvent({
       url: next.href,
     });
