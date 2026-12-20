@@ -1,0 +1,7 @@
+coverage
+dist
+node_modules
+
+*.d.ts
+
+search_core.js

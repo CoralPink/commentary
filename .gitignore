@@ -1,19 +1,4 @@
+.DS_Store
 commentary
-dist
-node_modules
-pkg
-target
-
-js/coverage
-js/search/search_core.js
 
 *.tmp
-*.wasm
-*.d.ts
-
-fonts/woff2
-
-src/*.js
-src/css
-
-.DS_Store
