@@ -1,12 +1,13 @@
-# Originally based on mdbook-footnote by David Drysdale.
-# Modified by CoralPink for mdbook-marginalia.
-
 [package]
 name = "mdbook-marginalia"
 version = "1.0.0"
 edition = "2024"
 rust-version = "1.100"
+description = "A little more than footnotes"
+documentation = "https://github.com/CoralPink/commentary/blob/main/rs/mdbook-marginalia/README.md"
+repository = "https://github.com/CoralPink/commentary"
 license = "Apache-2.0"
+keywords = ["mdbook", "footnote"]
 
 [dependencies]
 clap = "=4.6.10"
