@@ -3,7 +3,7 @@ import type { Disposer } from './types.ts';
 
 import { loadStyleSheet } from '../utils/css-loader.ts';
 import { createAbortScope } from '../utils/abort-scope.ts';
-import { setHTML } from '../utils/html-sanitizer.ts';
+import { fillFootnotePopup } from './footnote-content.ts';
 
 const FILE_STYLE_FOOTNOTE = 'css/footnote-legacy.css';
 
@@ -33,22 +33,6 @@ const closeFootnotePop = (target: HTMLElement, elm: HTMLElement): void => {
   elm.remove();
 };
 
-const insertFootnote = (pop: HTMLElement): void => {
-  const sup = pop.querySelector<HTMLAnchorElement>('p > sup a[href^="#to-ft-"]');
-
-  if (!sup) {
-    return;
-  }
-
-  const oldHref = sup.getAttribute('href');
-
-  if (!oldHref) {
-    return;
-  }
-
-  sup.href = oldHref.replace(/^#to-ft-/, '#ft-');
-};
-
 const handleFootnoteClick = (ev: Event): void => {
   const target = ev.target;
 
@@ -73,7 +57,7 @@ const handleFootnoteClick = (ev: Event): void => {
   const pop = document.createElement('aside');
 
   pop.classList.add('ft-pop');
-  pop.role = 'tooltip';
+  pop.role = 'dialog';
   pop.id = popIdStr;
 
   const footnote = document.getElementById(ftId);
@@ -82,11 +66,6 @@ const handleFootnoteClick = (ev: Event): void => {
     console.error(`footnote for ${ftId} does not exist.`);
     return;
   }
-
-  setHTML(pop, footnote.innerHTML);
-  insertFootnote(pop);
-
-  document.body.append(pop);
 
   activeFootnoteClose?.();
 
@@ -99,6 +78,8 @@ const handleFootnoteClick = (ev: Event): void => {
     }
   };
 
+  fillFootnotePopup(pop, footnote, close);
+  document.body.append(pop);
   activeFootnoteClose = close;
 
   requestAnimationFrame(() => {

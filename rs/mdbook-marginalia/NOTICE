@@ -1,0 +1,13 @@
+mdbook-marginalia
+https://github.com/CoralPink/commentary
+
+This project is based on mdbook-footnote by daviddrysdale.
+https://github.com/daviddrysdale/mdbook-footnote
+
+The footnote parser was rewritten to use pulldown-cmark for Markdown
+and to recognize references in HTML blocks. The generated markup supports
+popup previews and links between the text and notes at the end of each
+chapter.
+
+Both projects are licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
