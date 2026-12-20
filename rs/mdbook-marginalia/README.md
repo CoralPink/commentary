@@ -39,6 +39,9 @@ Unreferenced definitions are omitted. The old `{{footnote: ...}}` syntax is no l
 
 Place references after links and images, as in `[text](url)[^note]` or `![alt](image.png)[^note]`.
 A reference inside a Markdown link, image description, or HTML anchor would put a button inside a link or image.
+Footnote definitions cannot reference other footnotes or themselves.
+To show a literal marker, use inline code or escape the opening bracket (`\[^note]`).
+
 Marginalia reports all such references with matching definitions across the book and stops the build.
 
 Line and column numbers start at 1 and refer to the Markdown received from earlier preprocessors.

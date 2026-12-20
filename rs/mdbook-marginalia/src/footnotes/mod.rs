@@ -27,6 +27,7 @@ const OPTIONS: Options = Options::ENABLE_FOOTNOTES
 pub(super) enum FootnoteError {
     InsideLink(Range<usize>),
     InsideImage(Range<usize>),
+    NestedReference(Range<usize>),
 }
 
 impl FootnoteError {
@@ -34,6 +35,7 @@ impl FootnoteError {
         match self {
             Self::InsideLink(offset) => (offset, "a link"),
             Self::InsideImage(offset) => (offset, "an image"),
+            Self::NestedReference(range) => (range, "a footnote definition"),
         }
     }
 }
@@ -72,16 +74,6 @@ impl Footnotes {
             }
         }
         footnotes.refs = scanner.finish(source, &footnotes.definitions)?;
-
-        // Definition bodies are already rendered. Only edit references in chapter text.
-        let mut definitions = footnotes.edits.iter().peekable();
-
-        footnotes.refs.retain(|r| {
-            while definitions.next_if(|(range, _)| range.end <= r.range.start).is_some() {}
-            !definitions
-                .peek()
-                .is_some_and(|(range, _)| range.contains(&r.range.start))
-        });
 
         Ok(footnotes)
     }

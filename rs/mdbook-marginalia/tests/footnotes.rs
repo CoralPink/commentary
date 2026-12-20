@@ -281,3 +281,32 @@ fn tag_like_text_does_not_extend_protected_regions() {
         assert!(result.starts_with(&format!("{prefix}<sup")), "{result}");
     }
 }
+
+#[test]
+fn reports_nested_reference_at_its_original_position() {
+    let report = error_report("Text[^a]\n\n[^a]: See [^b].\n\n[^b]: Nested.");
+    assert_eq!(
+        report,
+        "error: footnote reference [^b] is not allowed inside a footnote definition\n  --> test.md:3:11\n\nerror: aborting due to 1 previous error"
+    );
+}
+
+#[test]
+fn reports_cyclic_and_self_references_alongside_other_errors() {
+    let report = error_report("[link[^a]](url)\n\n[^a]: [^b] and [^a]\n\n[^b]: [^a]");
+    assert_eq!(report.matches("inside a footnote definition").count(), 3);
+    assert!(report.starts_with("error: footnote reference [^a] is not allowed inside a link"));
+    assert!(report.ends_with("4 previous errors"));
+}
+
+#[test]
+fn allows_literal_markers_in_definitions() {
+    let output = transform(
+        r"Text[^a]
+
+[^a]: `[^b]` and \[^b] and [^missing]
+
+[^b]: unused",
+    );
+    assert!(output.contains("<code>[^b]</code> and [^b] and [^missing]"));
+}

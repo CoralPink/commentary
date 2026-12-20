@@ -94,32 +94,28 @@ impl Scanner {
         }
 
         let mut errors = Vec::new();
-        let mut links = Parser::new_ext(&masked, OPTIONS)
-            .into_offset_iter()
-            .filter_map(|(e, range)| match e {
-                Event::Start(Tag::Link { .. }) => Some((range, false)),
-                Event::Start(Tag::Image { .. }) => Some((range, true)),
-                _ => None,
-            })
-            .peekable();
-
+        let mut events = Parser::new_ext(&masked, OPTIONS).into_offset_iter().peekable();
+        let mut definition_end = 0;
         let mut link_end = 0;
         let mut image_end = 0;
 
         for reference in &self.refs {
             let offset = reference.range.start;
 
-            while let Some((range, image)) = links.next_if(|(range, _)| range.start <= offset) {
-                if image {
-                    image_end = image_end.max(range.end);
-                } else {
-                    link_end = link_end.max(range.end);
+            while let Some((event, range)) = events.next_if(|(_, range)| range.start <= offset) {
+                match event {
+                    Event::Start(Tag::Link { .. }) => link_end = link_end.max(range.end),
+                    Event::Start(Tag::Image { .. }) => image_end = image_end.max(range.end),
+                    Event::Start(Tag::FootnoteDefinition(_)) => definition_end = range.end,
+                    _ => {}
                 }
             }
             if offset < image_end {
                 errors.push(FootnoteError::InsideImage(reference.range.clone()));
             } else if reference.in_anchor || offset < link_end {
                 errors.push(FootnoteError::InsideLink(reference.range.clone()));
+            } else if offset < definition_end {
+                errors.push(FootnoteError::NestedReference(reference.range.clone()));
             }
         }
 
