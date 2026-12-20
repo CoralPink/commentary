@@ -302,12 +302,7 @@ use {
 ```admonish fail title=""
 Woah, we’re halfway there
 
-Woah-oh, livin’ on a prayer{{footnote:
-Jon Bon Jovi はこの曲のオリジナル・レコーディングを気に入っていなかった。
-(これは[100,000,000 Bon Jovi Fans Can't Be Wrong](https://en.wikipedia.org/wiki/100,000,000_Bon_Jovi_Fans_Can't_Be_Wrong) のシークレットトラックとして見つけることができる。)
-しかし Sambora は、この曲が良いものであるとメンバーを説得し、新しいベースライン、異なるドラムフィル、トークボックスを使用してこの曲を作り直し、
-[Slippery When Wet](https://en.wikipedia.org/wiki/Slippery_When_Wet)に収録した。
-}}
+Woah-oh, livin’ on a prayer[^ft-1]
 
 私達はまだ道半ば
 
@@ -418,26 +413,7 @@ keymaps = {
 ```admonish fail title=""
 Take my hand, we’ll make it, I swear
 
-Woah-oh, livin’ on a prayer{{footnote:
-Livin' on a Prayer (by [Bon Jovi](https://en.wikipedia.org/wiki/Bon_Jovi)):
-Bon Jovi が 3枚目のスタジオ・アルバム[Slippery When Wet](https://en.wikipedia.org/wiki/Slippery_When_Wet)に収録した楽曲。
-
-[Jon Bon Jovi](https://en.wikipedia.org/wiki/Jon_Bon_Jovi),
-[Richie Sambora](https://en.wikipedia.org/wiki/Richie_Sambora),
-[Desmond Child](https://en.wikipedia.org/wiki/Desmond_Child)
-によって作曲されたこのシングルは、1986年後半にリリースされ、ロックおよびポップのラジオ局で高い人気を博し、そのミュージックビデオは[MTV](https://en.wikipedia.org/wiki/MTV)で頻繁にオンエアされた。
-これにより、バンドにとって Billboard [Mainstream Rock](https://en.wikipedia.org/wiki/Mainstream_Rock_(chart))チャートで初の1位を獲得した楽曲となり、
-[Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)では2曲連続の1位ヒットを記録した。
-
-Bon Jovi は、1994年のベストアルバム[Cross Road](https://en.wikipedia.org/wiki/Cross_Road_(album))で、別バージョンである "Prayer 94" をリリースした。
-
-Bon Jovi の代表曲と見なされている Livin' on a Prayer は、リリースから数十年経った今でも、
-ファン投票によるランキングで首位を獲得し、世界中で再チャートインを果たしている。
-
-2013年、この曲は300万回以上のデジタルダウンロードを記録し、トリプル・プラチナ認定を受けた。
-それ以来、世界中で1,300万枚以上を売り上げ、史上最も売れたシングルの一つとなっている。
-[Wikipedia](https://en.wikipedia.org/wiki/Livin%27_on_a_Prayer)より
-}}
+Woah-oh, livin’ on a prayer[^ft-2]
 
 私の手を握ってよ 絶対にできる 約束するよ
 
@@ -534,11 +510,7 @@ Woah-oh, livin’ on a prayer
 </div>
 
 <div style="margin-top: 12em">
-livin’ on a prayer{{footnote:
-2001年9月11日の同時多発テロ事件では、[World Trade Center](https://en.wikipedia.org/wiki/World_Trade_Center_(1973–2001))で働く人々や緊急対応要員に何百人もの死傷者が出た。
-彼らの出身地である[New Jersey](https://en.wikipedia.org/wiki/New_Jersey)は[New York](https://en.wikipedia.org/wiki/New_York_City)に次いで大きな被害を受けたが、
-バンドは New York のためにこの曲をアコースティックに演奏し歌った。
-}}
+livin’ on a prayer[^ft-3]
 </div>
 
 <div style="margin-top: 12em">
@@ -553,3 +525,29 @@ You live for the fight when that's all that you've got
 </div>
 
 <div style="margin-top: 8em"></div>
+
+[^ft-1]: Jon Bon Jovi はこの曲のオリジナル・レコーディングを気に入っていなかった。
+    (これは[100,000,000 Bon Jovi Fans Can't Be Wrong](https://en.wikipedia.org/wiki/100,000,000_Bon_Jovi_Fans_Can't_Be_Wrong) のシークレットトラックとして見つけることができる。)
+    しかし Sambora は、この曲が良いものであるとメンバーを説得し、新しいベースライン、異なるドラムフィル、トークボックスを使用してこの曲を作り直し、
+    [Slippery When Wet](https://en.wikipedia.org/wiki/Slippery_When_Wet)に収録した。
+[^ft-2]: Livin' on a Prayer (by [Bon Jovi](https://en.wikipedia.org/wiki/Bon_Jovi)):
+    Bon Jovi が 3枚目のスタジオ・アルバム[Slippery When Wet](https://en.wikipedia.org/wiki/Slippery_When_Wet)に収録した楽曲。
+    
+    [Jon Bon Jovi](https://en.wikipedia.org/wiki/Jon_Bon_Jovi),
+    [Richie Sambora](https://en.wikipedia.org/wiki/Richie_Sambora),
+    [Desmond Child](https://en.wikipedia.org/wiki/Desmond_Child)
+    によって作曲されたこのシングルは、1986年後半にリリースされ、ロックおよびポップのラジオ局で高い人気を博し、そのミュージックビデオは[MTV](https://en.wikipedia.org/wiki/MTV)で頻繁にオンエアされた。
+    これにより、バンドにとって Billboard [Mainstream Rock](https://en.wikipedia.org/wiki/Mainstream_Rock_(chart))チャートで初の1位を獲得した楽曲となり、
+    [Billboard Hot 100](https://en.wikipedia.org/wiki/Billboard_Hot_100)では2曲連続の1位ヒットを記録した。
+    
+    Bon Jovi は、1994年のベストアルバム[Cross Road](https://en.wikipedia.org/wiki/Cross_Road_(album))で、別バージョンである "Prayer 94" をリリースした。
+    
+    Bon Jovi の代表曲と見なされている Livin' on a Prayer は、リリースから数十年経った今でも、
+    ファン投票によるランキングで首位を獲得し、世界中で再チャートインを果たしている。
+    
+    2013年、この曲は300万回以上のデジタルダウンロードを記録し、トリプル・プラチナ認定を受けた。
+    それ以来、世界中で1,300万枚以上を売り上げ、史上最も売れたシングルの一つとなっている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Livin%27_on_a_Prayer)より
+[^ft-3]: 2001年9月11日の同時多発テロ事件では、[World Trade Center](https://en.wikipedia.org/wiki/World_Trade_Center_(1973–2001))で働く人々や緊急対応要員に何百人もの死傷者が出た。
+    彼らの出身地である[New Jersey](https://en.wikipedia.org/wiki/New_Jersey)は[New York](https://en.wikipedia.org/wiki/New_York_City)に次いで大きな被害を受けたが、
+    バンドは New York のためにこの曲をアコースティックに演奏し歌った。

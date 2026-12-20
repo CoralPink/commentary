@@ -97,11 +97,7 @@ ripgrep is a line-oriented search tool that recursively searches the current dir
 ripgrep は行指向の検索ツールで、正規表現パターンに基づいてカレントディレクトリを再帰的に検索します。
 ```
 
-`Rust`で開発されている`grep`{{footnote:
-[grep](https://ja.wikipedia.org/wiki/Grep)は、
-search `g`lobally in the file / each lines to which the `r`egular `e`xpression matches / `p`rint them
-の頭文字から来てるんだって😮
-}}ツールです。
+`Rust`で開発されている`grep`[^ft-1]ツールです。
 
 ```admonish info title="[installation](https://github.com/BurntSushi/ripgrep#installation)"
 Archives of precompiled binaries for ripgrep are available for Windows, macOS and Linux.
@@ -380,3 +376,7 @@ Telescope の使用方法と設定方法を理解することができます。
 ```
 
 ![nebuta](img/nebuta.jxl)
+
+[^ft-1]: [grep](https://ja.wikipedia.org/wiki/Grep)は、
+    search `g`lobally in the file / each lines to which the `r`egular `e`xpression matches / `p`rint them
+    の頭文字から来てるんだって😮

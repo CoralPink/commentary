@@ -24,19 +24,7 @@
 
 って、いきなりお話が迷子😿 ...あ、いつも通りでした😹
 
-気を取り直して、[nvim-navic](http://localhost:8080/commentary/neovim/lsp/nvim-navic.html)で紹介されていたように、完全なパンくず{{footnote:
-パンくずリスト（breadcrumb list）は、ウェブサイト内でのウェブページの位置を、
-ツリー構造を持ったハイパーリンクの一覧として示すもの。パンくずナビ、トピックパス、フットパスとも言う。
-
-英語では単に "breadcrumbs" または "breadcrumb navigation" というのが一般的である。
-
-ウェブディレクトリのような大規模なウェブサイト内で、
-利用者がサイト内での現在位置を見失わないようにし、ナビゲーションを助けるために使われる。
-
-"パンくずリスト" という名前は、童話[ヘンゼルとグレーテル](https://en.wikipedia.org/wiki/Hansel_and_Gretel)で、
-主人公が森で迷子にならないように通り道にパンくずを置いていった、というエピソードに由来する。
-[Wikipedia](https://ja.wikipedia.org/wiki/パンくずリスト)より
-}}
+気を取り直して、[nvim-navic](http://localhost:8080/commentary/neovim/lsp/nvim-navic.html)で紹介されていたように、完全なパンくず[^ft-1]
 体験ができるようにしてみましょう❗
 
 ```admonish info title="[nvim-navbuddy](https://github.com/SmiteshP/nvim-navbuddy)"
@@ -298,17 +286,7 @@ They give you care and attention
 
 <div style="color: #999999; font-size: 90%; text-align: center;">
 <div style="margin-top: 4em">
-Friends will be friends{{footnote:
-Friends Will Be Friends (by [Queen](https://en.wikipedia.org/wiki/Queen_(band))):
-[Freddie Mercury](https://en.wikipedia.org/wiki/Freddie_Mercury)と[John Deacon](https://en.wikipedia.org/wiki/John_Deacon)によって作詞・作曲され、
-1986年6月9日にアルバム[A Kind of Magic](https://en.wikipedia.org/wiki/A_Kind_of_Magic)のシングルとしてリリースされた。
-イギリスでのリリースは、バンドにとって通算30枚目のシングルとなり、チャートでは最高14位を記録した。
-
-この曲は[The Magic Tour](https://en.wikipedia.org/wiki/Magic_Tour_(Queen))でライブ演奏された。
-1977年の[News of the World Tour](https://en.wikipedia.org/wiki/News_of_the_World_Tour)以来、
-コンサート終盤の[We Will Rock You](https://en.wikipedia.org/wiki/We_Will_Rock_You)と[We Are the Champions](https://en.wikipedia.org/wiki/We_Are_the_Champions)の間に演奏された、
-初めてにして唯一の曲であることは特筆すべき点である。
-}}
+Friends will be friends[^ft-2]
 
 友達はずっと友達
 </div>
@@ -345,15 +323,7 @@ Hold out your hands
 
 <div style="color: #999999; font-size: 90%; text-align: center;">
 <div style="margin-top: 4em">
-Right till the end{{footnote:
-この曲は G major で旋律的な[Brian May](https://en.wikipedia.org/wiki/Brian_May)のギター演奏スタイルが大きく取り入れられている。
-ライブで初めて演奏されたのは The Magic Tour の2公演目、[Leiden](https://en.wikipedia.org/wiki/Leiden)での公演だった。
-
-Queen は Leiden での最初の 2公演ではフルバージョンを演奏したが、6月14日の[Paris](https://en.wikipedia.org/wiki/Paris)公演からアレンジを短縮した。
-この短縮版は[Live at Wembley '86](https://en.wikipedia.org/wiki/Live_at_Wembley_%2786)に収録されている。
-
-ライブ演奏では、いずれのバージョンも F major で演奏され、原曲から全音下げて移調されていた。
-}}
+Right till the end[^ft-3]
 
 そう、いつまでも
 </div>
@@ -771,16 +741,43 @@ Hold out your hand
 </div>
 
 <div style="margin-top: 4em">
-Friends will be friends, yeah{{footnote:
-[Official Video](https://www.youtube.com/watch?v=0AIlz08fZos)は DoRo が監督し、1986年5月に[Wembley](https://en.wikipedia.org/wiki/Wembley)の JVCスタジオで撮影された。
-ファンクラブのメンバーを前に、バンドがこの曲を演奏する様子が映されている。
-演奏中、Mercury は観客とハイタッチを交わす。曲の終わりにはマイクを切り、観客に歌をリードさせながら彼らと一緒に歌う。
-この演奏は、こうした演出から "Queen's Greatest Show Never Performed" という愛称で呼ばれた。
-[Wikipedia](https://en.wikipedia.org/wiki/Friends_Will_Be_Friends)より
-}}
+Friends will be friends, yeah[^ft-4]
 
 いつまでも最高の友たちへ❗
 </div>
 </div>
 
 <div style="margin-top: 8em"></div>
+
+[^ft-1]: パンくずリスト（breadcrumb list）は、ウェブサイト内でのウェブページの位置を、
+    ツリー構造を持ったハイパーリンクの一覧として示すもの。パンくずナビ、トピックパス、フットパスとも言う。
+    
+    英語では単に "breadcrumbs" または "breadcrumb navigation" というのが一般的である。
+    
+    ウェブディレクトリのような大規模なウェブサイト内で、
+    利用者がサイト内での現在位置を見失わないようにし、ナビゲーションを助けるために使われる。
+    
+    "パンくずリスト" という名前は、童話[ヘンゼルとグレーテル](https://en.wikipedia.org/wiki/Hansel_and_Gretel)で、
+    主人公が森で迷子にならないように通り道にパンくずを置いていった、というエピソードに由来する。
+    [Wikipedia](https://ja.wikipedia.org/wiki/パンくずリスト)より
+[^ft-2]: Friends Will Be Friends (by [Queen](https://en.wikipedia.org/wiki/Queen_(band))):
+    [Freddie Mercury](https://en.wikipedia.org/wiki/Freddie_Mercury)と[John Deacon](https://en.wikipedia.org/wiki/John_Deacon)によって作詞・作曲され、
+    1986年6月9日にアルバム[A Kind of Magic](https://en.wikipedia.org/wiki/A_Kind_of_Magic)のシングルとしてリリースされた。
+    イギリスでのリリースは、バンドにとって通算30枚目のシングルとなり、チャートでは最高14位を記録した。
+    
+    この曲は[The Magic Tour](https://en.wikipedia.org/wiki/Magic_Tour_(Queen))でライブ演奏された。
+    1977年の[News of the World Tour](https://en.wikipedia.org/wiki/News_of_the_World_Tour)以来、
+    コンサート終盤の[We Will Rock You](https://en.wikipedia.org/wiki/We_Will_Rock_You)と[We Are the Champions](https://en.wikipedia.org/wiki/We_Are_the_Champions)の間に演奏された、
+    初めてにして唯一の曲であることは特筆すべき点である。
+[^ft-3]: この曲は G major で旋律的な[Brian May](https://en.wikipedia.org/wiki/Brian_May)のギター演奏スタイルが大きく取り入れられている。
+    ライブで初めて演奏されたのは The Magic Tour の2公演目、[Leiden](https://en.wikipedia.org/wiki/Leiden)での公演だった。
+    
+    Queen は Leiden での最初の 2公演ではフルバージョンを演奏したが、6月14日の[Paris](https://en.wikipedia.org/wiki/Paris)公演からアレンジを短縮した。
+    この短縮版は[Live at Wembley '86](https://en.wikipedia.org/wiki/Live_at_Wembley_%2786)に収録されている。
+    
+    ライブ演奏では、いずれのバージョンも F major で演奏され、原曲から全音下げて移調されていた。
+[^ft-4]: [Official Video](https://www.youtube.com/watch?v=0AIlz08fZos)は DoRo が監督し、1986年5月に[Wembley](https://en.wikipedia.org/wiki/Wembley)の JVCスタジオで撮影された。
+    ファンクラブのメンバーを前に、バンドがこの曲を演奏する様子が映されている。
+    演奏中、Mercury は観客とハイタッチを交わす。曲の終わりにはマイクを切り、観客に歌をリードさせながら彼らと一緒に歌う。
+    この演奏は、こうした演出から "Queen's Greatest Show Never Performed" という愛称で呼ばれた。
+    [Wikipedia](https://en.wikipedia.org/wiki/Friends_Will_Be_Friends)より

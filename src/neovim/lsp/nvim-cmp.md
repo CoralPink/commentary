@@ -22,17 +22,7 @@ Lua で書かれた neovim 用の補完エンジンプラグインです。
 そこをきっちりサポートしてくれる、とにかく明るい`mason.nvim`が既に入ってますよー❗
 
 ```admonish success title=""
-You never give me your money{{footnote:
-You Never Give Me Your Money (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-本作は1969年初頭におけるバンドのビジネス的な取引をテーマとしており、
-McCartney は「ここでの僕は、Allen Klein の僕らに対する態度を正面から非難している。
-金は全然入ってこなくて、あるのはおかしな書類だけ。約束ばかりで何ひとつ実現しないというわけさ」と語っている。
-John Lennon と Paul McCartney が Lennon-McCartney 名義で制作した楽曲は Northen Songs が管理権を持っていたが、
-経営不振となったころに過半数の株式が "Sony Music Publishing LLC" によって買収された。
-McCartney は、マネージャーの Brian Epstein の死去以降、グループをまとめる立場にあった。
-それにより自身の会社 "Apple Corps Ltd." を立ち上げ、財政面の整理を McCartney 以外の3人のマネージャーとなった Klein が担当していたが、
-会社は財政難に陥り亀裂が生じていた。[Wikipedia](https://en.wikipedia.org/wiki/You_Never_Give_Me_Your_Money)より
-}}
+You never give me your money[^ft-1]
 
 You only give me your funny paper
 
@@ -51,15 +41,9 @@ You break down
 きみは泣き崩れる
 ```
 
-あらぬ誤解を招きそうな曲が聴こえてきましたが、ついに Abbey Road {{footnote:
-アルバムの評価としては、B面の大部分を占めるメドレーへの評価が非常に高い。
-このメドレーについて John Lennon は「A面は良いけどB面はちょっとね。あれはジャンク（ガラクタ）を集めただけだと思うよ」と述べているが、
-Paul McCartney と Ringo Starr は「B面のメドレーは僕らの最高傑作のひとつ」と発言している。[Wikipedia](https://en.wikipedia.org/wiki/Abbey_Road)より
-}}へと辿り着きました🤗
+あらぬ誤解を招きそうな曲が聴こえてきましたが、ついに Abbey Road [^ft-2]へと辿り着きました🤗
 
-壮大なメドレー{{footnote:
-わたし自身は John Lennon が一番好きですが、Abbey Road はA面もB面も大好きです。アナログレコードで聴いたことはないんだけど😅
-}}はここから始まります❗楽しんでいきましょう😆
+壮大なメドレー[^ft-3]はここから始まります❗楽しんでいきましょう😆
 
 ## Readme!
 
@@ -236,3 +220,17 @@ All good children go to Heaven
 
 よいこはみ〜んな天国に行くんだよ
 ```
+
+[^ft-1]: You Never Give Me Your Money (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    本作は1969年初頭におけるバンドのビジネス的な取引をテーマとしており、
+    McCartney は「ここでの僕は、Allen Klein の僕らに対する態度を正面から非難している。
+    金は全然入ってこなくて、あるのはおかしな書類だけ。約束ばかりで何ひとつ実現しないというわけさ」と語っている。
+    John Lennon と Paul McCartney が Lennon-McCartney 名義で制作した楽曲は Northen Songs が管理権を持っていたが、
+    経営不振となったころに過半数の株式が "Sony Music Publishing LLC" によって買収された。
+    McCartney は、マネージャーの Brian Epstein の死去以降、グループをまとめる立場にあった。
+    それにより自身の会社 "Apple Corps Ltd." を立ち上げ、財政面の整理を McCartney 以外の3人のマネージャーとなった Klein が担当していたが、
+    会社は財政難に陥り亀裂が生じていた。[Wikipedia](https://en.wikipedia.org/wiki/You_Never_Give_Me_Your_Money)より
+[^ft-2]: アルバムの評価としては、B面の大部分を占めるメドレーへの評価が非常に高い。
+    このメドレーについて John Lennon は「A面は良いけどB面はちょっとね。あれはジャンク（ガラクタ）を集めただけだと思うよ」と述べているが、
+    Paul McCartney と Ringo Starr は「B面のメドレーは僕らの最高傑作のひとつ」と発言している。[Wikipedia](https://en.wikipedia.org/wiki/Abbey_Road)より
+[^ft-3]: わたし自身は John Lennon が一番好きですが、Abbey Road はA面もB面も大好きです。アナログレコードで聴いたことはないんだけど😅

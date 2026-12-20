@@ -21,9 +21,7 @@ Or should I say she once had me
 
 僕にはかつて彼女がいた
 
-いや 彼女には僕がいたと言うべきか {{footnote:
-歌詞は、冒頭でほのめかされているように、Lennon が当時の妻 Cynthia に気付かれないように、他の女性と関係を持っていたことを表している。
-}}
+いや 彼女には僕がいたと言うべきか [^ft-1]
 ```
 
 ## Added Features
@@ -48,13 +46,7 @@ iterators luaref-in.
 ```admonish tip title=""
 She showed me her room
 
-Isn’t it good Norwegian wood{{footnote:
-Norwegian Wood (This Bird Has Flown) (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-主に Lennon が作曲し、McCartney が作詞に参加した。
-[Bob Dylan](https://en.wikipedia.org/wiki/Bob_Dylan)の内省的な歌詞に影響を受けたこの曲は、
-ソングライターとしての Beatles の成長のマイルストーンと考えられている。
-この曲には Harrison が演奏するシタールのパートがあり、洋楽ロックのレコーディングにインドの弦楽器が初めて登場した。
-}}?
+Isn’t it good Norwegian wood[^ft-2]?
 
 僕は彼女の部屋に招かれた
 
@@ -219,10 +211,16 @@ This bird has flown
 >
 > だから僕は火をつけてやった
 >
-> いいじゃない？ ノルウェーの木だもんな{{footnote:
-Paul McCartney は曲の最後の節についてコメントをしている。
-「僕らの考えでは、あの男は何らかの復讐をしなければならなかった。
-"暖を取るために火をつけた" という意味でもよかったし、"彼女の家の装飾は素晴らしかった" で終わっても良かった。
-でもそうじゃなくて、復讐のためにその "クソみたいな場所" を燃やして、それをそのままにして楽器屋に行ったってことなんだ」
-[Wikipedia](https://en.wikipedia.org/wiki/Norwegian_Wood_(This_Bird_Has_Flown))より
-}}
+> いいじゃない？ ノルウェーの木だもんな[^ft-3]
+
+[^ft-1]: 歌詞は、冒頭でほのめかされているように、Lennon が当時の妻 Cynthia に気付かれないように、他の女性と関係を持っていたことを表している。
+[^ft-2]: Norwegian Wood (This Bird Has Flown) (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    主に Lennon が作曲し、McCartney が作詞に参加した。
+    [Bob Dylan](https://en.wikipedia.org/wiki/Bob_Dylan)の内省的な歌詞に影響を受けたこの曲は、
+    ソングライターとしての Beatles の成長のマイルストーンと考えられている。
+    この曲には Harrison が演奏するシタールのパートがあり、洋楽ロックのレコーディングにインドの弦楽器が初めて登場した。
+[^ft-3]: Paul McCartney は曲の最後の節についてコメントをしている。
+    「僕らの考えでは、あの男は何らかの復讐をしなければならなかった。
+    "暖を取るために火をつけた" という意味でもよかったし、"彼女の家の装飾は素晴らしかった" で終わっても良かった。
+    でもそうじゃなくて、復讐のためにその "クソみたいな場所" を燃やして、それをそのままにして楽器屋に行ったってことなんだ」
+    [Wikipedia](https://en.wikipedia.org/wiki/Norwegian_Wood_(This_Bird_Has_Flown))より

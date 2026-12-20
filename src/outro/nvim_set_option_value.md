@@ -33,9 +33,7 @@ You say why and I say I don't know
 
 ただ、"買わないと当たらない" ぞ🫶🏻 ナイスフォロー❗
 
-...よし。今日も絶好調🤣{{footnote:
-...な〜んて書いちゃったから 2024年の 9023.T の BB は見事な "落選" っぷりでした⭐
-}}
+...よし。今日も絶好調🤣[^ft-1]
 
 ~~~admonish info title=":h nvim_set_option_value()"
 ```txt
@@ -122,26 +120,7 @@ Nvim がホスト端末で truecolor がサポートされていることを検�
 ```admonish success title=""
 You say goodbye and I say hello
 
-(Hello, goodbye, hello, goodbye{{footnote:
-Hello, Goodbye (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-Lennon-McCartney とクレジットされているが、この曲は Paul McCartney の単独作詞によるものである。
-作曲は、McCartney と The Beatles のマネージャー Brian Epstein のアシスタントであった
-Alistair Taylor との間で行われた言葉の連想のやりとりによって生まれた。
-
-Taylor の回想によると、
-彼は London の St John's Wood にある McCartney の自宅を訪れ、The Beatles の曲作りの方法を尋ねた。
-すると McCartney は Taylor をダイニング・ルームに連れて行き、ふたりでハーモニウムの前に座った。
-McCartney は楽器を弾き始め、Taylor に、たまたま歌った言葉の反対を言うように頼んだ。
-白と黒、イエスとノー、ストップとゴー、ハローとグッドバイ -
-「この曲のことはまったく覚えていない。Paul が本当にその曲のメロディを作りながら進めていたのか、
-それともすでに彼の頭の中を流れていたのか、不思議だ」。
-
-1990年代に彼の公式伝記作者である Barry Miles に語ったところによると、
-McCartney は、この歌詞は彼の星座である双子座を反映して、二元性をテーマにしていると語っている。
-「相対する事柄について書いたもので、Gimignano の影響かな。曲にするのは簡単だった」
-「いつだって僕はポジティブな方面に立ってる。それは今でも変わらないよ」
-[Wikipedia](https://en.wikipedia.org/wiki/Hello,_Goodbye) より
-}}...)
+(Hello, goodbye, hello, goodbye[^ft-2]...)
 
 きみは「さよなら」 ぼくは「こんにちは」
 ```
@@ -388,3 +367,23 @@ Hela, heba helloa, woo!
 
 Hela, heba helloa, hela!
 ```
+
+[^ft-1]: ...な〜んて書いちゃったから 2024年の 9023.T の BB は見事な "落選" っぷりでした⭐
+[^ft-2]: Hello, Goodbye (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    Lennon-McCartney とクレジットされているが、この曲は Paul McCartney の単独作詞によるものである。
+    作曲は、McCartney と The Beatles のマネージャー Brian Epstein のアシスタントであった
+    Alistair Taylor との間で行われた言葉の連想のやりとりによって生まれた。
+    
+    Taylor の回想によると、
+    彼は London の St John's Wood にある McCartney の自宅を訪れ、The Beatles の曲作りの方法を尋ねた。
+    すると McCartney は Taylor をダイニング・ルームに連れて行き、ふたりでハーモニウムの前に座った。
+    McCartney は楽器を弾き始め、Taylor に、たまたま歌った言葉の反対を言うように頼んだ。
+    白と黒、イエスとノー、ストップとゴー、ハローとグッドバイ -
+    「この曲のことはまったく覚えていない。Paul が本当にその曲のメロディを作りながら進めていたのか、
+    それともすでに彼の頭の中を流れていたのか、不思議だ」。
+    
+    1990年代に彼の公式伝記作者である Barry Miles に語ったところによると、
+    McCartney は、この歌詞は彼の星座である双子座を反映して、二元性をテーマにしていると語っている。
+    「相対する事柄について書いたもので、Gimignano の影響かな。曲にするのは簡単だった」
+    「いつだって僕はポジティブな方面に立ってる。それは今でも変わらないよ」
+    [Wikipedia](https://en.wikipedia.org/wiki/Hello,_Goodbye) より

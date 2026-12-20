@@ -26,9 +26,7 @@ color_scheme = 'Catppuccin Mocha',
 ```admonish note
 ちなみに、このWebページのカラースキームも`Catppuccin`を使ってたりします。
 
-セルフサービスなので、左上のパレットアイコンからお好みで淹れて{{footnote:
-誤字じゃないです。[カプチーノ](https://ja.wikipedia.org/wiki/カプチーノ)なので❗
-}}みてください😄
+セルフサービスなので、左上のパレットアイコンからお好みで淹れて[^ft-1]みてください😄
 ```
 
 ## window_background_opacity
@@ -74,3 +72,5 @@ wezterm.lua に記述する場合、基本的には return {} の中に記述し
 
 次は、せっかく設定したカラースキームを見たいので、少し脇に逸れてプロンプトを変えてみましょう。
 ```
+
+[^ft-1]: 誤字じゃないです。[カプチーノ](https://ja.wikipedia.org/wiki/カプチーノ)なので❗

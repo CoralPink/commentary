@@ -38,14 +38,7 @@ nvim_set_var({name}, {value})       nvim_set_var()
 ...ただ、この後も出番はかなり限られてくると思われます。
 
 能力の高さゆえ、守備範囲が広大すぎて地球だけに居られない Captain Marvel
-{{footnote:
-Captain Marvel は Marvel Comics が発行するアメリカン・コミックに登場する複数のスーパーヒーローの名前である。
-これらのバージョンのほとんどは、マーベル・ユニバースとして知られるマーベルの主要な共有宇宙に存在する。
-現在のキャラクターは Carol Danvers である。
-体内に取り込んだ “ライトスピード・エンジン” のコアエネルギーによるスーパーパワーを得た直後、
-Kree の記憶改竄を受けて彼らに利用されるも、記憶を取り戻して反旗を翻し、銀河の各地で戦うヒーローとなる。
-[Wikipedia](https://en.wikipedia.org/wiki/Captain_Marvel_(Marvel_Comics))より
-}}みたいですね❗
+[^ft-1]みたいですね❗
 
 ~~~admonish tip
 これは10章に入れるかどうか悩んだところですが、
@@ -67,14 +60,7 @@ vim.api.nvim_set_var('loaded_python3_provider', 0)
 これ、本題と全然関係ないけど、へぇ〜😮ってなるやつ。
 
 John Lennon が "The Continuing Story Of Bungalow Bill - The Beatles (White Album)" の歌詞に入れてたり、
-Disney+ の "The Beatles: Get Back" の中で発言してたりする「Captain Marvel」って、Shazam{{footnote:
-Shazam や the Captain としても知られる Captain Marvel は、アメリカン・コミックに登場するスーパーヒーローで、
-当初は Fawcett Comics から出版され、現在は DC Comics から出版されている。
-Shazam は Billy Batson の分身であり、魔法の言葉 "SHAZAM!"
-(6人の "不滅の長老 "の頭文字 `S`olomon, `H`ercules, `A`tlas, `Z`eus, `A`chilles, `M`ercury) を口にすることで、
-超人的な力、スピード、飛行能力などを持つコスチュームを着た大人に変身する。
-[Wikipedia](https://en.wikipedia.org/wiki/Shazam_(DC_Comics))より
-}}のことらしいよ😉
+Disney+ の "The Beatles: Get Back" の中で発言してたりする「Captain Marvel」って、Shazam[^ft-2]のことらしいよ😉
 
 > ※ このサイトは Brie Larson のイメージだけで進んでます。
 ```
@@ -289,25 +275,38 @@ All around the world we’re marching
 ```admonish tip title=""
 M - I - C - K - E - Y
 
-M - O - U - S - E ❗{{footnote: Mickey Mouse March は、
-1955年10月から 1959年までアメリカ[ABC](https://en.wikipedia.org/wiki/American_Broadcasting_Company)
-により放送されたテレビ番組[The Mickey Mouse Club](https://en.wikipedia.org/wiki/The_Mickey_Mouse_Club)のオープニングテーマである。
-各エピソードのラストでは、テンポを落とした "it’s time to say goodbye (さよならの時間だよ)" というヴァースを伴って再演されていた。
-番組のオープニングでは、この曲の一部が[Jiminy Cricket](https://en.wikipedia.org/wiki/Jiminy_Cricket)によって歌われている。
-
-またエンディングでは、
-[Donald Duck](https://en.wikipedia.org/wiki/Donald_Duck)が Mickey Mouse Club と書かれたゴングを叩こうとするが、
-雷に打たれてしまったり、ゴングだと思ったものが実はパイだったり、
-あるいはトライアングルを叩いて終わるなど、コミカルなオチがつくのがお約束だった。
-
-この曲はその後、[Mickey Mouse](https://en.wikipedia.org/wiki/Mickey_Mouse)というキャラクター、
-そしてその[フランチャイズ](https://en.wikipedia.org/wiki/Mickey_Mouse_universe)全体を象徴するテーマソングとして定着していった。
-
-この曲は、The Mickey Mouse Club の司会者でもあった[Jimmie Dodd](https://en.wikipedia.org/wiki/Jimmie_Dodd)によって作詞・作曲され、
-1955年7月1日に[Hal Leonard Corporation](https://en.wikipedia.org/wiki/Hal_Leonard)から出版された。
-
-ギタリストであり音楽家でもあった Dodd は、[Walt Disney](https://en.wikipedia.org/wiki/Walt_Disney)にソングライターとして雇われ、
-番組の中で使われた他の多くの楽曲 ――例えば番組内で歌われた "theme day" なども手がけている。
-[Wikipedia](https://en.wikipedia.org/wiki/Mickey_Mouse_March)より
-}}
+M - O - U - S - E ❗[^ft-3]
 ```
+
+[^ft-1]: Captain Marvel は Marvel Comics が発行するアメリカン・コミックに登場する複数のスーパーヒーローの名前である。
+    これらのバージョンのほとんどは、マーベル・ユニバースとして知られるマーベルの主要な共有宇宙に存在する。
+    現在のキャラクターは Carol Danvers である。
+    体内に取り込んだ “ライトスピード・エンジン” のコアエネルギーによるスーパーパワーを得た直後、
+    Kree の記憶改竄を受けて彼らに利用されるも、記憶を取り戻して反旗を翻し、銀河の各地で戦うヒーローとなる。
+    [Wikipedia](https://en.wikipedia.org/wiki/Captain_Marvel_(Marvel_Comics))より
+[^ft-2]: Shazam や the Captain としても知られる Captain Marvel は、アメリカン・コミックに登場するスーパーヒーローで、
+    当初は Fawcett Comics から出版され、現在は DC Comics から出版されている。
+    Shazam は Billy Batson の分身であり、魔法の言葉 "SHAZAM!"
+    (6人の "不滅の長老 "の頭文字 `S`olomon, `H`ercules, `A`tlas, `Z`eus, `A`chilles, `M`ercury) を口にすることで、
+    超人的な力、スピード、飛行能力などを持つコスチュームを着た大人に変身する。
+    [Wikipedia](https://en.wikipedia.org/wiki/Shazam_(DC_Comics))より
+[^ft-3]: Mickey Mouse March は、
+    1955年10月から 1959年までアメリカ[ABC](https://en.wikipedia.org/wiki/American_Broadcasting_Company)
+    により放送されたテレビ番組[The Mickey Mouse Club](https://en.wikipedia.org/wiki/The_Mickey_Mouse_Club)のオープニングテーマである。
+    各エピソードのラストでは、テンポを落とした "it’s time to say goodbye (さよならの時間だよ)" というヴァースを伴って再演されていた。
+    番組のオープニングでは、この曲の一部が[Jiminy Cricket](https://en.wikipedia.org/wiki/Jiminy_Cricket)によって歌われている。
+    
+    またエンディングでは、
+    [Donald Duck](https://en.wikipedia.org/wiki/Donald_Duck)が Mickey Mouse Club と書かれたゴングを叩こうとするが、
+    雷に打たれてしまったり、ゴングだと思ったものが実はパイだったり、
+    あるいはトライアングルを叩いて終わるなど、コミカルなオチがつくのがお約束だった。
+    
+    この曲はその後、[Mickey Mouse](https://en.wikipedia.org/wiki/Mickey_Mouse)というキャラクター、
+    そしてその[フランチャイズ](https://en.wikipedia.org/wiki/Mickey_Mouse_universe)全体を象徴するテーマソングとして定着していった。
+    
+    この曲は、The Mickey Mouse Club の司会者でもあった[Jimmie Dodd](https://en.wikipedia.org/wiki/Jimmie_Dodd)によって作詞・作曲され、
+    1955年7月1日に[Hal Leonard Corporation](https://en.wikipedia.org/wiki/Hal_Leonard)から出版された。
+    
+    ギタリストであり音楽家でもあった Dodd は、[Walt Disney](https://en.wikipedia.org/wiki/Walt_Disney)にソングライターとして雇われ、
+    番組の中で使われた他の多くの楽曲 ――例えば番組内で歌われた "theme day" なども手がけている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Mickey_Mouse_March)より

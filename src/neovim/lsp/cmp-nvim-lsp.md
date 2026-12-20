@@ -9,16 +9,7 @@ nvim-cmp neovimの組み込み言語サーバークライアント用ソース�
 ```
 
 ```admonish success title=""
-Here comes the sun king{{footnote:
-Sun King (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-タイトルの "Sun King" とは、"Louis XIV (ルイ14世)" の別称である。
-曲名は当初 "Here Comes the Sun King" となっていたが、"Here Comes The Sun" と混同することから現在の曲名になった。
-楽曲について、Lennon は「あったのは曲半分だけで、ずっと仕上げられないままだった。
-あれは仕上げなくても、曲に片が付けられる手の一つだったというわけ。でもメドレーに入ると雰囲気を変えたくなってきて、
-"Here comes the sun king" の出番になった。かまわないだろう？
-彼がやってくると、誰もが幸せになって "cuando para mucho" だのなんだの (イタリア語やポルトガル語の単語を適当に並べたもの) が始まるんだ」と語っている。
-[Wikipedia](https://en.wikipedia.org/wiki/Sun_King_(song))より
-}}
+Here comes the sun king[^ft-1]
 
 太陽王がやってきた
 ```
@@ -195,3 +186,12 @@ Here comes the sun king
 
 太陽王がやってきた
 ```
+
+[^ft-1]: Sun King (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    タイトルの "Sun King" とは、"Louis XIV (ルイ14世)" の別称である。
+    曲名は当初 "Here Comes the Sun King" となっていたが、"Here Comes The Sun" と混同することから現在の曲名になった。
+    楽曲について、Lennon は「あったのは曲半分だけで、ずっと仕上げられないままだった。
+    あれは仕上げなくても、曲に片が付けられる手の一つだったというわけ。でもメドレーに入ると雰囲気を変えたくなってきて、
+    "Here comes the sun king" の出番になった。かまわないだろう？
+    彼がやってくると、誰もが幸せになって "cuando para mucho" だのなんだの (イタリア語やポルトガル語の単語を適当に並べたもの) が始まるんだ」と語っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Sun_King_(song))より

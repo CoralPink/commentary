@@ -63,16 +63,7 @@ Il rimpianto, il rimpianto, e il dolor!
 ...まあ、これまでのペースを鑑みるに、まだゴールまで数ヶ月かかりそうですけどね😅
 
 ```admonish success
-If you win or you lose, it’s a question of honour{{footnote:
-A Question of Honour (by [Sarah Brightman](https://en.wikipedia.org/wiki/Sarah_Brightman)):
-[Alfredo Catalani](https://en.wikipedia.org/wiki/Alfredo_Catalani)の
-オペラ "[La Wally](https://en.wikipedia.org/wiki/La_Wally)" 第1幕のアリア "Ebben? Ne andrò lontana" で始まる。
-雷鳴とともにヴァイオリンとシンセサイザーが交錯するトランス・ハウス調のアレンジへと変わり、
-マーチリズムのスネアドラムをバックにした男性コーラス、
-さらにディストーションのかかったギターも入り混じったロックによるサビのリフレインと進む。
-フィナーレは前半と同じアリアによって迎えられる。アリアはイタリア語で歌われている。
-[Wikipedia](https://en.wikipedia.org/wiki/A_Question_of_Honour_(song))より
-}}
+If you win or you lose, it’s a question of honour[^ft-1]
 
 貴方が勝つか負けるか、それは名誉が問われる瞬間
 ```
@@ -84,3 +75,12 @@ And the way that you choose, it’s a question of honour
 
 どんな道を選ぶか、それもまた名誉が試される
 ```
+
+[^ft-1]: A Question of Honour (by [Sarah Brightman](https://en.wikipedia.org/wiki/Sarah_Brightman)):
+    [Alfredo Catalani](https://en.wikipedia.org/wiki/Alfredo_Catalani)の
+    オペラ "[La Wally](https://en.wikipedia.org/wiki/La_Wally)" 第1幕のアリア "Ebben? Ne andrò lontana" で始まる。
+    雷鳴とともにヴァイオリンとシンセサイザーが交錯するトランス・ハウス調のアレンジへと変わり、
+    マーチリズムのスネアドラムをバックにした男性コーラス、
+    さらにディストーションのかかったギターも入り混じったロックによるサビのリフレインと進む。
+    フィナーレは前半と同じアリアによって迎えられる。アリアはイタリア語で歌われている。
+    [Wikipedia](https://en.wikipedia.org/wiki/A_Question_of_Honour_(song))より

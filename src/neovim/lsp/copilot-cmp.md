@@ -21,13 +21,7 @@ copilot のサジェストにカーソルを合わせるとその全内容が表
 
 ```admonish success title=""
 Boy, you’re gonna carry that weight
-{{footnote:
-Carry That Weight (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-Paul McCartney によって書かれ、Lennon-McCartney によってクレジットされたこの曲は、
-アルバムのクライマックスである Side-two メドレーの7曲目、最後尾に位置する曲である。
-The Beatles の曲では珍しく、4人全員がコーラスでユニゾン・ヴォーカルをとっている。
-この曲の前に "Golden Slumbers" があり、"The End" へと続いていく。
-}}
+[^ft-1]
 
 Carry that weight a long time
 
@@ -85,9 +79,7 @@ use {
 ~~~
 
 ```admonish success title=""
-I never give you my pillow{{footnote:
-中間のブリッジは、金管楽器、エレキギター、ヴォーカルで、"You Never Give Me Your Money" の冒頭を再現しているが、歌詞は異なっている。
-}}
+I never give you my pillow[^ft-2]
 
 I only send you my invitations
 
@@ -428,13 +420,19 @@ I break down
 Boy, you’re gonna carry that weight
 
 Carry that weight a long time
-{{footnote:
-McCartney は、「この曲は The Beatles の経営難と当時の Apple の雰囲気について歌っている」と述べた。
-Lennon は、「Paul が僕たち全員について歌っていた」と語っている。
-[Wikipedia](https://en.wikipedia.org/wiki/Carry_That_Weight)より
-}}
+[^ft-3]
 
 あーあ、 きみはその重荷を背負うんだ
 
 その重みを ずっと背負うことになるんだよ
 ```
+
+[^ft-1]: Carry That Weight (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    Paul McCartney によって書かれ、Lennon-McCartney によってクレジットされたこの曲は、
+    アルバムのクライマックスである Side-two メドレーの7曲目、最後尾に位置する曲である。
+    The Beatles の曲では珍しく、4人全員がコーラスでユニゾン・ヴォーカルをとっている。
+    この曲の前に "Golden Slumbers" があり、"The End" へと続いていく。
+[^ft-2]: 中間のブリッジは、金管楽器、エレキギター、ヴォーカルで、"You Never Give Me Your Money" の冒頭を再現しているが、歌詞は異なっている。
+[^ft-3]: McCartney は、「この曲は The Beatles の経営難と当時の Apple の雰囲気について歌っている」と述べた。
+    Lennon は、「Paul が僕たち全員について歌っていた」と語っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Carry_That_Weight)より

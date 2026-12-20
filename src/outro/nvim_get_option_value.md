@@ -181,17 +181,7 @@ end
 内容なんて、もうほぼ無いよう🤣
 
 ```admonish success title=""
-Baby, you're a rich man{{footnote:
-Baby, You're a Rich Man (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-Lennon の未完成曲 "One of the Beautiful People" に McCartney がコーラスを加えたのが始まりであり、
-後の1980年のインタビューで、Lennon は "2つの別々の曲を無理矢理 1つの曲にした" と語っている。
-1967年当時、イギリスのアンダーグラウンドの中心人物だった作家の Barry Miles によると、
-Lennon は California の[Hippie](https://en.wikipedia.org/wiki/Hippie)現象に関する新聞記事から、この曲のインスピレーションを得たという。
-詞は[With a Little Help from My Friends](https://en.wikipedia.org/wiki/With_a_Little_Help_from_My_Friends)と同様、"質問と答えのやりとり" の形式をとっている。
-
-Lennon はシンセサイザーの前身である[Clavioline](https://en.wikipedia.org/wiki/Clavioline)をオーボエのセッティングで演奏し、
-インドの[Shehnai](https://en.wikipedia.org/wiki/Shehnai)を思わせる音を作り出した。
-}}
+Baby, you're a rich man[^ft-1]
 
 Baby, you're a rich man
 
@@ -203,11 +193,7 @@ Baby, you're a rich man
 ![zeong](img/zeong.jxl)
 
 ```admonish success title=""
-Baby, you're a rich man too{{footnote:
-この曲の意味を Lennon は "誰もが金持ちだ。重要なのは不平を言う (押し付ける) のをやめること。君は金持ちで、僕らはみんな金持ちだ" と主張し、
-Harrison は "物質的な心配とは関係なく、すべての個人は自分自身の中で裕福であるというメッセージだ" と語っている。
-[Wikipedia](https://en.wikipedia.org/wiki/Baby,_You%27re_a_Rich_Man)より
-}}
+Baby, you're a rich man too[^ft-2]
 
 ベイビー! よお 君もリッチマンだ!!
 ```
@@ -267,19 +253,7 @@ Now that you've found another key
 ```admonish success
 What are you going to play?
 
-今度は何を奏でてくれるんだい？{{footnote:
-2025年2月、日米首脳会談において[Trump](https://en.wikipedia.org/wiki/Donald_Trump)大統領は
-(正確性は定かではないが)"They charge us, we charge them, it’s the same thing." と発言した。
-個人的にはポジティブなメッセージに見えるが、市場ではネガティブに受け取られている (ように見える)。
-
-![chatgpt-answer](img/chatgpt-answer.jxl)
-
-![sun-king3](img/sun-king3.jxl)
-
-13 が怖がられるのは、"世界の外" に一歩踏み出す力を持っているから。
-でもそれは同時に "次の秩序を開く鍵"でもある。...とも言われていたが、2026年の現状は訳が分からない❗
-「この年の会談は実に見事な猿芝居でしたね🐒」と、皮肉を言ったところで気は晴れない。
-}}
+今度は何を奏でてくれるんだい？[^ft-3]
 ```
 
 <div style="margin-top: 8em"></div>
@@ -355,19 +329,7 @@ I thought I heard them say
 
 <div style="color: #999999; text-align: center;">
 <div style="margin-top: 4em">
-Welcome to the Hotel California{{footnote: Hotel California (by [Eagles](https://en.wikipedia.org/wiki/Eagles_(band))):
-1977年2月22日、1976年にリリースされた[同名アルバム](https://en.wikipedia.org/wiki/Hotel_California_(album))の
-2枚目のシングルとして発表された。
-
-この曲は作曲[Don Felder](https://en.wikipedia.org/wiki/Don_Felder)、
-作詞[Glenn Frey](https://en.wikipedia.org/wiki/Glenn_Frey)/[Don Henley](https://en.wikipedia.org/wiki/Don_Henley)によって書かれ、
-リードヴォーカルは Henley が担当している。
-
-歌詞の意味については、リリース以来ファンや批評家の間で議論が続いているが、
-Eagles 自身は、この曲を "Los Angeles での華やかな生活に対する自分たちの解釈" と表現し、
-2013年のドキュメンタリー[History of the Eagles](https://en.wikipedia.org/wiki/History_of_the_Eagles)の中で
-Henley はこの曲について、"無垢から経験への旅...それだけのことだ" と語っている。
-}}
+Welcome to the Hotel California[^ft-4]
 </div>
 
 <div style="margin-top: 4em">
@@ -443,35 +405,16 @@ He said,
 
 <div style="text-align: center">
 <div style="margin-top: 4em">
-"We haven't had that spirit{{footnote:
-Don Henley は 2007年の Jon Soeder とのインタビューでの
-"(歌詞にある)[ワイン](https://en.wikipedia.org/wiki/Wine)は
-スピリット([蒸留酒](https://ja.wikipedia.org/wiki/蒸留酒))ではないのでは?" との指摘に対し、
-自分はワインと蒸留酒の製法と分類の仕方を正しく知ってる程度には十分酒をたしなんでいると皮肉を言うとともに
-"貴方が最初でも無いが、完全に歌詞の解釈を間違って比喩を見落としている。...歌詞のその部分は酒とは全く関係ない。
-社会政治的なメッセージである。"と述べている。
-}} here since nineteen sixty nine."
+"We haven't had that spirit[^ft-5] here since nineteen sixty nine."
 
 "1969年以来 我々にはもう あのスピリットは無いのです."
 
-{{footnote:
-[Ticket to Ride](../neovim/options/inccommand.html?mark=1969#ft-1)
-}}
-{{footnote:
-[rooftop concert](../neovim/plugin/lualine.html?mark=1969#ft-2)
-}}
-{{footnote:
-[My Way](../neovim/lsp/nvim-lspconfig.html?mark=1969#ft-2)
-}}
-{{footnote:
-[Abbey Road](../neovim/lsp/nvim-cmp.html?mark=1969#ft-1)
-}}
-{{footnote:
-[WAR IS OVER!](mason-null-ls.html?mark=1969#ft-2)
-}}
-{{footnote:
-[Give Peace a Chance](linter.html?mark=1969#ft-5)
-}}
+[^ft-6]
+[^ft-7]
+[^ft-8]
+[^ft-9]
+[^ft-10]
+[^ft-11]
 </div>
 <div style="margin-top: 4em"></div>
 </div>
@@ -615,16 +558,7 @@ said the night man
 <div style="margin-top: 4em">
 You can check out any time you like
 
-But you can never leave!"{{footnote:
-曲の終盤には、Felder と[Joe Walsh](https://en.wikipedia.org/wiki/Joe_Walsh)による 2分12秒にわたるエレキギターのソロが披露され、
-二人は交互にリードを弾き、フェードアウトに向けてハーモニーを奏でながら[アルペジオ](https://en.wikipedia.org/wiki/Arpeggio)を共に演奏する。
-
-この曲はバンドの最も有名な楽曲の一つであり、
-1978年には[Grammy Award for Record of the Year](https://en.wikipedia.org/wiki/Grammy_Award_for_Record_of_the_Year)を受賞し、
-1998年にはその長いギター・コーダが[Guitarist](https://en.wikipedia.org/wiki/Guitarist_(magazine))誌の読者投票で
-"史上最高のギター・ソロ" に選ばれた。
-[Wikipedia](https://en.wikipedia.org/wiki/Hotel_California)より
-}}
+But you can never leave!"[^ft-12]
 
 チェックアウトはいつでも好きにしていい
 
@@ -654,3 +588,59 @@ Something just entered the upper atmosphere
 ```
 
 <div style="margin-top: 4em"></div>
+
+[^ft-1]: Baby, You're a Rich Man (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    Lennon の未完成曲 "One of the Beautiful People" に McCartney がコーラスを加えたのが始まりであり、
+    後の1980年のインタビューで、Lennon は "2つの別々の曲を無理矢理 1つの曲にした" と語っている。
+    1967年当時、イギリスのアンダーグラウンドの中心人物だった作家の Barry Miles によると、
+    Lennon は California の[Hippie](https://en.wikipedia.org/wiki/Hippie)現象に関する新聞記事から、この曲のインスピレーションを得たという。
+    詞は[With a Little Help from My Friends](https://en.wikipedia.org/wiki/With_a_Little_Help_from_My_Friends)と同様、"質問と答えのやりとり" の形式をとっている。
+    
+    Lennon はシンセサイザーの前身である[Clavioline](https://en.wikipedia.org/wiki/Clavioline)をオーボエのセッティングで演奏し、
+    インドの[Shehnai](https://en.wikipedia.org/wiki/Shehnai)を思わせる音を作り出した。
+[^ft-2]: この曲の意味を Lennon は "誰もが金持ちだ。重要なのは不平を言う (押し付ける) のをやめること。君は金持ちで、僕らはみんな金持ちだ" と主張し、
+    Harrison は "物質的な心配とは関係なく、すべての個人は自分自身の中で裕福であるというメッセージだ" と語っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Baby,_You%27re_a_Rich_Man)より
+[^ft-3]: 2025年2月、日米首脳会談において[Trump](https://en.wikipedia.org/wiki/Donald_Trump)大統領は
+    (正確性は定かではないが)"They charge us, we charge them, it’s the same thing." と発言した。
+    個人的にはポジティブなメッセージに見えるが、市場ではネガティブに受け取られている (ように見える)。
+    
+    ![chatgpt-answer](img/chatgpt-answer.jxl)
+    
+    ![sun-king3](img/sun-king3.jxl)
+    
+    13 が怖がられるのは、"世界の外" に一歩踏み出す力を持っているから。
+    でもそれは同時に "次の秩序を開く鍵"でもある。...とも言われていたが、2026年の現状は訳が分からない❗
+    「この年の会談は実に見事な猿芝居でしたね🐒」と、皮肉を言ったところで気は晴れない。
+[^ft-4]: Hotel California (by [Eagles](https://en.wikipedia.org/wiki/Eagles_(band))):
+    1977年2月22日、1976年にリリースされた[同名アルバム](https://en.wikipedia.org/wiki/Hotel_California_(album))の
+    2枚目のシングルとして発表された。
+    
+    この曲は作曲[Don Felder](https://en.wikipedia.org/wiki/Don_Felder)、
+    作詞[Glenn Frey](https://en.wikipedia.org/wiki/Glenn_Frey)/[Don Henley](https://en.wikipedia.org/wiki/Don_Henley)によって書かれ、
+    リードヴォーカルは Henley が担当している。
+    
+    歌詞の意味については、リリース以来ファンや批評家の間で議論が続いているが、
+    Eagles 自身は、この曲を "Los Angeles での華やかな生活に対する自分たちの解釈" と表現し、
+    2013年のドキュメンタリー[History of the Eagles](https://en.wikipedia.org/wiki/History_of_the_Eagles)の中で
+    Henley はこの曲について、"無垢から経験への旅...それだけのことだ" と語っている。
+[^ft-5]: Don Henley は 2007年の Jon Soeder とのインタビューでの
+    "(歌詞にある)[ワイン](https://en.wikipedia.org/wiki/Wine)は
+    スピリット([蒸留酒](https://ja.wikipedia.org/wiki/蒸留酒))ではないのでは?" との指摘に対し、
+    自分はワインと蒸留酒の製法と分類の仕方を正しく知ってる程度には十分酒をたしなんでいると皮肉を言うとともに
+    "貴方が最初でも無いが、完全に歌詞の解釈を間違って比喩を見落としている。...歌詞のその部分は酒とは全く関係ない。
+    社会政治的なメッセージである。"と述べている。
+[^ft-6]: [Ticket to Ride](../neovim/options/inccommand.html?mark=1969#ft-1)
+[^ft-7]: [rooftop concert](../neovim/plugin/lualine.html?mark=1969#ft-2)
+[^ft-8]: [My Way](../neovim/lsp/nvim-lspconfig.html?mark=1969#ft-2)
+[^ft-9]: [Abbey Road](../neovim/lsp/nvim-cmp.html?mark=1969#ft-1)
+[^ft-10]: [WAR IS OVER!](mason-null-ls.html?mark=1969#ft-2)
+[^ft-11]: [Give Peace a Chance](linter.html?mark=1969#ft-5)
+[^ft-12]: 曲の終盤には、Felder と[Joe Walsh](https://en.wikipedia.org/wiki/Joe_Walsh)による 2分12秒にわたるエレキギターのソロが披露され、
+    二人は交互にリードを弾き、フェードアウトに向けてハーモニーを奏でながら[アルペジオ](https://en.wikipedia.org/wiki/Arpeggio)を共に演奏する。
+    
+    この曲はバンドの最も有名な楽曲の一つであり、
+    1978年には[Grammy Award for Record of the Year](https://en.wikipedia.org/wiki/Grammy_Award_for_Record_of_the_Year)を受賞し、
+    1998年にはその長いギター・コーダが[Guitarist](https://en.wikipedia.org/wiki/Guitarist_(magazine))誌の読者投票で
+    "史上最高のギター・ソロ" に選ばれた。
+    [Wikipedia](https://en.wikipedia.org/wiki/Hotel_California)より

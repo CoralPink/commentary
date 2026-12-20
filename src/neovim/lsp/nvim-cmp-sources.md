@@ -15,12 +15,7 @@ Are you going to be in my dreams
 ```
 
 ```admonish success title=""
-Tonight? {{footnote:
-Ringo は「ソロを面白いと思ったことは一度もない」と語るなど、ドラムソロを嫌っていて拒否したが、
-「Martin に説得された。僕が叩いている間、彼がずっと数を数えていた。時間を稼がなくちゃならなかったんだ。
-なのに長さが 13 小節だったから、僕は妙なタイミングで切り上げることになった。
-とにかく僕はソロを叩いたし、これはあくまで特例だ。やり終えた今は満足してるけどね」と語っている。
-}}
+Tonight? [^ft-1]
 
 今夜？
 ```
@@ -30,17 +25,7 @@ Ringo は「ソロを面白いと思ったことは一度もない」と語る�
 駆け抜けろ❗一気に😆
 
 ```admonish success title=""
-Love you, love you {{footnote:
-
-Paul、George、John は3つの2小節のギター・ソロを持ち回りで演奏している。
-このセクションの上にギター・インストゥルメンタルを置くというアイデアは George のもので、
-John は3人がそれぞれセクションを演奏することを提案した。
-
-The Beatles のレコーディング・エンジニア、Geoff Emerick は後にこう回想している:
-「John、Paul、George の3人は、まるでタイムスリップして少年に戻ったかのように純粋に楽しんで一緒に演奏していた。
-何よりも、ギターを構え、険しい目つきで決意を固め、互いを打ち負かそうとする姿はガンマンたちを思わせた。
-しかし、敵意や緊張感はまったくなく、ただ楽しんでいるのが伝わってきた」。
-}}
+Love you, love you [^ft-2]
 
 Love you, love you...
 ```
@@ -311,11 +296,7 @@ cmp.setup {
 ## The End
 
 ```admonish success title=""
-And in the end{{footnote: The End (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-Paul McCartney が作曲し、Lennon-McCartney とクレジットされている。
-4人のビートルズによってレコーディングされた最後の曲であり、アルバムの Side-two の大部分を占めるメドレーの最後の曲である。
-Ringo Starr が録音した数少ないドラム・ソロをフィーチャーしている。
-}}
+And in the end[^ft-3]
 
 結局のところ
 ```
@@ -323,11 +304,7 @@ Ringo Starr が録音した数少ないドラム・ソロをフィーチャー�
 ```admonish success
 The love you take
 
-Is equal to the love you make {{footnote:
-McCartney は、「メドレーをちょっと意味のある連句で締めたかったから、Shakespeare を追求して書いた」とコメントしている。
-「見ろ、Paul だって書こうと思えばこういう哲学的な歌詞が書けるんだ」と Lennon は皮肉混じりに称賛した。
-[Wikipedia](https://en.wikipedia.org/wiki/The_End_(Beatles_song))より
-}}
+Is equal to the love you make [^ft-4]
 
 きみが得る愛と
 
@@ -360,12 +337,7 @@ McCartney は、「メドレーをちょっと意味のある連句で締めた�
 続くったら続く... 🐅 🦍 🐘 🦒
 
 ```admonish quote title=""
-Her Majesty{{footnote:
-歌詞を少しだけ改変してますが、これはもちろん Her Majesty です😅
-Her Majesty (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)): The End の14秒後に収録されているが、
-オリジナルのスリーブには記載されていなかったため、シークレットトラックの最初の例だとも考えられている。
-[Wikipedia](https://en.wikipedia.org/wiki/Her_Majesty_(song))より
-}}
+Her Majesty[^ft-5]
 was a pretty nice girl
 
 But she doesn't have was a lot to say
@@ -374,3 +346,27 @@ But she doesn't have was a lot to say
 
 多くは語らなかったけどね
 ```
+
+[^ft-1]: Ringo は「ソロを面白いと思ったことは一度もない」と語るなど、ドラムソロを嫌っていて拒否したが、
+    「Martin に説得された。僕が叩いている間、彼がずっと数を数えていた。時間を稼がなくちゃならなかったんだ。
+    なのに長さが 13 小節だったから、僕は妙なタイミングで切り上げることになった。
+    とにかく僕はソロを叩いたし、これはあくまで特例だ。やり終えた今は満足してるけどね」と語っている。
+[^ft-2]: Paul、George、John は3つの2小節のギター・ソロを持ち回りで演奏している。
+    このセクションの上にギター・インストゥルメンタルを置くというアイデアは George のもので、
+    John は3人がそれぞれセクションを演奏することを提案した。
+    
+    The Beatles のレコーディング・エンジニア、Geoff Emerick は後にこう回想している:
+    「John、Paul、George の3人は、まるでタイムスリップして少年に戻ったかのように純粋に楽しんで一緒に演奏していた。
+    何よりも、ギターを構え、険しい目つきで決意を固め、互いを打ち負かそうとする姿はガンマンたちを思わせた。
+    しかし、敵意や緊張感はまったくなく、ただ楽しんでいるのが伝わってきた」。
+[^ft-3]: The End (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    Paul McCartney が作曲し、Lennon-McCartney とクレジットされている。
+    4人のビートルズによってレコーディングされた最後の曲であり、アルバムの Side-two の大部分を占めるメドレーの最後の曲である。
+    Ringo Starr が録音した数少ないドラム・ソロをフィーチャーしている。
+[^ft-4]: McCartney は、「メドレーをちょっと意味のある連句で締めたかったから、Shakespeare を追求して書いた」とコメントしている。
+    「見ろ、Paul だって書こうと思えばこういう哲学的な歌詞が書けるんだ」と Lennon は皮肉混じりに称賛した。
+    [Wikipedia](https://en.wikipedia.org/wiki/The_End_(Beatles_song))より
+[^ft-5]: 歌詞を少しだけ改変してますが、これはもちろん Her Majesty です😅
+    Her Majesty (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)): The End の14秒後に収録されているが、
+    オリジナルのスリーブには記載されていなかったため、シークレットトラックの最初の例だとも考えられている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Her_Majesty_(song))より

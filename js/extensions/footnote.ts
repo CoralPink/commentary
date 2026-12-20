@@ -2,7 +2,7 @@ import { ROOT_PATH } from '../constants.ts';
 import type { Disposer } from './types.ts';
 
 import { loadStyleSheet } from '../utils/css-loader.ts';
-import { setHTML } from '../utils/html-sanitizer.ts';
+import { fillFootnotePopup } from './footnote-content.ts';
 
 const FILE_STYLE_FOOTNOTE = 'css/footnote.css';
 
@@ -16,16 +16,6 @@ const getFootnoteId = (button: HTMLButtonElement): string | null => {
   }
 
   return href.slice(1);
-};
-
-const insertFootnote = (pop: HTMLElement): void => {
-  const link = pop.querySelector<HTMLAnchorElement>('a[href^="#to-ft-"]');
-
-  if (link === null) {
-    return;
-  }
-
-  link.hash = link.hash.replace(/^#to-ft-/, '#ft-');
 };
 
 const createPopoverElement = (id: string): HTMLElement => {
@@ -42,8 +32,7 @@ const createPopoverElement = (id: string): HTMLElement => {
     throw new Error(`footnote for ${id} does not exist.`);
   }
 
-  setHTML(el, footnote.innerHTML);
-  insertFootnote(el);
+  fillFootnotePopup(el, footnote, () => el.hidePopover());
 
   return el;
 };

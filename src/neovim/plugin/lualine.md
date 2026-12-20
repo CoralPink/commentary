@@ -195,18 +195,10 @@ ensure_dependencies = true, -- Should packer install plugin dependencies?
 
 このページだって、半分くらいは`lualine`以外への言及になっちゃってますよね。
 
-「やることが多すぎる。それは間違いない。」{{footnote:
-たまたま Elon Musk も同じようなこと言ってた。
-}}
+「やることが多すぎる。それは間違いない。」[^ft-1]
 
 ```admonish warning title=""
-Everybody had a hard year{{footnote:
-I've Got a Feeling (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-それぞれ別に制作されていた
-McCartney の "I've Got a Feeling" と Lennon の "Everybody Had a Hard Year" の2曲を組み合わせて完成した楽曲であり、
-1969年1月30日、[rooftop concert](https://en.wikipedia.org/wiki/The_Beatles%27_rooftop_concert) で収録された。
-[Wikipedia](https://en.wikipedia.org/wiki/I%27ve_Got_a_Feeling)より
-}}
+Everybody had a hard year[^ft-2]
 
 みんな大変な年だった
 ```
@@ -216,9 +208,7 @@ McCartney の "I've Got a Feeling" と Lennon の "Everybody Had a Hard Year" �
 <div style="margin-top: 4em"></div>
 
 ```admonish quote title=""
-CoralPink{{footnote:
-このサイトを書いてる ふしぎないきもの。(はじめまして☺️ )
-}} のてには
+CoralPink[^ft-3] のてには
 
 たたかえる　ちからが　ない❗
 ```
@@ -230,25 +220,13 @@ CoralPink{{footnote:
 <div style="color: #999999; font-size: 80%; text-align: center;">
 
 <div style="margin-top: 8em">
-Scandal{{footnote:
-Scandal (by [Queen](https://en.wikipedia.org/wiki/Queen_(band))):
-1989年のアルバム[The Miracle](https://en.wikipedia.org/wiki/The_Miracle_(album))から4枚目のシングルとしてリリースされ、イギリスのシングルチャートでは最高25位を記録した。
-アメリカでもシングルとして発売されたが、チャート入りは果たさなかった。
-
-"Scandal" は[Brian May](https://en.wikipedia.org/wiki/Brian_May)が作曲した楽曲だが、アルバム収録曲のクレジット方針により Queen 名義となっている。
-この曲は 1980年代後半に May と[Freddie Mercury](https://en.wikipedia.org/wiki/Freddie_Mercury)がマスメディアから受けた、望まない過剰な注目について歌っている。
-そこには、May の最初の妻 Chrissie Mullen との離婚、女優[Anita Dobson](https://en.wikipedia.org/wiki/Anita_Dobson)との交際、
-そして Mercury の健康状態をめぐって高まっていたマスメディアの憶測など
-(体重の減少や、やつれたような外見の変化は、彼が深刻な病気を患っているのではないかという憶測を煽る一因となった。) が含まれていた。
-}}
+Scandal[^ft-4]
 </div>
 
 <div style="margin-top: 4em">
 Now you've left me
 
-All the world's gonna know{{footnote:
-Mercury は 1987年4月に[AIDS](https://en.wikipedia.org/wiki/HIV/AIDS)と診断されていたが、自身の病状を公表したのは 1991年11月に亡くなる前日だった。
-}}
+All the world's gonna know[^ft-5]
 
 君は 僕を置いて行った
 
@@ -363,9 +341,7 @@ we say,
 <div style="font-size: 90%; text-align: center;">
 “You cheapskates!”
 
-"さもしい{{footnote:
-さもしい: 品性がない / 卑しい / 欲深い / 目先の利益に執着する、など。
-}}
+"さもしい[^ft-6]
 奴らめ！"
 </div>
 
@@ -440,18 +416,7 @@ for God sakes
 
 <div style="color: #999999; font-size: 80%; text-align: center;">
 <div style="margin-top: 4em">
-Over and over and over and over again, yeah{{footnote:
-発売当時、ヨーロッパ全域で発行されていた音楽誌[Music & Media](https://en.wikipedia.org/wiki/Music_&_Media)は、
-Scandal を "キャッチーなビートとドラマチックな盛り上がりを持つミディアムテンポの楽曲" と評した。
-
-[Music Week](https://en.wikipedia.org/wiki/Music_Week)の Selina Webb は、"ここに驚きはない" としながらも、
-Mercury の "turbo-whine" は絶好調であり、バンドの演奏も "オーケストラのような迫力を少しも失っていない" と評した。
-
-[Smash Hits](https://en.wikipedia.org/wiki/Smash_Hits)の William Shaw は、この曲を"素晴らしい作品"と評し、
-"ドンドンと響くシンセ" と "Brian May らしい軽快なギターフレーズ" が特徴の "素晴らしい曲" と称賛した。
-一方で彼は、歌詞については、マスメディアが下世話なネタを求めるあまり嘘をでっち上げる傾向を "正当に痛烈に批判している" と認めつつも、
-テーマがあまりにも "ごもっとも" であるために、優れた Queen のシングルを傑作たらしめる、あの "いつもの過剰さ" が欠けている、と付け加えた。
-}}
+Over and over and over and over again, yeah[^ft-7]
 
 何時も！ 何時も！ 何時も何時も！
 </div>
@@ -493,18 +458,7 @@ The truth from the lies
 <div style="margin-top: 4em">
 And in the end, the story
 
-Deeper must hide{{footnote:
-[Number One](https://en.wikipedia.org/wiki/Number_One_(magazine))誌で
-ゲストレビュアーを務めた[Double Trouble](https://en.wikipedia.org/wiki/Double_Trouble_(dance_music_producers))の
-[Rebel MC](https://en.wikipedia.org/wiki/Rebel_MC)と Michael Menson は、この曲をシングル向きというより "アルバム曲" だと感じ、
-おそらくシングルとして出すためにアルバムから "急いで引っ張り出された" 曲なのではないかと評した。
-彼らはチャートでの成績についても、"[Titanic](https://en.wikipedia.org/wiki/Titanic)のように浮上したかと思えば、そのまま沈んでいくだろう" と結論づけた。
-
-[Kerrang!](https://en.wikipedia.org/wiki/Kerrang!)の Phil Wilding はさらに辛辣で、この曲を "前代未聞のクソ曲で、これ以上語る価値すらない" と評した。
-[Record Mirror](https://en.wikipedia.org/wiki/Record_Mirror) の Muff Fitzgerald も否定的で、"酷い" と評した。
-
-[Wikipedia](https://en.wikipedia.org/wiki/Scandal_(song))より
-}}
+Deeper must hide[^ft-8]
 
 そんな状況では、
 
@@ -512,18 +466,7 @@ Deeper must hide{{footnote:
 </div>
 
 <div style="margin-top: 4em">
-Deeper and deeper and deeper inside!{{footnote:
-Queen -- まったく、なんともセンセーショナルな連中だ --
-[Pinewood Studios](https://en.wikipedia.org/wiki/Pinewood_Studios) で
-Scandal の[Official Video](https://www.youtube.com/watch?v=VMO3YNoNyTY)を撮影した後、
-[Batman](https://en.wikipedia.org/wiki/Batman_(1989_film))のセットを見に行くことにした。
-ところが Freddie とその一味、そこが[Penguin](https://en.wikipedia.org/wiki/Penguin_(character))の手下どもに厳重警備されているとは知らなかった。
-案の定、唸り声を上げる[Rottweiler](https://en.wikipedia.org/wiki/Rottweiler)に追いかけられ、革パンの尻までクンクン嗅がれる羽目に。
-[Record Mirror(1989-10-28)](https://worldradiohistory.com/UK/Record-Mirror/80s/89/Record-Mirror-1989-10-28-OCR.pdf) より。
-
-Scandal の撮影は 1989年の9月27日に行われ、Penguin は (実写映画としては) 次回作[Batman Returns](https://en.wikipedia.org/wiki/Batman_Returns) に登場する。
-2026年にこんなことをクンクン嗅ぎ回って喜んでいるサイト -- まったく、なんとも下世話な連中だ --
-}}
+Deeper and deeper and deeper inside![^ft-9]
 
 深い、深い、深い暗闇へ！
 </div>
@@ -559,12 +502,7 @@ Everybody had a wet dream
 ...It's nvim Trainer. Can you hear me...?
 
 ...nvimトレーナー
-{{footnote:
-このサイトの
-[10章](../options/options.html)・
-[11章](../au/automatic-commands.html)の主人公。(はじめてしゃべった😮)
-みらいのチャンピオン。
-}}
+[^ft-10]
 だ。聞こえるか...?
 ```
 
@@ -631,3 +569,56 @@ Everybody saw the sunshine
   nvimトレーナーは帰ってきた!!
 </div>
 ```
+
+[^ft-1]: たまたま Elon Musk も同じようなこと言ってた。
+[^ft-2]: I've Got a Feeling (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    それぞれ別に制作されていた
+    McCartney の "I've Got a Feeling" と Lennon の "Everybody Had a Hard Year" の2曲を組み合わせて完成した楽曲であり、
+    1969年1月30日、[rooftop concert](https://en.wikipedia.org/wiki/The_Beatles%27_rooftop_concert) で収録された。
+    [Wikipedia](https://en.wikipedia.org/wiki/I%27ve_Got_a_Feeling)より
+[^ft-3]: このサイトを書いてる ふしぎないきもの。(はじめまして☺️ )
+[^ft-4]: Scandal (by [Queen](https://en.wikipedia.org/wiki/Queen_(band))):
+    1989年のアルバム[The Miracle](https://en.wikipedia.org/wiki/The_Miracle_(album))から4枚目のシングルとしてリリースされ、イギリスのシングルチャートでは最高25位を記録した。
+    アメリカでもシングルとして発売されたが、チャート入りは果たさなかった。
+    
+    "Scandal" は[Brian May](https://en.wikipedia.org/wiki/Brian_May)が作曲した楽曲だが、アルバム収録曲のクレジット方針により Queen 名義となっている。
+    この曲は 1980年代後半に May と[Freddie Mercury](https://en.wikipedia.org/wiki/Freddie_Mercury)がマスメディアから受けた、望まない過剰な注目について歌っている。
+    そこには、May の最初の妻 Chrissie Mullen との離婚、女優[Anita Dobson](https://en.wikipedia.org/wiki/Anita_Dobson)との交際、
+    そして Mercury の健康状態をめぐって高まっていたマスメディアの憶測など
+    (体重の減少や、やつれたような外見の変化は、彼が深刻な病気を患っているのではないかという憶測を煽る一因となった。) が含まれていた。
+[^ft-5]: Mercury は 1987年4月に[AIDS](https://en.wikipedia.org/wiki/HIV/AIDS)と診断されていたが、自身の病状を公表したのは 1991年11月に亡くなる前日だった。
+[^ft-6]: さもしい: 品性がない / 卑しい / 欲深い / 目先の利益に執着する、など。
+[^ft-7]: 発売当時、ヨーロッパ全域で発行されていた音楽誌[Music & Media](https://en.wikipedia.org/wiki/Music_&_Media)は、
+    Scandal を "キャッチーなビートとドラマチックな盛り上がりを持つミディアムテンポの楽曲" と評した。
+    
+    [Music Week](https://en.wikipedia.org/wiki/Music_Week)の Selina Webb は、"ここに驚きはない" としながらも、
+    Mercury の "turbo-whine" は絶好調であり、バンドの演奏も "オーケストラのような迫力を少しも失っていない" と評した。
+    
+    [Smash Hits](https://en.wikipedia.org/wiki/Smash_Hits)の William Shaw は、この曲を"素晴らしい作品"と評し、
+    "ドンドンと響くシンセ" と "Brian May らしい軽快なギターフレーズ" が特徴の "素晴らしい曲" と称賛した。
+    一方で彼は、歌詞については、マスメディアが下世話なネタを求めるあまり嘘をでっち上げる傾向を "正当に痛烈に批判している" と認めつつも、
+    テーマがあまりにも "ごもっとも" であるために、優れた Queen のシングルを傑作たらしめる、あの "いつもの過剰さ" が欠けている、と付け加えた。
+[^ft-8]: [Number One](https://en.wikipedia.org/wiki/Number_One_(magazine))誌で
+    ゲストレビュアーを務めた[Double Trouble](https://en.wikipedia.org/wiki/Double_Trouble_(dance_music_producers))の
+    [Rebel MC](https://en.wikipedia.org/wiki/Rebel_MC)と Michael Menson は、この曲をシングル向きというより "アルバム曲" だと感じ、
+    おそらくシングルとして出すためにアルバムから "急いで引っ張り出された" 曲なのではないかと評した。
+    彼らはチャートでの成績についても、"[Titanic](https://en.wikipedia.org/wiki/Titanic)のように浮上したかと思えば、そのまま沈んでいくだろう" と結論づけた。
+    
+    [Kerrang!](https://en.wikipedia.org/wiki/Kerrang!)の Phil Wilding はさらに辛辣で、この曲を "前代未聞のクソ曲で、これ以上語る価値すらない" と評した。
+    [Record Mirror](https://en.wikipedia.org/wiki/Record_Mirror) の Muff Fitzgerald も否定的で、"酷い" と評した。
+    
+    [Wikipedia](https://en.wikipedia.org/wiki/Scandal_(song))より
+[^ft-9]: Queen -- まったく、なんともセンセーショナルな連中だ --
+    [Pinewood Studios](https://en.wikipedia.org/wiki/Pinewood_Studios) で
+    Scandal の[Official Video](https://www.youtube.com/watch?v=VMO3YNoNyTY)を撮影した後、
+    [Batman](https://en.wikipedia.org/wiki/Batman_(1989_film))のセットを見に行くことにした。
+    ところが Freddie とその一味、そこが[Penguin](https://en.wikipedia.org/wiki/Penguin_(character))の手下どもに厳重警備されているとは知らなかった。
+    案の定、唸り声を上げる[Rottweiler](https://en.wikipedia.org/wiki/Rottweiler)に追いかけられ、革パンの尻までクンクン嗅がれる羽目に。
+    [Record Mirror(1989-10-28)](https://worldradiohistory.com/UK/Record-Mirror/80s/89/Record-Mirror-1989-10-28-OCR.pdf) より。
+    
+    Scandal の撮影は 1989年の9月27日に行われ、Penguin は (実写映画としては) 次回作[Batman Returns](https://en.wikipedia.org/wiki/Batman_Returns) に登場する。
+    2026年にこんなことをクンクン嗅ぎ回って喜んでいるサイト -- まったく、なんとも下世話な連中だ --
+[^ft-10]: このサイトの
+    [10章](../options/options.html)・
+    [11章](../au/automatic-commands.html)の主人公。(はじめてしゃべった😮)
+    みらいのチャンピオン。

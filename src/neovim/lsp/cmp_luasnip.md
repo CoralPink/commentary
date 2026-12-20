@@ -11,15 +11,7 @@ nvim-cmp の luasnip 補完ソース。
 今回はスニペットを実際に動かすところまで行きます😆
 
 ```admonish success title=""
-Well, you should see Polythene Pam {{footnote:
-Polythene Pam (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-タイトルの "polythene" は、ポリエチレンの (主にイギリスでの) 別称。
-
-1980年、Lennon は Polythene Pam についてこう語っている:「ジャージーのとある女性と、イギリスの
-"[Allen Ginsberg](https://en.wikipedia.org/wiki/Allen_Ginsberg)に対する答えのような男" とのちょっとした出来事を思い出していたんだ。
-ツアー中に彼に会って、彼のアパートに連れて行かれたんだけど、僕は女連れで、向こうにも僕に会わせたいという女がいた。
-彼は彼女が "polythene の服を着ている" と言った。」
-}}
+Well, you should see Polythene Pam [^ft-1]
 
 She's so good-looking but she looks like a man
 
@@ -85,13 +77,7 @@ Get a dose of her in jackboots and kilt
 
 She's killer-diller when she's dressed to the hilt
 
-軍用ブーツとキルトを着けた彼女を見てみなよ{{footnote:
-「これは僕の模造だ。彼女はジャックブーツもキルトも履いていなかった。
-ポリ袋の中の変態的なセックス。とにかく曲のネタが欲しかったんだ。」
-
-彼はまた、この曲のインスピレーションを
-"ジャックブーツとキルトを身にまとった神話的な[Liverpool](https://en.wikipedia.org/wiki/Liverpool) の清掃員" と表現した。
-}}
+軍用ブーツとキルトを着けた彼女を見てみなよ[^ft-2]
 
 思いっきり着飾った彼女は とびっきり素晴らしい
 ```
@@ -239,16 +225,7 @@ Yes, you could say she was attactively built
 
 彼女は "The News of the World" に載るような子だよ
 
-そうさ、彼女は魅力的だと言っていい{{footnote:
-この曲は、非常に強い Liverpool 訛りの[Scouse](https://en.wikipedia.org/wiki/Scouse)で歌われている。
-
-Harrison は、テレビシリーズ "The Beatles Anthology" のインタビューで、
-「僕がこの曲を気に入ったのは、すごく Liverpool っぽかったからだ。
-コミカルでありながら、シリアスなところもある曲を書く人間はいなかった。
-この曲はとても上出来なロックンロール・ナンバーだったけど、明らかにジョークなのに、誰も笑わず、
-誰もピンときていないと、もどかしくなってくることもある」と語っている。
-[Wikipedia](https://en.wikipedia.org/wiki/Polythene_Pam)より
-}}
+そうさ、彼女は魅力的だと言っていい[^ft-3]
 ```
 
 わたし自身はと言えば、自分のスニペットはほぼ育ててないんですよねー😅
@@ -272,3 +249,24 @@ Wow look out! it's-
   </video>
   <youtube-video data-id="c3ju0FqD9CY"></youtube-video>
 ```
+
+[^ft-1]: Polythene Pam (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    タイトルの "polythene" は、ポリエチレンの (主にイギリスでの) 別称。
+    
+    1980年、Lennon は Polythene Pam についてこう語っている:「ジャージーのとある女性と、イギリスの
+    "[Allen Ginsberg](https://en.wikipedia.org/wiki/Allen_Ginsberg)に対する答えのような男" とのちょっとした出来事を思い出していたんだ。
+    ツアー中に彼に会って、彼のアパートに連れて行かれたんだけど、僕は女連れで、向こうにも僕に会わせたいという女がいた。
+    彼は彼女が "polythene の服を着ている" と言った。」
+[^ft-2]: 「これは僕の模造だ。彼女はジャックブーツもキルトも履いていなかった。
+    ポリ袋の中の変態的なセックス。とにかく曲のネタが欲しかったんだ。」
+    
+    彼はまた、この曲のインスピレーションを
+    "ジャックブーツとキルトを身にまとった神話的な[Liverpool](https://en.wikipedia.org/wiki/Liverpool) の清掃員" と表現した。
+[^ft-3]: この曲は、非常に強い Liverpool 訛りの[Scouse](https://en.wikipedia.org/wiki/Scouse)で歌われている。
+    
+    Harrison は、テレビシリーズ "The Beatles Anthology" のインタビューで、
+    「僕がこの曲を気に入ったのは、すごく Liverpool っぽかったからだ。
+    コミカルでありながら、シリアスなところもある曲を書く人間はいなかった。
+    この曲はとても上出来なロックンロール・ナンバーだったけど、明らかにジョークなのに、誰も笑わず、
+    誰もピンときていないと、もどかしくなってくることもある」と語っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/Polythene_Pam)より

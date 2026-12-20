@@ -1,10 +1,7 @@
 # copilot.lua
 
 ```admonish success title=""
-ソロソロォ カエル ジカン デェス 😴🙏{{footnote:
-2013年、東京ドームで Paul が言ってたやつです。
-前回の「カ キ マ シ タ ァ❗❗」も同じライブからの出典でした。わたしは1日目を観に行った人です😆
-}}
+ソロソロォ カエル ジカン デェス 😴🙏[^ft-1]
 ```
 
 このメドレーもフィナーレ目前ですが、ちょっとだけ未来に触れてみましょう。
@@ -35,11 +32,7 @@ GitHub Copilot uses the OpenAI Codex to suggest code and entire functions in rea
 GitHub Copilot は、OpenAI Codex を使用して、エディタからリアルタイムでコードや機能全体を提案します。
 ~~~
 
-Coca-Cola{{footnote:
-Abbey Road 収録の Come Together の詩に登場することでも有名🍹
-偶然の出来事も、いつもは見過ごしてしまうあの瞬間も、61年連続増配はダテじゃない💰
-関係ないんだけど Steve Jobs の "砂糖水をどうのこうの" は Pepsi でした。
-}}
+Coca-Cola[^ft-2]
 が名を連ねているのがおもしろいですね😋
 
 ![coke-starwars](img/coke-starwars.jxl)
@@ -385,18 +378,7 @@ John が持っていたデモだったんだけど、このAIを通してジョ�
 ```
 
 ```admonish success title=""
-Golden slumbers{{footnote:
-Golden Slumbers (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-McCartney が実父 Jim（James McCartney）の家でピアノを演奏しているときに、
-義妹 Ruth のピアノ教本の中から Thomas Dekker の『Golden Slumbers』という子守唄を発見した。この時のことを McCartney は
-「リヴァプールの父の家でピアノを弾いていた。譜面台にはピアノの練習をしていた妹の Ruth の教本がスタンドに立てかけてあって、
-それをパラパラとめくっていったら、『Golden Slumbers』に行き当たったんだ。
-僕は楽譜が読めないし、この古い曲に覚えがなかった。だから自分で旋律を作ったんだ」
-「とにかく歌詞が気に入った。すごく安らげる、すごく美しい子守唄だと思ったからキープしておいたら、
-手持ちの別の曲の断片とうまく合わさった」と語っている。[Wikipedia](https://en.wikipedia.org/wiki/Golden_Slumbers)より
-また、スコットランドでオノ・ヨーコと仲良くドライブ中🚗
-飛び出してきた ねこちゃん🐈 を避けて派手に負傷した John Lennon は参加していないのが余計に泣けてくる。
-}}
+Golden slumbers[^ft-3]
 fill your eyes
 
 Smiles await you when you rise
@@ -413,3 +395,19 @@ THE BEATLES WILL RETURN
 THE BEATLES は帰ってくる
 </div>
 ```
+
+[^ft-1]: 2013年、東京ドームで Paul が言ってたやつです。
+    前回の「カ キ マ シ タ ァ❗❗」も同じライブからの出典でした。わたしは1日目を観に行った人です😆
+[^ft-2]: Abbey Road 収録の Come Together の詩に登場することでも有名🍹
+    偶然の出来事も、いつもは見過ごしてしまうあの瞬間も、61年連続増配はダテじゃない💰
+    関係ないんだけど Steve Jobs の "砂糖水をどうのこうの" は Pepsi でした。
+[^ft-3]: Golden Slumbers (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    McCartney が実父 Jim（James McCartney）の家でピアノを演奏しているときに、
+    義妹 Ruth のピアノ教本の中から Thomas Dekker の『Golden Slumbers』という子守唄を発見した。この時のことを McCartney は
+    「リヴァプールの父の家でピアノを弾いていた。譜面台にはピアノの練習をしていた妹の Ruth の教本がスタンドに立てかけてあって、
+    それをパラパラとめくっていったら、『Golden Slumbers』に行き当たったんだ。
+    僕は楽譜が読めないし、この古い曲に覚えがなかった。だから自分で旋律を作ったんだ」
+    「とにかく歌詞が気に入った。すごく安らげる、すごく美しい子守唄だと思ったからキープしておいたら、
+    手持ちの別の曲の断片とうまく合わさった」と語っている。[Wikipedia](https://en.wikipedia.org/wiki/Golden_Slumbers)より
+    また、スコットランドでオノ・ヨーコと仲良くドライブ中🚗
+    飛び出してきた ねこちゃん🐈 を避けて派手に負傷した John Lennon は参加していないのが余計に泣けてくる。

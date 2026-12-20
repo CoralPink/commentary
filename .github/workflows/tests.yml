@@ -222,14 +222,14 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
           sparse-checkout: |
-            rs/mdbook-footnote
+            rs/mdbook-marginalia
 
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
-          cache-workspaces: rs/mdbook-footnote
+          cache-workspaces: rs/mdbook-marginalia
 
       - name: Run Tests
-        working-directory: rs/mdbook-footnote
+        working-directory: rs/mdbook-marginalia
         run: |
           cargo test --locked

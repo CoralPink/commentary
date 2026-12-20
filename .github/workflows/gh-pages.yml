@@ -394,7 +394,7 @@ jobs:
           lfs: false # Make it clear (just in case) that lfs is not used in this step.
           sparse-checkout: |
             book.toml
-            rs/mdbook-footnote
+            rs/mdbook-marginalia
             rs/postprocess
             src
             theme
@@ -431,7 +431,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
         with:
           cache-workspaces: |
-            rs/mdbook-footnote -> target
+            rs/mdbook-marginalia -> target
             rs/postprocess -> target
 
       - name: Install Mdbook
@@ -444,7 +444,7 @@ jobs:
       - name: Install Mdbook Backend
         run: |
           cargo install --git https://github.com/CoralPink/mdbook-admonish.git --branch mdbook-v0.5.x
-          cargo install --path ./rs/mdbook-footnote
+          cargo install --path ./rs/mdbook-marginalia --locked
 
       - name: Setup Pages
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}

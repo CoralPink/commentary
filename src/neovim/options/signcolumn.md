@@ -69,11 +69,7 @@ vim.api.nvim_win_set_option(0, 'signcolumn', 'yes:1')
 
 ![sign-number](img/sign-number.jxl)
 
-上のスクリーンショットでは、`gitsigns.nvim`{{footnote:
-[https://github.com/lewis6991/gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
-}}というプラグイン{{footnote:
-プラグインについてはこのサイトでも取り上げたいんですが、もうちょっとかかりそうです😓
-}}を使用して、変更箇所を`signcolumn`に表示しています。
+上のスクリーンショットでは、`gitsigns.nvim`[^ft-1]というプラグイン[^ft-2]を使用して、変更箇所を`signcolumn`に表示しています。
 
 (▶︎ とか ▎の部分がそれです。)
 
@@ -87,3 +83,6 @@ vim.api.nvim_win_set_option(0, 'signcolumn', 'yes:1')
 ```admonish success
 次は、上のスクリーンショットで一足早く登場してしまった`wrap`を片付けちゃいます😌
 ```
+
+[^ft-1]: [https://github.com/lewis6991/gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
+[^ft-2]: プラグインについてはこのサイトでも取り上げたいんですが、もうちょっとかかりそうです😓

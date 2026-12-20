@@ -285,44 +285,44 @@ That is I think I disagree
 ## Strawberry Fields Forever
 
 ```admonish quote title="Success"
-Strawberry Fields Forever {{footnote: Strawberry Fields Forever (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-作詞は John Lennon、作曲は Lennon-McCartney。The Bealtes のこれまでのシングルとは一線を画し、
-現代のポップ・リスナーにとって斬新なリスニング体験となった。
-この曲は[Liverpool](https://en.wikipedia.org/wiki/Liverpool)にある
-救世軍の児童養護施設[Strawberry Field](https://en.wikipedia.org/wiki/Strawberry_Field)の庭で遊んだ
-Lennon の幼少期の思い出に基づいて書かれている。
-
-John の出生時、父は商船の乗組員として航海中で不在。
-母も他の男性と同棲していたため、John は母親の長姉である[Mimi おばさん](https://en.wikipedia.org/wiki/Mimi_Smith)に育てられた。
-後に Mimi は親戚に "子どもは欲しくなかったが、John はずっと欲しかった" と打ち明けている。
-
-John の子供時代の楽しみのひとつは、
-毎年夏に家の近くの[Calderstones Park](https://en.wikipedia.org/wiki/Calderstones_Park)で開かれるガーデンパーティで、
-そこでは[救世軍のブラスバンド](https://en.wikipedia.org/wiki/Salvation_Army_brass_band)が演奏していた。
-
-Lennon は 1966年9月から10月にかけて、
-[Richard Lester](https://en.wikipedia.org/wiki/Richard_Lester)の映画
-[How I Won the War](https://en.wikipedia.org/wiki/How_I_Won_the_War)の撮影中、
-スペインの[Almería](https://en.wikipedia.org/wiki/Almería)でこの曲を書き始めた。
-The Beatles は、"more popular than Jesus" (キリストよりも人気がある) という論争や、
-フィリピンの[Imelda Marcos](https://en.wikipedia.org/wiki/Imelda_Marcos)大統領夫人への
-意図せぬ冷遇に対する暴徒の標的になるなど、最も困難な時期を経て、ツアーを引退したばかりだった。
-
-![marcos](img/marcos.jxl)
-
-...時を経て、New York City の[Central Park](https://en.wikipedia.org/wiki/Central_Park)の一角には
-Lennon を偲び、この曲にちなんだ[区画](https://en.wikipedia.org/wiki/Strawberry_Fields_(memorial))が造られた。
-[Wikipedia](https://en.wikipedia.org/wiki/Strawberry_Fields_Forever) より
-}}
+Strawberry Fields Forever [^ft-1]
 
 Strawberry Fields は永遠なんだ
 ```
 
 ~~~admonish success title=""
-Hurry up, Mimi{{footnote:
-その場所には、いつも John を魅了する何かがあって、彼は窓からそれを見ることができた。
-彼はよく救世軍のバンドがガーデンパーティで演奏しているのを聴いていて、"Mimi、はやく行こうよ。遅れてしまうよ" と私を引っ張っていった。
-}} – we're going to be late.
+Hurry up, Mimi[^ft-2] – we're going to be late.
 
 Mimi、はやく行こうよ。遅れてしまうよ。
 ~~~
+
+[^ft-1]: Strawberry Fields Forever (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    作詞は John Lennon、作曲は Lennon-McCartney。The Bealtes のこれまでのシングルとは一線を画し、
+    現代のポップ・リスナーにとって斬新なリスニング体験となった。
+    この曲は[Liverpool](https://en.wikipedia.org/wiki/Liverpool)にある
+    救世軍の児童養護施設[Strawberry Field](https://en.wikipedia.org/wiki/Strawberry_Field)の庭で遊んだ
+    Lennon の幼少期の思い出に基づいて書かれている。
+    
+    John の出生時、父は商船の乗組員として航海中で不在。
+    母も他の男性と同棲していたため、John は母親の長姉である[Mimi おばさん](https://en.wikipedia.org/wiki/Mimi_Smith)に育てられた。
+    後に Mimi は親戚に "子どもは欲しくなかったが、John はずっと欲しかった" と打ち明けている。
+    
+    John の子供時代の楽しみのひとつは、
+    毎年夏に家の近くの[Calderstones Park](https://en.wikipedia.org/wiki/Calderstones_Park)で開かれるガーデンパーティで、
+    そこでは[救世軍のブラスバンド](https://en.wikipedia.org/wiki/Salvation_Army_brass_band)が演奏していた。
+    
+    Lennon は 1966年9月から10月にかけて、
+    [Richard Lester](https://en.wikipedia.org/wiki/Richard_Lester)の映画
+    [How I Won the War](https://en.wikipedia.org/wiki/How_I_Won_the_War)の撮影中、
+    スペインの[Almería](https://en.wikipedia.org/wiki/Almería)でこの曲を書き始めた。
+    The Beatles は、"more popular than Jesus" (キリストよりも人気がある) という論争や、
+    フィリピンの[Imelda Marcos](https://en.wikipedia.org/wiki/Imelda_Marcos)大統領夫人への
+    意図せぬ冷遇に対する暴徒の標的になるなど、最も困難な時期を経て、ツアーを引退したばかりだった。
+    
+    ![marcos](img/marcos.jxl)
+    
+    ...時を経て、New York City の[Central Park](https://en.wikipedia.org/wiki/Central_Park)の一角には
+    Lennon を偲び、この曲にちなんだ[区画](https://en.wikipedia.org/wiki/Strawberry_Fields_(memorial))が造られた。
+    [Wikipedia](https://en.wikipedia.org/wiki/Strawberry_Fields_Forever) より
+[^ft-2]: その場所には、いつも John を魅了する何かがあって、彼は窓からそれを見ることができた。
+    彼はよく救世軍のバンドがガーデンパーティで演奏しているのを聴いていて、"Mimi、はやく行こうよ。遅れてしまうよ" と私を引っ張っていった。

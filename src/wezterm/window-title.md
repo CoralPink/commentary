@@ -1,8 +1,6 @@
 # Window Title
 
-`format.lua`に、以下のコードを追記していきましょう。{{footnote:
-なんか偉そうでした。wez さんのサンプル、丸パクリです...😿
-}}
+`format.lua`に、以下のコードを追記していきましょう。[^ft-1]
 
 ~~~admonish example title="format.lua"
 ```lua
@@ -61,3 +59,5 @@ end
 
 まあ、これもお好みで調整してもらえればOKです。
 ```
+
+[^ft-1]: なんか偉そうでした。wez さんのサンプル、丸パクリです...😿

@@ -61,7 +61,7 @@ vim.api.nvim_set_option('termguicolors', true)
 ![イーブイ](img/eevee.jxl)
 
 ```admonish success title=""
-タマムシ　にじいろ　ゆめの　いろ{{footnote:
-このページで7色使えてたら面白かったんですけど、1色足りませんでしたね...😅
-}}
+タマムシ　にじいろ　ゆめの　いろ[^ft-1]
 ```
+
+[^ft-1]: このページで7色使えてたら面白かったんですけど、1色足りませんでしたね...😅

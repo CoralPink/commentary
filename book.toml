@@ -32,4 +32,5 @@ before = ["admonish"]
 command = "mdbook-admonish"
 assets_version = "3.1.0" # do not edit: managed by `mdbook-admonish install`
 
-[preprocessor.footnote]
+[preprocessor.marginalia]
+after = ["admonish"]

@@ -1,20 +1,7 @@
 # Friendly Snippets
 
 ```admonish success title=""
-She came in through the bathroom window{{footnote:
-She Came In Through The Bathroom Window (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-歌詞の内容は、McCartney の留守中にファンが自宅に忍び込むというエピソードが元になっている。
-また、"So I quit the police department (だからぼくは警察署を辞めた)" というフレーズは、
-1968年10月に後に McCartney の妻となる Linda Eastman と娘・Heather と共にタクシーで
-John F.Kennedy 国際空港に向かっていたときに見た、
-「ユージン・クイッツ、ニューヨーク警察署」と記された身分証明パネルから触発されたもの。
-このフレーズについて McCartney は
-「そこが無作為の素晴らしさ。もし僕があの男のタクシーに乗っていなかったら、この曲はずいぶんと違っていたと思う」と語っている。
-本作のタイトルについて、John Lennon は「1968年5月にニューヨークを訪れた時に泊まっていたフラットで、
-Paul がふと "She Came In Through The Bathroom Window (彼女は浴室の窓から入ってきた)"というフレーズを口にした。
-つまりあのフレーズは何年も前からあるわけで、それをやっと仕上げたわけだ」と語っている。
-[Wikipedia](https://en.wikipedia.org/wiki/She_Came_In_Through_the_Bathroom_Window)より
-}}
+She came in through the bathroom window[^ft-1]
 
 彼女は浴室の窓から入ってきた
 ```
@@ -64,15 +51,7 @@ this way you can have it all in one place.
 ~~~
 
 ```admonish success title=""
-Protected by a silver spoon{{footnote:
-「このフレーズは、彼女が裕福な家庭や特権階級に生まれたことを指しています。
-一般的な意味では、"born with a silver spoon in one's mouth"というフレーズは、特権階級に生まれた人々を表現する際に使われることがあります。
-歌詞では、彼女が窃盗や侵入の行為を行い、それが裕福な家庭や特権的な環境に反するものであることを描写しています。
-"Protected by a silver spoon"というフレーズは、彼女が裕福な出自によって守られているという皮肉めいた意味合いを持っています。
-ただし、歌詞の具体的な意図や背景は、曲の作者である`ポール・マッカートニーに尋ねることが必要`です。」[ChatGPT](https://chat.openai.com/)より
-
-...。...はっ❗Bathroom windowからぬるっと入って尋ねればいいんだ🤣 ...んなアホな🙄
-}}
+Protected by a silver spoon[^ft-2]
 
 銀の匙に守られながら
 ```
@@ -222,3 +201,23 @@ She could steal, but she could not rob
 
 こっそり盗むことはできても、強引に奪うことはできないんだね
 ```
+
+[^ft-1]: She Came In Through The Bathroom Window (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    歌詞の内容は、McCartney の留守中にファンが自宅に忍び込むというエピソードが元になっている。
+    また、"So I quit the police department (だからぼくは警察署を辞めた)" というフレーズは、
+    1968年10月に後に McCartney の妻となる Linda Eastman と娘・Heather と共にタクシーで
+    John F.Kennedy 国際空港に向かっていたときに見た、
+    「ユージン・クイッツ、ニューヨーク警察署」と記された身分証明パネルから触発されたもの。
+    このフレーズについて McCartney は
+    「そこが無作為の素晴らしさ。もし僕があの男のタクシーに乗っていなかったら、この曲はずいぶんと違っていたと思う」と語っている。
+    本作のタイトルについて、John Lennon は「1968年5月にニューヨークを訪れた時に泊まっていたフラットで、
+    Paul がふと "She Came In Through The Bathroom Window (彼女は浴室の窓から入ってきた)"というフレーズを口にした。
+    つまりあのフレーズは何年も前からあるわけで、それをやっと仕上げたわけだ」と語っている。
+    [Wikipedia](https://en.wikipedia.org/wiki/She_Came_In_Through_the_Bathroom_Window)より
+[^ft-2]: 「このフレーズは、彼女が裕福な家庭や特権階級に生まれたことを指しています。
+    一般的な意味では、"born with a silver spoon in one's mouth"というフレーズは、特権階級に生まれた人々を表現する際に使われることがあります。
+    歌詞では、彼女が窃盗や侵入の行為を行い、それが裕福な家庭や特権的な環境に反するものであることを描写しています。
+    "Protected by a silver spoon"というフレーズは、彼女が裕福な出自によって守られているという皮肉めいた意味合いを持っています。
+    ただし、歌詞の具体的な意図や背景は、曲の作者である`ポール・マッカートニーに尋ねることが必要`です。」[ChatGPT](https://chat.openai.com/)より
+    
+    ...。...はっ❗Bathroom windowからぬるっと入って尋ねればいいんだ🤣 ...んなアホな🙄

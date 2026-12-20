@@ -204,14 +204,7 @@ cd ~/.local/share/nvim
 ```admonish success title=""
 Please, don’t wake me, no, don’t shake me
 
-Leave me where I am, I’m only sleeping{{footnote:
-I'm Only Sleeping (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
-Lennon が書いた「I'm Only Sleeping」の歌詞の最初の草稿は、1966年の手紙の裏に書かれており、
-歌詞に時折読み込まれる薬物による陶酔感よりも、むしろベッドにいることの喜びについて書いていたことがうかがえる。
-ツアー中でない間、Lennon は通常、睡眠、読書、執筆、テレビ鑑賞に時間を費やしており、しばしばドラッグの影響下にあった。
-1966年3月4日に発行された Evening Standard 紙の記事で、
-Lennon の友人である Maureen Cleav は「彼はほとんどいつまでも眠ることができ、おそらくイギリスで最も怠け者だ」と書いている。
-}}
+Leave me where I am, I’m only sleeping[^ft-1]
 
 お願い、起こさないで、いや、揺すらないで
 
@@ -386,8 +379,7 @@ lazy.nvim のデフォルトは以下の通りです：
 
 ```admonish success title=""
 Keeping an eye on the world going by my window
-{{footnote: 2つ目のブリッジの前のブレイクでは、あくびの音が聞こえ、その前に Lennon が McCartney に "Yawn, Paul." と言った。
-}}
+[^ft-2]
 
 Taking my time
 
@@ -522,16 +514,23 @@ And after all, I'm only sleeping
 ```admonish success
 Lying there and staring at the ceiling
 
-Waiting for a sleepy feeling{{footnote:
-この曲は、プロデューサーの George Martin との5時間に及ぶ深夜のレコーディング・セッションで、
-George Harrison が弾いた逆回転のギター・デュエットという当時としてはユニークなサウンドを特徴としている。
-Harrison は、テープを逆回転させることで夢のようなムードに合うように、このパートを完成させた。
-エンジニアの Geoff Emerick は、この綿密な作業を「延々と続く」と表現した。
-「ヘッドホンを締め付け、眉間にしわを寄せて集中する George の姿が今でも目に浮かぶ」。
-[Wikipedia](https://en.wikipedia.org/wiki/I%27m_Only_Sleeping#Covers)より
-}}
+Waiting for a sleepy feeling[^ft-3]
 
 横たわり天井を見つめる
 
 眠気を待つんだ
 ```
+
+[^ft-1]: I'm Only Sleeping (by [The Beatles](https://en.wikipedia.org/wiki/The_Beatles)):
+    Lennon が書いた「I'm Only Sleeping」の歌詞の最初の草稿は、1966年の手紙の裏に書かれており、
+    歌詞に時折読み込まれる薬物による陶酔感よりも、むしろベッドにいることの喜びについて書いていたことがうかがえる。
+    ツアー中でない間、Lennon は通常、睡眠、読書、執筆、テレビ鑑賞に時間を費やしており、しばしばドラッグの影響下にあった。
+    1966年3月4日に発行された Evening Standard 紙の記事で、
+    Lennon の友人である Maureen Cleav は「彼はほとんどいつまでも眠ることができ、おそらくイギリスで最も怠け者だ」と書いている。
+[^ft-2]: 2つ目のブリッジの前のブレイクでは、あくびの音が聞こえ、その前に Lennon が McCartney に "Yawn, Paul." と言った。
+[^ft-3]: この曲は、プロデューサーの George Martin との5時間に及ぶ深夜のレコーディング・セッションで、
+    George Harrison が弾いた逆回転のギター・デュエットという当時としてはユニークなサウンドを特徴としている。
+    Harrison は、テープを逆回転させることで夢のようなムードに合うように、このパートを完成させた。
+    エンジニアの Geoff Emerick は、この綿密な作業を「延々と続く」と表現した。
+    「ヘッドホンを締め付け、眉間にしわを寄せて集中する George の姿が今でも目に浮かぶ」。
+    [Wikipedia](https://en.wikipedia.org/wiki/I%27m_Only_Sleeping#Covers)より
