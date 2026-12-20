@@ -2,6 +2,7 @@ import { CONTENT_READY } from './constants.ts';
 import { type NavigationContext, prepareNavigation } from './context.ts';
 import navigationState from './navigation-store.ts';
 import { bootThemeColor } from './theme-selector.ts';
+import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from './worker-version.ts';
 
 import { setHTML } from './utils/html-sanitizer.ts';
 import toast from './utils/toast.ts';
@@ -88,17 +89,27 @@ const applyNavigation = (ctx: NavigationContext, navigationType: string): void =
 };
 
 const watchController = (sw: ServiceWorkerContainer): void => {
-  let controller = sw.controller;
-
-  sw.addEventListener('controllerchange', () => {
-    // The first claim on an uncontrolled page is not an update.
-    const next = sw.controller;
-
-    if (controller && next && controller !== next) {
-      updatePending = true;
+  const checkVersion = (): void => {
+    const controller = sw.controller;
+    if (!controller) {
+      return;
     }
-    controller = next;
+
+    // A new worker may have claimed this page before navigation.js ran.
+    // Prefer a document navigation until this controller confirms a match.
+    updatePending = true;
+    if (controller.state !== 'redundant') {
+      controller.postMessage(VERSION_REQUEST);
+    }
+  };
+
+  sw.addEventListener('message', (event: MessageEvent) => {
+    if (event.source && event.source === sw.controller && event.data?.type === VERSION_RESPONSE) {
+      updatePending = event.data.version !== CACHE_VERSION;
+    }
   });
+  sw.addEventListener('controllerchange', checkVersion);
+  checkVersion();
 };
 
 const navigateProc = (ev: NavigateEvent): void => {

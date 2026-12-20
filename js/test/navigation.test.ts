@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from '@/worker-version.ts';
 import type { NavigationContext } from '@/context.ts';
 
 const mocks = vi.hoisted(() => ({
@@ -92,9 +93,17 @@ const createContext = (next: URL, titleText = 'Next page', html = '<p>New conten
   return { next, title, article };
 };
 
+const worker = () => ({ postMessage: vi.fn() });
+
 describe('navigation', () => {
   let navigationTarget: EventTarget;
-  let sw: EventTarget & { controller: object | null };
+  let sw: EventTarget & { controller: ReturnType<typeof worker> | null };
+
+  const reply = (version: string, source = sw.controller): void => {
+    const message = new Event('message');
+    Object.assign(message, { source, data: { type: VERSION_RESPONSE, version } });
+    sw.dispatchEvent(message);
+  };
   let frames: FrameRequestCallback[];
   let pageViews: unknown[];
   let startViewTransitionDescriptor: PropertyDescriptor | undefined;
@@ -124,7 +133,7 @@ describe('navigation', () => {
 
     navigationTarget = new EventTarget();
     vi.stubGlobal('navigation', navigationTarget);
-    sw = Object.assign(new EventTarget(), { controller: {} });
+    sw = Object.assign(new EventTarget(), { controller: worker() });
     vi.stubGlobal('navigator', { serviceWorker: sw });
 
     frames = [];
@@ -158,7 +167,7 @@ describe('navigation', () => {
   });
 
   const changeController = (): void => {
-    sw.controller = {};
+    sw.controller = worker();
     sw.dispatchEvent(new Event('controllerchange'));
   };
 
@@ -168,7 +177,24 @@ describe('navigation', () => {
     return intercept;
   };
 
+  it('detects a different build even when the controller changed before startup', () => {
+    expect(sw.controller?.postMessage).toHaveBeenCalledWith(VERSION_REQUEST);
+    reply('v99.0.0');
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
+  });
+
+  it('ignores a late version reply from a replaced controller', () => {
+    const previous = sw.controller;
+    reply(CACHE_VERSION);
+    changeController();
+    expect(sw.controller?.postMessage).toHaveBeenCalledWith(VERSION_REQUEST);
+    reply('v99.0.0');
+    reply(CACHE_VERSION, previous);
+    expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
+  });
+
   it('lets the browser load the next article after a worker update, even on retry', () => {
+    reply(CACHE_VERSION);
     changeController();
     expect(mocks.prepareNavigation).not.toHaveBeenCalled();
     expect(navigate({ url: 'https://example.test/next#section' })).not.toHaveBeenCalled();
@@ -184,6 +210,7 @@ describe('navigation', () => {
     await import('@/navigation.ts');
 
     changeController();
+    reply(CACHE_VERSION);
     expect(navigate({ url: 'https://example.test/next' })).toHaveBeenCalledOnce();
     changeController();
     expect(navigate({ url: 'https://example.test/next' })).not.toHaveBeenCalled();
@@ -211,6 +238,7 @@ describe('navigation', () => {
       canIntercept: false,
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     expect(intercept).not.toHaveBeenCalled();
@@ -238,6 +266,7 @@ describe('navigation', () => {
       url: next.href,
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     expect(intercept).toHaveBeenCalledOnce();
@@ -280,6 +309,7 @@ describe('navigation', () => {
       navigationType: 'traverse',
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     expect(getInterceptedOptions()?.scroll).toBe('after-transition');
@@ -328,6 +358,7 @@ describe('navigation', () => {
       url: next.href,
     });
 
+    reply(CACHE_VERSION);
     navigationTarget.dispatchEvent(event);
 
     const intercepted = getInterceptedOptions();

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { VERSION_REQUEST, VERSION_RESPONSE } from '@/worker-version.ts';
 import { CACHE_URL, CACHE_VERSION } from '@/serviceworker.ts';
 
 const mocks = vi.hoisted(() => ({
@@ -121,6 +122,14 @@ describe('serviceworker', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.resetModules();
+  });
+
+  it('reports its own build version only to the requesting page', () => {
+    const source = { postMessage: vi.fn() };
+    handlers.get('message')?.({ data: 'unrelated', source });
+    handlers.get('message')?.({ data: VERSION_REQUEST, source });
+    expect(source.postMessage).toHaveBeenCalledOnce();
+    expect(source.postMessage).toHaveBeenCalledWith({ type: VERSION_RESPONSE, version: CACHE_VERSION });
   });
 
   it('precaches resources and skips waiting without checking cache versions', async () => {

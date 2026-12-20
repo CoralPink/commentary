@@ -1,6 +1,8 @@
+import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from './worker-version.ts';
+
 declare const self: ServiceWorkerGlobalScope;
 
-export const CACHE_VERSION = 'v12.2.0';
+export { CACHE_VERSION };
 export const CACHE_URL = '/commentary/';
 
 const FALLBACK_IMAGE = 'favicon.png';
@@ -33,6 +35,12 @@ const cacheableExtensions = new Set(['wasm', 'br', 'gz']);
 
 type PreloadResponsePromise = Promise<Response | undefined>;
 type NetworkStrategyResult = Promise<Response>;
+
+self.addEventListener('message', (event: ExtendableMessageEvent): void => {
+  if (event.data === VERSION_REQUEST) {
+    event.source?.postMessage({ type: VERSION_RESPONSE, version: CACHE_VERSION });
+  }
+});
 
 self.addEventListener('install', (event: ExtendableEvent): void => {
   event.waitUntil(
