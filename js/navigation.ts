@@ -91,6 +91,7 @@ const applyNavigation = (ctx: NavigationContext, navigationType: string): void =
 const watchController = (sw: ServiceWorkerContainer): void => {
   const checkVersion = (): void => {
     const controller = sw.controller;
+
     if (!controller) {
       return;
     }
@@ -98,9 +99,12 @@ const watchController = (sw: ServiceWorkerContainer): void => {
     // A new worker may have claimed this page before navigation.js ran.
     // Prefer a document navigation until this controller confirms a match.
     updatePending = true;
-    if (controller.state !== 'redundant') {
-      controller.postMessage(VERSION_REQUEST);
+
+    if (controller.state === 'redundant') {
+      return;
     }
+
+    controller.postMessage(VERSION_REQUEST);
   };
 
   sw.addEventListener('message', (event: MessageEvent) => {

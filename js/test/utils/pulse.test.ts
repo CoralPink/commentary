@@ -150,16 +150,18 @@ describe('pulse scheduler', () => {
     expect(nextJob).toHaveBeenCalledOnce();
   });
 
-  it('cancels pending work and advances the lifecycle cycle', () => {
+  it('cancels pending work and starts a new lifecycle', () => {
     const job = vi.fn();
 
     scheduler.scheduleJob(job);
 
+    const previous = scheduler.getCurrentCycle();
+    expect(scheduler.isCurrentCycle(previous)).toBe(true);
     const cycle = scheduler.prepareForNextCycle();
 
-    expect(cycle).toBe(1);
+    expect(scheduler.getCurrentCycle()).toBe(cycle);
     expect(scheduler.isCurrentCycle(cycle)).toBe(true);
-    expect(scheduler.isCurrentCycle(cycle - 1)).toBe(false);
+    expect(scheduler.isCurrentCycle(previous)).toBe(false);
     expect(frameCallbacks.size).toBe(0);
 
     expect(() => runNextFrame()).toThrow('No animation frame is scheduled');

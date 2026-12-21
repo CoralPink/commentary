@@ -9,6 +9,7 @@ import type { Disposer, InitializableExtension } from './extensions/types.ts';
 
 import { isWebkitBased } from './utils/platform.ts';
 import { isCurrentCycle, prepareForNextCycle, scheduleJob } from './utils/pulse.ts';
+import type { UUID } from './utils/random.ts';
 
 type ModuleName = 'codeblock' | 'footnote' | 'footnote-legacy' | 'media-slider' | 'video' | 'youtube';
 type ModuleFactory = () => ModuleName;
@@ -18,7 +19,7 @@ type ModuleRequirement = {
   module: ModuleName;
 };
 
-type HtmlJob = (html: HTMLElement, cycle: number) => void | Promise<void>;
+type HtmlJob = (html: HTMLElement, cycle: UUID) => void | Promise<void>;
 
 const selectorModule = (selector: string, module: ModuleName | ModuleFactory): ModuleRequirement => ({
   selector,
@@ -56,7 +57,7 @@ const loadExtension = (url: string): Promise<((html: HTMLElement) => Disposer) |
       }),
   );
 
-const initializeExternalExtensions = async (html: HTMLElement, expectedCycle: number): Promise<void> => {
+const initializeExternalExtensions = async (html: HTMLElement, expectedCycle: UUID): Promise<void> => {
   const requirements = MODULE_REQUIREMENTS.filter(requirement => html.querySelector(requirement.selector));
 
   const extensions = await Promise.all(

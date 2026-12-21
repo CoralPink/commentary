@@ -5,7 +5,9 @@ import { initialize as legacy } from '@/extensions/footnote-legacy.ts';
 
 vi.mock('@/utils/css-loader.ts', () => ({ loadStyleSheet: async () => {} }));
 vi.mock('@/utils/html-sanitizer.ts', () => ({
-  setHTML: (el: HTMLElement, html: string) => { el.innerHTML = html; },
+  setHTML: (el: HTMLElement, html: string) => {
+    el.innerHTML = html;
+  },
 }));
 
 afterEach(() => {
@@ -15,7 +17,10 @@ afterEach(() => {
   Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
 });
 
-it.each([['popover', initialize], ['legacy', legacy]] as const)('%s links the number to the definition', (_, init) => {
+it.each([
+  ['popover', initialize],
+  ['legacy', legacy],
+] as const)('%s links the number to the definition', (_, init) => {
   const hide = vi.fn();
   document.body.innerHTML = `
     <sup class="ft-reference"><button data-href="#ft-2">2</button></sup>

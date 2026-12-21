@@ -6,6 +6,7 @@ import { initializeSearch, searchInWorker } from './worker/client.ts';
 import { loadStyleSheet } from '@/utils/css-loader.ts';
 import { fetchAndDecompress } from '@/utils/fetch.ts';
 import { listenToInputEvents } from '@/utils/input.ts';
+import { createUUIDSequence } from '@/utils/sequence.ts';
 import toast from '@/utils/toast.ts';
 
 const FILE_STYLE_SEARCH = 'css/search.css';
@@ -24,8 +25,7 @@ let searchButton: HTMLButtonElement;
 let resultsHeader: HTMLDivElement;
 let resultsList: SearchResults;
 let searchAbort: AbortController | null = null;
-let latestSearchId = 0;
-let focusSearchId: number | null = null;
+const searchSequence = createUUIDSequence();
 
 const showResults = (buffer: ArrayBuffer): void => {
   const bytes = new Uint8Array(buffer);
@@ -50,19 +50,16 @@ const showResults = (buffer: ArrayBuffer): void => {
 };
 
 const search = (focusResult = false): void => {
-  const id = ++latestSearchId;
-
-  focusSearchId = focusResult ? id : null;
+  const isCurrent = searchSequence.guard();
 
   void searchInWorker(helper.getSearchBar().value)
     .then(result => {
-      if (id !== latestSearchId) {
+      if (!isCurrent()) {
         return;
       }
 
       showResults(result);
-      if (focusSearchId === id) {
-        focusSearchId = null;
+      if (focusResult) {
         resultsList.focusFirstResult();
       }
     })
@@ -77,8 +74,7 @@ const finishSearch = (): void => {
     return;
   }
 
-  latestSearchId++;
-  focusSearchId = null;
+  searchSequence.invalidate();
   searchAbort.abort();
   searchAbort = null;
 };
@@ -128,17 +124,10 @@ const showSearch = (): void => {
     searchbarOnKeydown(ev, cancelPendingInput),
   );
 
-  elmSearchBar.addEventListener(
-    'input',
-    () => {
-      latestSearchId++;
-      focusSearchId = null;
-    },
-    {
-      passive: true,
-      signal: searchAbort.signal,
-    },
-  );
+  elmSearchBar.addEventListener('input', searchSequence.invalidate, {
+    passive: true,
+    signal: searchAbort.signal,
+  });
 
   elmPop.addEventListener('toggle', closedPopover, {
     passive: true,

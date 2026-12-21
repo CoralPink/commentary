@@ -24,6 +24,9 @@ const makeConfig = ({ name, input }: (typeof ENTRIES)[number]): RolldownOptions 
     dir: OUT_DIR,
     entryFileNames: `${name}.js`,
     minify: true,
+    comments: {
+      annotation: false,
+    },
   },
   onLog: (level: LogLevel, log: RollupLog, _defaultHandler: LogOrStringHandler): void => {
     console.log(log.message);

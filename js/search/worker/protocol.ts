@@ -1,3 +1,5 @@
+import type { UUID } from '@/utils/random.ts';
+
 export const REQUEST_TYPE_INITIALIZE_SEARCH = 'initialize-search';
 export const REQUEST_TYPE_SEARCH = 'search';
 export const REQUEST_TYPE_MATCH = 'match';
@@ -14,23 +16,23 @@ export type MarkMatchResult = {
 
 export type SearchWorkerRequest =
   | {
-      id: number;
+      id: UUID;
       type: typeof REQUEST_TYPE_INITIALIZE_SEARCH;
       rootPath: string;
       docUrls: string[];
       docs: Record<string, unknown>;
     }
-  | { id: number; type: typeof REQUEST_TYPE_SEARCH; query: string }
-  | { id: number; type: typeof REQUEST_TYPE_MATCH; term: string; text: string };
+  | { id: UUID; type: typeof REQUEST_TYPE_SEARCH; query: string }
+  | { id: UUID; type: typeof REQUEST_TYPE_MATCH; term: string; text: string };
 
 export type SearchWorkerResponse =
-  | { type: typeof RESPONSE_TYPE_READY; id: number }
-  | { type: typeof RESPONSE_TYPE_SEARCH_RESULT; id: number; result: ArrayBuffer }
-  | { type: typeof RESPONSE_TYPE_MARK_RESULT; id: number; result: MarkMatchResult }
-  | { type: typeof RESPONSE_TYPE_ERROR; id: number; error: string };
+  | { type: typeof RESPONSE_TYPE_READY; id: UUID }
+  | { type: typeof RESPONSE_TYPE_SEARCH_RESULT; id: UUID; result: ArrayBuffer }
+  | { type: typeof RESPONSE_TYPE_MARK_RESULT; id: UUID; result: MarkMatchResult }
+  | { type: typeof RESPONSE_TYPE_ERROR; id: UUID; error: string };
 
 export type SearchWorkerRequestPayload = SearchWorkerRequest extends infer Request
-  ? Request extends { id: number }
+  ? Request extends { id: UUID }
     ? Omit<Request, 'id'>
     : never
   : never;

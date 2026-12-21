@@ -1,11 +1,12 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getUUID, type UUID } from '@/utils/random.ts';
 
 type MatchResult = { index: { start: number; end: number }[]; hadMatch: boolean };
 
 const mocks = vi.hoisted(() => ({
-  cycle: 1,
+  cycle: crypto.randomUUID() as UUID,
   popoverOpen: false,
   matchInWorker: vi.fn<(term: string, text: string) => Promise<MatchResult>>(),
   highlights: {
@@ -24,7 +25,7 @@ vi.mock('@/search/worker/client.ts', () => ({
 
 vi.mock('@/utils/pulse.ts', () => ({
   getCurrentCycle: () => mocks.cycle,
-  isCurrentCycle: (expectedCycle: number) => expectedCycle === mocks.cycle,
+  isCurrentCycle: (expectedCycle: UUID) => expectedCycle === mocks.cycle,
 }));
 
 class TestHighlight {
@@ -76,7 +77,7 @@ describe('mark', () => {
     vi.resetModules();
 
     document.body.replaceChildren();
-    mocks.cycle = 1;
+    mocks.cycle = getUUID();
     mocks.popoverOpen = false;
 
     locationDescriptor = Object.getOwnPropertyDescriptor(window, 'location');
@@ -154,7 +155,7 @@ describe('mark', () => {
 
     mark.initMark(article, mocks.cycle);
 
-    mocks.cycle += 1;
+    mocks.cycle = getUUID();
     resolveMatch({ index: [{ start: 0, end: 1 }], hadMatch: true });
 
     await flushPromises();
