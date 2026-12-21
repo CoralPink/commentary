@@ -353,7 +353,7 @@ describe('navigation', () => {
     const next = new URL('https://example.test/missing');
     mocks.prepareNavigation.mockResolvedValue(null);
 
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => { });
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { event, getInterceptedOptions } = createNavigateEvent({
       url: next.href,
     });

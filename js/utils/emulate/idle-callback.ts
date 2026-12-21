@@ -1,4 +1,5 @@
 import { FRAME_BUDGET } from '../frame.ts';
+import { createSequence } from '../sequence.ts';
 
 type IdleTask = {
   handle: number;
@@ -16,7 +17,8 @@ type IdleQueue = IdleTask[];
  * browser idle-period signal; it only provides a bounded time budget.
  */
 export default (() => {
-  let id = 0;
+  const handles = createSequence();
+
   let scheduled = false;
   let cursor = 0;
 
@@ -58,7 +60,8 @@ export default (() => {
      * @returns A handle that can be passed to {@link cancel}.
      */
     request(callback: IdleRequestCallback): number {
-      const handle = ++id;
+      const handle = handles.next();
+
       idleQueue.push({ handle, callback });
 
       if (!scheduled) {

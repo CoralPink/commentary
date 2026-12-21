@@ -2,6 +2,7 @@ import { ELEMENT_YOUTUBE, type YouTubeMediaElement } from './element.ts';
 import type { Disposer } from './types.ts';
 
 import { ROOT_PATH } from '../constants.ts';
+import { createSequence } from '../utils/sequence.ts';
 
 const API_URL = 'https://www.youtube.com/iframe_api';
 
@@ -96,7 +97,7 @@ const loadYouTubeApi = (): Promise<YouTubeApi> => {
 
 class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
   private player?: YouTubePlayer;
-  private mountVersion = 0;
+  private readonly mountSequence = createSequence();
 
   private visibilityObserver: IntersectionObserver | undefined;
 
@@ -122,11 +123,11 @@ class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
     const mount = document.createElement('div');
     this.shadowRoot!.append(mount);
 
-    const mountVersion = ++this.mountVersion;
+    const mountId = this.mountSequence.next();
 
     void loadYouTubeApi()
       .then(({ Player, PlayerState }) => {
-        if (!this.isConnected || mountVersion !== this.mountVersion) {
+        if (!this.isConnected || !this.mountSequence.isCurrent(mountId)) {
           mount.remove();
           return;
         }
@@ -177,7 +178,7 @@ class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
     this.visibilityObserver?.disconnect();
     this.visibilityObserver = undefined;
 
-    this.mountVersion += 1;
+    this.mountSequence.invalidate();
     this.player?.destroy();
 
     delete this.player;

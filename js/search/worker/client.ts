@@ -1,4 +1,6 @@
 import { ROOT_PATH } from '@/constants.ts';
+import type { UUID } from '@/utils/random.ts';
+import { createUUIDSequence } from '@/utils/sequence.ts';
 import * as protocol from './protocol.ts';
 
 type PendingRequest = {
@@ -14,10 +16,10 @@ type SearchResultResponse = Extract<
 type MarkResultResponse = Extract<protocol.SearchWorkerResponse, { type: typeof protocol.RESPONSE_TYPE_MARK_RESULT }>;
 type SearchIndex = { rootPath: string; docUrls: string[]; docs: Record<string, unknown> };
 
-const pendingRequests = new Map<number, PendingRequest>();
+const requestSequence = createUUIDSequence();
+const pendingRequests = new Map<UUID, PendingRequest>();
 
 let worker: Worker | null = null;
-let nextRequestId = 0;
 let searchReady: Promise<void> | null = null;
 let searchIndex: SearchIndex | null = null;
 
@@ -77,7 +79,7 @@ const sendRequest = <T extends protocol.SearchWorkerResponse>(
   request: protocol.SearchWorkerRequestPayload,
 ): Promise<T> => {
   const activeWorker = getWorker();
-  const id = ++nextRequestId;
+  const id = requestSequence.next();
 
   return new Promise<T>((resolve, reject) => {
     pendingRequests.set(id, {

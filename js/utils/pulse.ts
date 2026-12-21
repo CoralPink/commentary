@@ -1,3 +1,5 @@
+import type { UUID } from './random.ts';
+import { createUUIDSequence } from './sequence.ts';
 import { FRAME_BUDGET } from './frame.ts';
 
 import emulateIdleCallback from './emulate/idle-callback.ts';
@@ -15,10 +17,10 @@ const jobQueue: Job[] = [];
 /**
  * Identifies the current lifecycle generation.
  *
- * Incrementing this value lets asynchronous work determine whether it still
+ * Changing this ID lets asynchronous work determine whether it still
  * belongs to the active lifecycle.
  */
-let cycle = 0;
+const cycles = createUUIDSequence();
 
 /**
  * Indicates that the next scheduler pulse should begin on an animation frame.
@@ -35,7 +37,7 @@ let pendingTask: PendingTask | undefined;
 let running = false;
 
 /** Retrieves the current lifecycle generation. */
-export const getCurrentCycle = (): number => cycle;
+export const getCurrentCycle = cycles.current;
 
 /**
  * Checks whether an asynchronous operation still belongs to the active
@@ -44,7 +46,7 @@ export const getCurrentCycle = (): number => cycle;
  * @param expectedCycle - Generation captured when the operation started.
  * @returns `true` if the operation belongs to the current lifecycle.
  */
-export const isCurrentCycle = (expectedCycle: number): boolean => expectedCycle === cycle;
+export const isCurrentCycle = cycles.isCurrent;
 
 /** Whether the browser provides the native idle callback API. */
 const supportsRequestIdleCallback = typeof globalThis.requestIdleCallback === 'function';
@@ -124,7 +126,7 @@ const runLoop = (deadline?: IdleDeadline): void => {
   pendingTask = undefined;
   running = true;
 
-  const runCycle = cycle;
+  const runCycle = getCurrentCycle();
   const start = performance.now();
 
   let index = 0;
@@ -177,10 +179,11 @@ export const scheduleJob = (job: Job): void => {
  * Any pending frame or idle callback is canceled. Call this before scheduling
  * disposal or initialization jobs for the new lifecycle.
  *
- * @returns The generation number for the new lifecycle.
+ * @returns The generation ID for the new lifecycle.
  */
-export const prepareForNextCycle = (): number => {
-  cycle += 1;
+export const prepareForNextCycle = (): UUID => {
+  const cycle = cycles.next();
+
   cancelPendingTask();
 
   jobQueue.length = 0;
@@ -201,7 +204,7 @@ export const prepareForNextCycle = (): number => {
  */
 export const processChunked = <T>(items: ReadonlyArray<T>, each: (item: T) => void): void => {
   const snapshot = items.length;
-  const startCycle = cycle;
+  const startCycle = getCurrentCycle();
 
   let index = 0;
 

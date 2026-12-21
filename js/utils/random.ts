@@ -15,9 +15,12 @@ const fallbackRandomUUID = (): string => {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 };
 
-const createUUID: () => string =
-  typeof globalThis.crypto === 'object' && typeof globalThis.crypto.randomUUID === 'function'
-    ? globalThis.crypto.randomUUID.bind(globalThis.crypto)
-    : fallbackRandomUUID;
+// Choose the UUID generator once. Rolldown treats bind() as potentially
+// side-effectful, so mark this initializer as pure to let bundles that
+// only use numeric sequences drop the entire UUID setup.
+const createUUID: () => string = /* @__PURE__ */ (() => {
+  const crypto = globalThis.crypto;
+  return typeof crypto?.randomUUID === 'function' ? crypto.randomUUID.bind(crypto) : fallbackRandomUUID;
+})();
 
 export const getUUID = (): UUID => createUUID() as UUID;

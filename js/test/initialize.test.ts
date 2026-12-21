@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getUUID, type UUID } from '@/utils/random.ts';
 
 const mocks = vi.hoisted(() => ({
   bootSidebar: vi.fn(),
@@ -10,10 +11,10 @@ const mocks = vi.hoisted(() => ({
   initMark: vi.fn(),
   hiddenSearch: vi.fn(),
   scheduleJob: vi.fn(),
-  prepareForNextCycle: vi.fn(() => 0),
+  prepareForNextCycle: vi.fn<() => UUID>(),
   isCurrentCycle: vi.fn(() => true),
   registerServiceWorker: vi.fn(),
-  cycle: 0,
+  cycle: crypto.randomUUID() as UUID,
 }));
 
 vi.mock('@/constants.ts', () => ({
@@ -54,7 +55,7 @@ vi.mock('../utils/pulse.ts', () => ({
     job();
   },
   prepareForNextCycle: mocks.prepareForNextCycle,
-  isCurrentCycle: (expectedCycle: number) => expectedCycle === mocks.cycle,
+  isCurrentCycle: (expectedCycle: UUID) => expectedCycle === mocks.cycle,
 }));
 
 describe('initialize', () => {
@@ -87,8 +88,11 @@ describe('initialize', () => {
     mocks.hiddenSearch.mockClear();
     mocks.scheduleJob.mockClear();
 
-    mocks.cycle = 0;
-    mocks.prepareForNextCycle.mockImplementation(() => ++mocks.cycle);
+    mocks.cycle = getUUID();
+    mocks.prepareForNextCycle.mockImplementation(() => {
+      mocks.cycle = getUUID();
+      return mocks.cycle;
+    });
   });
 
   afterAll(() => {
@@ -107,26 +111,22 @@ describe('initialize', () => {
     article.id = 'article';
     document.body.append(article);
 
-    let cycleNum = 0;
-
     document.dispatchEvent(new Event('DOMContentLoaded'));
-    cycleNum++;
 
-    expect(mocks.bootSidebar).toHaveBeenCalledWith(article, cycleNum);
-    expect(mocks.bootTableOfContents).toHaveBeenCalledWith(article, cycleNum);
-    expect(mocks.startupSearch).toHaveBeenCalledWith(article, cycleNum);
+    expect(mocks.bootSidebar).toHaveBeenCalledWith(article, mocks.cycle);
+    expect(mocks.bootTableOfContents).toHaveBeenCalledWith(article, mocks.cycle);
+    expect(mocks.startupSearch).toHaveBeenCalledWith(article, mocks.cycle);
 
     expect(mocks.initTableOfContents).toHaveBeenCalledOnce();
 
     article.dispatchEvent(new Event('content-ready', { bubbles: true }));
-    cycleNum++;
 
     expect(disposeTableOfContents).toHaveBeenCalledOnce();
 
-    expect(mocks.hiddenSearch).toHaveBeenCalledWith(article, cycleNum);
-    expect(mocks.initMark).toHaveBeenCalledWith(article, cycleNum);
-    expect(mocks.initTableOfContents).toHaveBeenCalledTimes(cycleNum);
-    expect(mocks.prepareForNextCycle).toHaveBeenCalledTimes(cycleNum);
+    expect(mocks.hiddenSearch).toHaveBeenCalledWith(article, mocks.cycle);
+    expect(mocks.initMark).toHaveBeenCalledWith(article, mocks.cycle);
+    expect(mocks.initTableOfContents).toHaveBeenCalledTimes(2);
+    expect(mocks.prepareForNextCycle).toHaveBeenCalledTimes(2);
 
     article.remove();
   });

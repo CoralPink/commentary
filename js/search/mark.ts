@@ -4,6 +4,8 @@ import type { MarkMatchResult } from './worker/protocol.ts';
 
 import { createAbortScope } from '@/utils/abort-scope.ts';
 import { getCurrentCycle, isCurrentCycle } from '@/utils/pulse.ts';
+import type { UUID } from '@/utils/random.ts';
+import { createUUIDSequence } from '@/utils/sequence.ts';
 
 type NodeOffset = {
   text: Text;
@@ -25,8 +27,7 @@ const ICONS_COLOR_ACTIVE = 'var(--search-mark-bg)';
 const TARGET_MARK_BUTTON = 'mark-btn';
 
 const markEventScope = createAbortScope();
-
-let markingRequest = 0;
+const markingSequence = createUUIDSequence();
 
 export const updateMark = (): void => {
   const article = document.getElementById('article');
@@ -67,7 +68,7 @@ const setIconColor = (button: HTMLButtonElement, color: string): void => {
 };
 
 export const unmarking = (): void => {
-  markingRequest += 1;
+  markingSequence.invalidate();
 
   CSS.highlights.clear();
 
@@ -164,10 +165,10 @@ const calcHighlight = async (element: HTMLElement, term: string): Promise<Highli
   }
 };
 
-const marking = async (element: HTMLElement, term: string, cycle: number, requestId: number): Promise<void> => {
+const marking = async (element: HTMLElement, term: string, cycle: UUID, requestId: UUID): Promise<void> => {
   const highlight = await calcHighlight(element, term);
 
-  if (!isCurrentCycle(cycle) || requestId !== markingRequest || !element.isConnected) {
+  if (!isCurrentCycle(cycle) || !markingSequence.isCurrent(requestId) || !element.isConnected) {
     return;
   }
 
@@ -194,8 +195,8 @@ const marking = async (element: HTMLElement, term: string, cycle: number, reques
   visibleButton();
 };
 
-export const initMark = (element: HTMLElement, cycle: number): void => {
-  const requestId = ++markingRequest;
+export const initMark = (element: HTMLElement, cycle: UUID): void => {
+  const requestId = markingSequence.next();
   const param = new URLSearchParams(globalThis.location.search).get('mark');
 
   if (!param) {
