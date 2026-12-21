@@ -8,6 +8,6 @@
     "@types/node": "26.6.12",
     "browserslist": "4.29.6",
     "lightningcss": "1.33.0",
-    "sass": "2.1.0"
+    "sass": "2.2.0"
   }
 }
