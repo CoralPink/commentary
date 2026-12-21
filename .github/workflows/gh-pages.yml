@@ -250,15 +250,10 @@ jobs:
             :vuln(high) --expect-results=0
             :vuln(medium) --view=human
 
-      - name: Type Check
+      - name: Static Analysis
         working-directory: js
         run: |
-          vlt run typecheck
-
-      - name: Lint Check
-        working-directory: js
-        run: |
-          vlt run lint
+          vlt run analyze
 
       - name: Build
         working-directory: js

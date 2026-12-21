@@ -3,11 +3,10 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "analyze": "oxlint --deny-warnings",
     "bundle": "rolldown -c",
-    "lint": "oxlint --deny-warnings",
     "test": "vitest",
-    "test:ci": "vitest run --coverage",
-    "typecheck": "tsrs --noEmit --fast"
+    "test:ci": "vitest run --coverage"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",

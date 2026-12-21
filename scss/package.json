@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "analyze": "oxlint --deny-warnings",
     "build": "node build.ts"
   },
   "devDependencies": {
