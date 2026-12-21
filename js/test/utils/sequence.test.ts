@@ -45,3 +45,23 @@ describe('createUUIDSequence', () => {
     expect(sequence.isCurrent(sequence.current())).toBe(true);
   });
 });
+
+describe.each([
+  ['numeric', createSequence],
+  ['UUID', createUUIDSequence],
+] as const)('%s sequence guards', (_, create) => {
+  it('invalidates previous checks on guard, next, and invalidate', () => {
+    const sequence = create();
+    const first = sequence.guard();
+    expect(first()).toBe(true);
+    const second = sequence.guard();
+    expect(first()).toBe(false);
+    expect(second()).toBe(true);
+
+    sequence.next();
+    expect(second()).toBe(false);
+    const third = sequence.guard();
+    sequence.invalidate();
+    expect(third()).toBe(false);
+  });
+});

@@ -1,30 +1,29 @@
-import { getUUID, type UUID } from './random.ts';
+import { getUUID } from './random.ts';
 
-export const createSequence = () => {
-  let current = 0;
+const makeSequence = <T>(initial: T, advance: (value: T) => T) => {
+  let current = initial;
+
+  const next = (): T => {
+    current = advance(current);
+    return current;
+  };
+  const isCurrent = (id: T): boolean => current === id;
 
   return {
-    current: (): number => current,
-    next: (): number => ++current,
-    isCurrent: (id: number): boolean => current === id,
+    current: (): T => current,
+    next,
+    isCurrent,
+    /** Advance once and return a check that stays valid until the next advance. */
+    guard: (): (() => boolean) => {
+      const id = next();
+      return () => isCurrent(id);
+    },
     invalidate: (): void => {
-      current++;
+      next();
     },
   };
 };
 
-export const createUUIDSequence = () => {
-  let current = getUUID();
+export const createSequence = () => makeSequence(0, value => value + 1);
 
-  return {
-    current: (): UUID => current,
-    next: (): UUID => {
-      current = getUUID();
-      return current;
-    },
-    isCurrent: (id: UUID): boolean => current === id,
-    invalidate: (): void => {
-      current = getUUID();
-    },
-  };
-};
+export const createUUIDSequence = () => makeSequence(getUUID(), getUUID);

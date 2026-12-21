@@ -165,10 +165,10 @@ const calcHighlight = async (element: HTMLElement, term: string): Promise<Highli
   }
 };
 
-const marking = async (element: HTMLElement, term: string, cycle: UUID, requestId: UUID): Promise<void> => {
+const marking = async (element: HTMLElement, term: string, cycle: UUID, isCurrent: () => boolean): Promise<void> => {
   const highlight = await calcHighlight(element, term);
 
-  if (!isCurrentCycle(cycle) || !markingSequence.isCurrent(requestId) || !element.isConnected) {
+  if (!isCurrentCycle(cycle) || !isCurrent() || !element.isConnected) {
     return;
   }
 
@@ -196,7 +196,7 @@ const marking = async (element: HTMLElement, term: string, cycle: UUID, requestI
 };
 
 export const initMark = (element: HTMLElement, cycle: UUID): void => {
-  const requestId = markingSequence.next();
+  const isCurrent = markingSequence.guard();
   const param = new URLSearchParams(globalThis.location.search).get('mark');
 
   if (!param) {
@@ -204,5 +204,5 @@ export const initMark = (element: HTMLElement, cycle: UUID): void => {
     return;
   }
 
-  void marking(element, param, cycle, requestId);
+  void marking(element, param, cycle, isCurrent);
 };

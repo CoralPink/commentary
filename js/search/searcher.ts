@@ -50,11 +50,11 @@ const showResults = (buffer: ArrayBuffer): void => {
 };
 
 const search = (focusResult = false): void => {
-  const id = searchSequence.next();
+  const isCurrent = searchSequence.guard();
 
   void searchInWorker(helper.getSearchBar().value)
     .then(result => {
-      if (!searchSequence.isCurrent(id)) {
+      if (!isCurrent()) {
         return;
       }
 

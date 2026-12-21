@@ -123,11 +123,11 @@ class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
     const mount = document.createElement('div');
     this.shadowRoot!.append(mount);
 
-    const mountId = this.mountSequence.next();
+    const isCurrent = this.mountSequence.guard();
 
     void loadYouTubeApi()
       .then(({ Player, PlayerState }) => {
-        if (!this.isConnected || !this.mountSequence.isCurrent(mountId)) {
+        if (!this.isConnected || !isCurrent()) {
           mount.remove();
           return;
         }
