@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { VERSION_REQUEST, VERSION_RESPONSE } from '@/worker-version.ts';
-import { CACHE_URL, CACHE_VERSION } from '@/serviceworker.ts';
+import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from '@/worker-version.ts';
+import { HOME_DIRECTORY } from '@/constants.ts';
 
 const mocks = vi.hoisted(() => ({
   cacheAdd: vi.fn(),
@@ -147,9 +147,9 @@ describe('serviceworker', () => {
     expect(mocks.cacheKeys).not.toHaveBeenCalled();
     expect(mocks.skipWaiting).toHaveBeenCalledOnce();
     expect(mocks.cacheOpen).toHaveBeenCalledWith(CACHE_VERSION);
-    expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);
-    expect(mocks.cacheAdd).toHaveBeenCalledWith(`${CACHE_URL}initialize.js`);
-    expect(mocks.cacheAdd).not.toHaveBeenCalledWith(`${CACHE_URL}search_core_bg.wasm`);
+    expect(mocks.cacheAdd).toHaveBeenCalledWith(`${HOME_DIRECTORY}favicon.png`);
+    expect(mocks.cacheAdd).toHaveBeenCalledWith(`${HOME_DIRECTORY}initialize.js`);
+    expect(mocks.cacheAdd).not.toHaveBeenCalledWith(`${HOME_DIRECTORY}search_core_bg.wasm`);
   });
 
   it('claims clients, enables navigation preload, and deletes old versioned caches', async () => {
@@ -253,7 +253,7 @@ describe('serviceworker', () => {
     const { event, respondWith } = makeEvent(createRequest(`https://example.test/${file}`, 'image'));
     const { response } = createResponse();
     mocks.cacheMatch.mockImplementation(async (key: Request | string) =>
-      key === `${CACHE_URL}favicon.png` ? response : undefined,
+      key === `${HOME_DIRECTORY}favicon.png` ? response : undefined,
     );
     mocks.fetch.mockRejectedValue(new Error('offline'));
 
@@ -271,7 +271,7 @@ describe('serviceworker', () => {
     handlers.get('fetch')?.(event);
 
     await expect(respondWith.mock.calls[0]?.[0]).rejects.toBe(error);
-    expect(mocks.cacheMatch).toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);
+    expect(mocks.cacheMatch).toHaveBeenCalledWith(`${HOME_DIRECTORY}favicon.png`);
   });
 
   it('leaves ordinary images uncached', async () => {
@@ -293,14 +293,14 @@ describe('serviceworker', () => {
     const { event, respondWith } = makeEvent(request);
     const error = new Error('offline');
     mocks.cacheMatch.mockImplementation(async (key: Request | string) =>
-      key === `${CACHE_URL}favicon.png` ? createResponse().response : undefined,
+      key === `${HOME_DIRECTORY}favicon.png` ? createResponse().response : undefined,
     );
     mocks.fetch.mockRejectedValue(error);
 
     handlers.get('fetch')?.(event);
 
     await expect(respondWith.mock.calls[0]?.[0]).rejects.toBe(error);
-    expect(mocks.cacheMatch).not.toHaveBeenCalledWith(`${CACHE_URL}favicon.png`);
+    expect(mocks.cacheMatch).not.toHaveBeenCalledWith(`${HOME_DIRECTORY}favicon.png`);
   });
 
   it('does not cache HTTP errors or partial responses, and can fetch the resource again', async () => {

@@ -1,4 +1,6 @@
-export const ROOT_PATH = `${globalThis.location.origin}/commentary/`;
+export const HOME_DIRECTORY = '/commentary/';
+export const ROOT_PATH = `${globalThis.location.origin}${HOME_DIRECTORY}`;
+
 export const CONTENT_READY = 'content-ready';
 
 // Set the same value as the `breakpoint-ui-wide` used in CSS.

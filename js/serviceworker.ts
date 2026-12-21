@@ -1,9 +1,7 @@
 import { CACHE_VERSION, VERSION_REQUEST, VERSION_RESPONSE } from './worker-version.ts';
+import { HOME_DIRECTORY } from './constants.ts';
 
 declare const self: ServiceWorkerGlobalScope;
-
-export { CACHE_VERSION };
-export const CACHE_URL = '/commentary/';
 
 const FALLBACK_IMAGE = 'favicon.png';
 
@@ -51,7 +49,7 @@ self.addEventListener('install', (event: ExtendableEvent): void => {
 
       await Promise.all(
         installList.map(path =>
-          cache.add(CACHE_URL + path).catch(e => {
+          cache.add(HOME_DIRECTORY + path).catch(e => {
             console.warn('Precache failed:', path, e);
           }),
         ),
@@ -94,7 +92,7 @@ const normalizeUrl = (request: Request, url: URL): Request => {
 
   // Rewrite the code to always use the top-level directory.
   if (fileName && useCacheFiles.has(fileName)) {
-    return new Request(self.location.origin + CACHE_URL + fileName);
+    return new Request(self.location.origin + HOME_DIRECTORY + fileName);
   }
 
   return request;
@@ -145,12 +143,13 @@ const handleRequest = async (event: FetchEvent, request: Request, url: URL): Net
   }
 
   let response: Response;
+
   try {
     response = (await preload) ?? (await fetch(request));
   } catch (error) {
     // URL normalization can replace the request and lose its original destination.
     if (event.request.destination === 'image') {
-      const fallback = await caches.match(`${CACHE_URL}${FALLBACK_IMAGE}`);
+      const fallback = await caches.match(`${HOME_DIRECTORY}${FALLBACK_IMAGE}`);
 
       if (fallback) {
         return fallback;
