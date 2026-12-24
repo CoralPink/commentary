@@ -1,4 +1,4 @@
-export default (() => {
+const navigationState = (() => {
   let url = new URL(location.href);
 
   return {
@@ -15,3 +15,5 @@ export default (() => {
     },
   };
 })();
+
+export default navigationState;

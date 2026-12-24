@@ -13,7 +13,7 @@ type ToastAPI = {
   [K in ToastVariant]: ToastAction;
 };
 
-export default ((): ToastAPI => {
+const toast = ((): ToastAPI => {
   const api = {
     container: null as HTMLDivElement | null,
     DURATION_DEFAULT: 4000,
@@ -63,3 +63,5 @@ export default ((): ToastAPI => {
 
   return Object.assign({ bake: api.bake.bind(api) }, Object.fromEntries(VARIANTS.map(v => [v, api.make(v)])));
 })();
+
+export default toast;

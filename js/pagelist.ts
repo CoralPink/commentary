@@ -5,7 +5,7 @@ import { setHTML } from './utils/html-sanitizer.ts';
 
 const PAGE_LIST = `${ROOT_PATH}pagelist.html`;
 
-export default (() => {
+const pagelist = (() => {
   let isPageListLoadSuccess = false;
 
   return {
@@ -28,3 +28,5 @@ export default (() => {
     },
   };
 })();
+
+export default pagelist;
