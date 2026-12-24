@@ -17,7 +17,7 @@ env:
   # renovate: datasource=npm depName=vlt
   VLT_VERSION: '1.10.1'
   # renovate: datasource=github-releases depName=wasm-bindgen/wasm-bindgen
-  WASM_BINDGEN_VERSION: '0.2.130'
+  WASM_BINDGEN_VERSION: '0.2.131'
 
   WASM_SHARED_KEY: wasm-rs-v1
 
