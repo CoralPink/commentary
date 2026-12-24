@@ -33,32 +33,32 @@ const checkURL = (url: URL): boolean =>
   url.origin + url.pathname === globalThis.location.origin + globalThis.location.pathname;
 
 export class SearchResults extends HTMLElement {
-  private currentFocus: HTMLElement | null = null;
-  private controller: AbortController | null = null;
+  #currentFocus: HTMLElement | null = null;
+  #controller: AbortController | null = null;
 
   connectedCallback(): void {
-    if (this.controller !== null) {
+    if (this.#controller !== null) {
       return;
     }
 
-    this.controller = new AbortController();
+    this.#controller = new AbortController();
 
-    this.addEventListener('keydown', this.handleKeydown, {
+    this.addEventListener('keydown', this.#handleKeydown, {
       passive: false,
-      signal: this.controller.signal,
+      signal: this.#controller.signal,
     });
 
-    this.addEventListener('click', this.handleClick, {
+    this.addEventListener('click', this.#handleClick, {
       passive: true,
-      signal: this.controller.signal,
+      signal: this.#controller.signal,
     });
   }
 
   disconnectedCallback(): void {
-    this.controller?.abort();
-    this.controller = null;
+    this.#controller?.abort();
+    this.#controller = null;
 
-    this.currentFocus = null;
+    this.#currentFocus = null;
   }
 
   public update(html: string): void {
@@ -100,7 +100,7 @@ export class SearchResults extends HTMLElement {
     this.replaceChildren(fragment);
   }
 
-  private open(result: HTMLElement): void {
+  #open(result: HTMLElement): void {
     const href = result.dataset['href'];
 
     if (href === undefined) {
@@ -116,17 +116,17 @@ export class SearchResults extends HTMLElement {
     navigation.navigate(url);
   }
 
-  private updateFocus(result: HTMLElement): boolean {
-    if (this.currentFocus === result) {
+  #updateFocus(result: HTMLElement): boolean {
+    if (this.#currentFocus === result) {
       return false;
     }
 
-    if (this.currentFocus !== null) {
-      this.currentFocus.ariaSelected = null;
+    if (this.#currentFocus !== null) {
+      this.#currentFocus.ariaSelected = null;
     }
 
     result.ariaSelected = 'true';
-    this.currentFocus = result;
+    this.#currentFocus = result;
 
     getSearchBar().ariaActiveDescendantElement = result;
 
@@ -141,10 +141,10 @@ export class SearchResults extends HTMLElement {
     }
 
     result.focus();
-    this.updateFocus(result);
+    this.#updateFocus(result);
   }
 
-  private moveFocus(result: Element | null): void {
+  #moveFocus(result: Element | null): void {
     if (!(result instanceof HTMLElement)) {
       return;
     }
@@ -154,10 +154,10 @@ export class SearchResults extends HTMLElement {
     }
 
     result.focus();
-    this.updateFocus(result);
+    this.#updateFocus(result);
   }
 
-  private handleKeydown = (ev: KeyboardEvent): void => {
+  #handleKeydown = (ev: KeyboardEvent): void => {
     const result = ev.target;
 
     if (!(result instanceof HTMLElement)) {
@@ -171,7 +171,7 @@ export class SearchResults extends HTMLElement {
     switch (ev.key) {
       case 'ArrowDown':
         ev.preventDefault();
-        this.moveFocus(result.nextElementSibling);
+        this.#moveFocus(result.nextElementSibling);
         break;
 
       case 'ArrowUp': {
@@ -180,7 +180,7 @@ export class SearchResults extends HTMLElement {
         const previous = result.previousElementSibling;
 
         if (previous !== null) {
-          this.moveFocus(previous);
+          this.#moveFocus(previous);
         } else {
           getSearchBar().focus();
         }
@@ -188,12 +188,12 @@ export class SearchResults extends HTMLElement {
       }
 
       case 'Enter':
-        this.open(result);
+        this.#open(result);
         break;
     }
   };
 
-  private handleClick = (ev: MouseEvent): void => {
+  #handleClick = (ev: MouseEvent): void => {
     const target = ev.target;
 
     if (!(target instanceof HTMLElement)) {
@@ -206,11 +206,11 @@ export class SearchResults extends HTMLElement {
       return;
     }
 
-    if (this.updateFocus(result)) {
+    if (this.#updateFocus(result)) {
       return;
     }
 
-    this.open(result);
+    this.#open(result);
   };
 
   public focusAndSelect(): void {
@@ -221,7 +221,7 @@ export class SearchResults extends HTMLElement {
     }
 
     first.focus();
-    this.updateFocus(first);
+    this.#updateFocus(first);
   }
 
   public clear(): void {

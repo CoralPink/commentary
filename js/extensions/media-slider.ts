@@ -68,19 +68,19 @@ const getThumbnail = (media: CompatibleMedia): string => {
 };
 
 class MediaSlider extends HTMLElement {
-  private mediaContainer: HTMLDivElement;
+  #mediaContainer: HTMLDivElement;
 
-  private medias: CompatibleMedia[] = [];
-  private indicatorButtons: HTMLButtonElement[] = [];
+  #medias: CompatibleMedia[] = [];
+  #indicatorButtons: HTMLButtonElement[] = [];
 
-  private abortController = new AbortController();
-  private observer: IntersectionObserver | undefined;
-  private controls: HTMLDivElement | undefined;
+  #abortController = new AbortController();
+  #observer: IntersectionObserver | undefined;
+  #controls: HTMLDivElement | undefined;
 
-  private index = 0;
-  private mediaMaxWidth = 0;
+  #index = 0;
+  #mediaMaxWidth = 0;
 
-  private visibilityObserver: IntersectionObserver | undefined;
+  #visibilityObserver: IntersectionObserver | undefined;
 
   constructor() {
     super();
@@ -98,15 +98,15 @@ class MediaSlider extends HTMLElement {
     const shadow = this.attachShadow({ mode: 'open' });
     shadow.append(link, media);
 
-    this.mediaContainer = media;
+    this.#mediaContainer = media;
   }
 
-  private scrollToSlide(next: number): void {
+  #scrollToSlide(next: number): void {
     if (document.fullscreenElement) {
       return;
     }
 
-    const len = this.medias.length;
+    const len = this.#medias.length;
 
     if (len === 0) {
       return;
@@ -114,13 +114,13 @@ class MediaSlider extends HTMLElement {
 
     const index = ((next % len) + len) % len;
 
-    this.mediaContainer.scrollTo({
-      left: this.mediaContainer.clientWidth * index,
+    this.#mediaContainer.scrollTo({
+      left: this.#mediaContainer.clientWidth * index,
       behavior: 'smooth',
     });
   }
 
-  private createArrow(direction: Direction): HTMLDivElement {
+  #createArrow(direction: Direction): HTMLDivElement {
     const arrow = document.createElement('div');
 
     arrow.classList.add(CLASS_ARROW);
@@ -129,159 +129,159 @@ class MediaSlider extends HTMLElement {
     arrow.addEventListener(
       'click',
       (): void => {
-        this.scrollToSlide(this.index + (direction === DIRECTION_PREV ? -1 : 1));
+        this.#scrollToSlide(this.#index + (direction === DIRECTION_PREV ? -1 : 1));
       },
       {
         passive: true,
-        signal: this.abortController.signal,
+        signal: this.#abortController.signal,
       },
     );
 
     return arrow;
   }
 
-  private setupMedia(media: HTMLVideoElement | YouTubeMediaElement): void {
+  #setupMedia(media: HTMLVideoElement | YouTubeMediaElement): void {
     media.addEventListener(
       MEDIA_STOP,
       () => {
         media.pause();
       },
-      { signal: this.abortController.signal },
+      { signal: this.#abortController.signal },
     );
 
     media.addEventListener(
       'ended',
       () => {
-        this.scrollToSlide(this.index + 1);
+        this.#scrollToSlide(this.#index + 1);
       },
       {
         passive: true,
-        signal: this.abortController.signal,
+        signal: this.#abortController.signal,
       },
     );
   }
 
-  private createSlider(): void {
-    this.abortController = new AbortController();
-    this.medias = Array.from(this.querySelectorAll<CompatibleMedia>(SELECTOR_MEDIA));
+  #createSlider(): void {
+    this.#abortController = new AbortController();
+    this.#medias = Array.from(this.querySelectorAll<CompatibleMedia>(SELECTOR_MEDIA));
 
-    if (this.medias.length === 0) {
+    if (this.#medias.length === 0) {
       console.warn('No video or image elements found inside the media slider.');
       return;
     }
 
-    this.initializeSlideLayout();
+    this.#initializeSlideLayout();
 
     const controls = document.createElement('div');
     controls.classList.add(CLASS_CONTROLS);
-    controls.append(this.createArrow(DIRECTION_PREV), this.createIndicators(), this.createArrow(DIRECTION_NEXT));
+    controls.append(this.#createArrow(DIRECTION_PREV), this.#createIndicators(), this.#createArrow(DIRECTION_NEXT));
 
-    this.controls = controls;
+    this.#controls = controls;
     this.shadowRoot?.append(controls);
 
-    this.observer = new IntersectionObserver(this.handleIntersect, {
-      root: this.mediaContainer,
+    this.#observer = new IntersectionObserver(this.#handleIntersect, {
+      root: this.#mediaContainer,
       threshold: 0.8,
     });
 
-    for (const x of this.medias) {
+    for (const x of this.#medias) {
       if (isPausableMedia(x)) {
-        this.setupMedia(x);
+        this.#setupMedia(x);
       }
 
-      this.observer.observe(x);
+      this.#observer.observe(x);
     }
 
     // Ensure the slider starts from the first item.
-    this.mediaContainer.scrollLeft = 0;
+    this.#mediaContainer.scrollLeft = 0;
   }
 
   connectedCallback(): void {
-    this.visibilityObserver = new IntersectionObserver(
+    this.#visibilityObserver = new IntersectionObserver(
       entries => {
         if (!this.isConnected || !entries.some(entry => entry.isIntersecting)) {
           return;
         }
 
-        this.visibilityObserver?.disconnect();
-        this.visibilityObserver = undefined;
+        this.#visibilityObserver?.disconnect();
+        this.#visibilityObserver = undefined;
 
-        this.createSlider();
+        this.#createSlider();
       },
       {
         rootMargin: '80% 0%',
       },
     );
 
-    this.visibilityObserver.observe(this);
+    this.#visibilityObserver.observe(this);
   }
 
   disconnectedCallback(): void {
-    this.visibilityObserver?.disconnect();
-    this.visibilityObserver = undefined;
+    this.#visibilityObserver?.disconnect();
+    this.#visibilityObserver = undefined;
 
-    this.observer?.disconnect();
-    this.observer = undefined;
+    this.#observer?.disconnect();
+    this.#observer = undefined;
 
-    this.abortController.abort();
+    this.#abortController.abort();
 
-    this.controls?.remove();
-    this.controls = undefined;
+    this.#controls?.remove();
+    this.#controls = undefined;
 
-    this.medias = [];
-    this.indicatorButtons = [];
+    this.#medias = [];
+    this.#indicatorButtons = [];
 
-    this.index = 0;
-    this.mediaMaxWidth = 0;
+    this.#index = 0;
+    this.#mediaMaxWidth = 0;
 
-    this.mediaContainer.style.removeProperty(VARIABLE_SLIDE_WIDTH);
+    this.#mediaContainer.style.removeProperty(VARIABLE_SLIDE_WIDTH);
   }
 
-  private updateSlideWidth(): void {
-    const width = Math.max(...this.medias.map(getMediaWidth), 0);
+  #updateSlideWidth(): void {
+    const width = Math.max(...this.#medias.map(getMediaWidth), 0);
 
-    if (width === this.mediaMaxWidth) {
+    if (width === this.#mediaMaxWidth) {
       return;
     }
 
-    this.mediaContainer.style.setProperty(VARIABLE_SLIDE_WIDTH, `${width}px`);
-    this.mediaMaxWidth = width;
+    this.#mediaContainer.style.setProperty(VARIABLE_SLIDE_WIDTH, `${width}px`);
+    this.#mediaMaxWidth = width;
   }
 
-  private initializeSlideLayout(): void {
-    this.updateSlideWidth();
+  #initializeSlideLayout(): void {
+    this.#updateSlideWidth();
 
     // Account for images that have not finished loading yet.
-    for (const x of this.medias) {
+    for (const x of this.#medias) {
       if (!(x instanceof HTMLImageElement) || x.complete) {
         continue;
       }
 
-      x.addEventListener('load', () => this.updateSlideWidth(), {
+      x.addEventListener('load', () => this.#updateSlideWidth(), {
         once: true,
         passive: true,
-        signal: this.abortController.signal,
+        signal: this.#abortController.signal,
       });
     }
   }
 
-  private stopMedia(index: number): void {
-    const media = this.medias[index];
+  #stopMedia(index: number): void {
+    const media = this.#medias[index];
 
     if (media && isPausableMedia(media)) {
       media.dispatchEvent(new Event(MEDIA_STOP));
     }
   }
 
-  private goTo(next: number): void {
-    if (next === this.index) {
+  #goTo(next: number): void {
+    if (next === this.#index) {
       return;
     }
 
-    this.stopMedia(this.index);
+    this.#stopMedia(this.#index);
 
-    const nextButton = this.indicatorButtons[next];
-    const currentButton = this.indicatorButtons[this.index];
+    const nextButton = this.#indicatorButtons[next];
+    const currentButton = this.#indicatorButtons[this.#index];
 
     if (!nextButton || !currentButton) {
       return;
@@ -290,10 +290,10 @@ class MediaSlider extends HTMLElement {
     nextButton.classList.add(CLASS_ACTIVE);
     currentButton.classList.remove(CLASS_ACTIVE);
 
-    this.index = next;
+    this.#index = next;
   }
 
-  private handleIntersect = (entries: IntersectionObserverEntry[]): void => {
+  #handleIntersect = (entries: IntersectionObserverEntry[]): void => {
     if (document.fullscreenElement) {
       return;
     }
@@ -303,19 +303,19 @@ class MediaSlider extends HTMLElement {
         continue;
       }
 
-      this.goTo(this.medias.indexOf(x.target as CompatibleMedia));
+      this.#goTo(this.#medias.indexOf(x.target as CompatibleMedia));
 
       return;
     }
   };
 
-  private createIndicators(): HTMLDivElement {
+  #createIndicators(): HTMLDivElement {
     const indicators = document.createElement('div');
     const fragment = document.createDocumentFragment();
 
     indicators.classList.add(CLASS_INDICATORS);
 
-    for (const x of this.medias) {
+    for (const x of this.#medias) {
       const button = document.createElement('button');
       const thumbnail = getThumbnail(x);
 
@@ -330,15 +330,15 @@ class MediaSlider extends HTMLElement {
         },
         {
           passive: true,
-          signal: this.abortController.signal,
+          signal: this.#abortController.signal,
         },
       );
 
       fragment.append(button);
-      this.indicatorButtons.push(button);
+      this.#indicatorButtons.push(button);
     }
 
-    const firstButton = this.indicatorButtons[0];
+    const firstButton = this.#indicatorButtons[0];
 
     if (!firstButton) {
       throw new Error('createIndicators: Index 0 is invalid');
