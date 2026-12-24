@@ -16,7 +16,7 @@ type IdleQueue = IdleTask[];
  * for up to {@link FRAME_BUDGET} milliseconds per message. It is not a true
  * browser idle-period signal; it only provides a bounded time budget.
  */
-export default (() => {
+const emulateIdleCallback = (() => {
   const handles = createSequence();
 
   let scheduled = false;
@@ -90,3 +90,5 @@ export default (() => {
     },
   };
 })();
+
+export default emulateIdleCallback;
