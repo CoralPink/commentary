@@ -96,10 +96,10 @@ const loadYouTubeApi = (): Promise<YouTubeApi> => {
 };
 
 class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
-  private player?: YouTubePlayer;
-  private readonly mountSequence = createSequence();
+  #player: YouTubePlayer | undefined;
+  readonly #mountSequence = createSequence();
 
-  private visibilityObserver: IntersectionObserver | undefined;
+  #visibilityObserver: IntersectionObserver | undefined;
 
   constructor() {
     super();
@@ -112,7 +112,7 @@ class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
     shadow.append(link);
   }
 
-  private createPlayer(): void {
+  #createPlayer(): void {
     const id = this.dataset['id'];
 
     if (id === undefined) {
@@ -123,7 +123,7 @@ class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
     const mount = document.createElement('div');
     this.shadowRoot!.append(mount);
 
-    const isCurrent = this.mountSequence.guard();
+    const isCurrent = this.#mountSequence.guard();
 
     void loadYouTubeApi()
       .then(({ Player, PlayerState }) => {
@@ -132,7 +132,7 @@ class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
           return;
         }
 
-        this.player = new Player(mount, {
+        this.#player = new Player(mount, {
           videoId: id,
           playerVars: PLAYER_VARS,
           events: {
@@ -151,37 +151,37 @@ class YouTubeVideo extends HTMLElement implements YouTubeMediaElement {
   }
 
   connectedCallback(): void {
-    this.visibilityObserver = new IntersectionObserver(
+    this.#visibilityObserver = new IntersectionObserver(
       entries => {
         if (!entries.some(entry => entry.isIntersecting)) {
           return;
         }
 
-        this.visibilityObserver?.disconnect();
-        this.visibilityObserver = undefined;
+        this.#visibilityObserver?.disconnect();
+        this.#visibilityObserver = undefined;
 
-        this.createPlayer();
+        this.#createPlayer();
       },
       {
         threshold: 0.1,
       },
     );
 
-    this.visibilityObserver.observe(this);
+    this.#visibilityObserver.observe(this);
   }
 
   pause(): void {
-    this.player?.pauseVideo();
+    this.#player?.pauseVideo();
   }
 
   disconnectedCallback(): void {
-    this.visibilityObserver?.disconnect();
-    this.visibilityObserver = undefined;
+    this.#visibilityObserver?.disconnect();
+    this.#visibilityObserver = undefined;
 
-    this.mountSequence.invalidate();
-    this.player?.destroy();
+    this.#mountSequence.invalidate();
+    this.#player?.destroy();
 
-    delete this.player;
+    this.#player = undefined;
 
     this.shadowRoot!.querySelector('div')?.remove();
   }
