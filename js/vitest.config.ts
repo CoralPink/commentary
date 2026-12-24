@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  define: { ENABLE_UUID_FALLBACK: true },
   resolve: {
     alias: [
       {

@@ -28,7 +28,7 @@ cp pkg/search_core_bg.wasm ../../src
 popd
 
 pushd js
-vlt run bundle
+UUID_FALLBACK=1 vlt run bundle
 cp -r dist/. ../src/
 popd
 

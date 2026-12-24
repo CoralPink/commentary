@@ -1,5 +1,7 @@
 import { defineConfig, type LogLevel, type LogOrStringHandler, type RolldownOptions, type RollupLog } from 'rolldown';
 
+declare const process: { env: { UUID_FALLBACK?: string } };
+
 const ENTRIES = [
   { name: 'initialize', input: './initialize.ts' },
   { name: 'navigation', input: './navigation.ts' },
@@ -20,6 +22,11 @@ const fatalLevels = new Set(['warn', 'error']);
 
 const makeConfig = ({ name, input }: (typeof ENTRIES)[number]): RolldownOptions => ({
   input,
+  transform: {
+    define: {
+      ENABLE_UUID_FALLBACK: String(process.env.UUID_FALLBACK === '1'),
+    },
+  },
   output: {
     dir: OUT_DIR,
     entryFileNames: `${name}.js`,
