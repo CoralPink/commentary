@@ -1,8 +1,8 @@
 [package]
 name = "search-core"
-version = "3.1.0"
+version = "3.2.0"
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.101"
 description = "This is the WebAssembly code used on this site."
 homepage = "https://github.com/CoralPink"
 repository = "https://github.com/CoralPink/commentary"
@@ -19,6 +19,7 @@ lto = "fat"
 opt-level = "z"
 codegen-units = 1
 panic = "abort"
+trim-paths = "object"
 
 [dependencies]
 bumpalo = { version = "=3.20.4", features = ["collections"] }
