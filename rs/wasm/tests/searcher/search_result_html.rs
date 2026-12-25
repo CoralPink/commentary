@@ -172,10 +172,30 @@ fn skips_hits_without_a_corresponding_url() {
 
 #[test]
 fn percent_encodes_query_terms_using_rfc3986_unreserved_characters() {
-    let mut builder = SearchResultHtmlBuilder::new_for_results(1);
-    builder.write_mark(&["c++".into(), "東京".into()]);
+    let mark = SearchResultHtmlBuilder::encode_mark(&["c++".into(), "東京".into()]);
+    assert_eq!(mark, "?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC");
+}
 
-    assert_eq!(builder.html.as_bytes(), b"?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC");
+#[test]
+fn mark_is_shared_across_links_and_refreshed_for_each_search() {
+    let docs = [
+        DocObject::dummy("0", "rust 東京 c++", "First"),
+        DocObject::dummy("1", "東京 c++ rust", "Second"),
+    ];
+    let urls = vec!["one.html#a".into(), "two.html#b".into()];
+    let mut builder = SearchResultHtmlBuilder::new_for_results(2);
+
+    for (terms, expected) in [
+        (vec!["c++".into(), "東京".into()], "?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC"),
+        (vec!["rust".into()], "?mark=rust"),
+    ] {
+        builder.clear();
+        let hits = HitScorer::new(&terms).compute(docs.iter());
+        assert_eq!(builder.build_search_result("/", &urls, hits, &terms), 2);
+        let html = std::str::from_utf8(builder.html.as_bytes()).unwrap();
+        assert!(html.contains(&format!("/one.html{expected}#a")));
+        assert!(html.contains(&format!("/two.html{expected}#b")));
+    }
 }
 
 #[test]
