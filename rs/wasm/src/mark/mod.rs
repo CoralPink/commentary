@@ -87,7 +87,8 @@ where
         let start = to_utf16(p);
         let end = to_utf16(cursor);
 
-        if terms.iter().any(|x| sentence.to_lowercase().contains(x)) {
+        let lower = sentence.to_lowercase();
+        if terms.iter().any(|term| lower.contains(term)) {
             range.push(Utf16Range {
                 start,
                 end,
