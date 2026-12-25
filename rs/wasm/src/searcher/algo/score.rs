@@ -81,20 +81,12 @@ fn bonus_cjk(curr: &CharClass, _prev: &Option<CharClass>) -> isize {
     }
 }
 
-fn bonus_query_match(q: &CharClass, t: &CharClass) -> isize {
-    match (q, t) {
-        (CharClass::Kanji, CharClass::Kanji) => 10,
-        (CharClass::Katakana, CharClass::Katakana) => 8,
-        (CharClass::Hiragana, CharClass::Hiragana) => 6,
-
-        (CharClass::Hiragana, CharClass::Kanji) => 5,
-
-        (CharClass::Katakana, CharClass::Hiragana) => 4,
-        (CharClass::Hiragana, CharClass::Katakana) => 4,
-
-        (CharClass::Lowercase, CharClass::Lowercase) => 6,
-        (CharClass::Uppercase, CharClass::Uppercase) => 6,
-
+// Matching already guarantees equality apart from ASCII case.
+fn bonus_query_match(curr: &CharClass) -> isize {
+    match curr {
+        CharClass::Kanji => 10,
+        CharClass::Katakana => 8,
+        CharClass::Hiragana | CharClass::Lowercase | CharClass::Uppercase => 6,
         _ => 0,
     }
 }
@@ -110,14 +102,11 @@ pub fn compute(query: &str, text: &str) -> usize {
     let mut score: isize = 0;
     let mut prev = text[..start].chars().next_back().map(CharClass::classify);
 
-    for (idx, (query_char, text_char)) in query.chars().zip(matched.chars()).enumerate() {
+    for (idx, text_char) in matched.chars().enumerate() {
         let cur = CharClass::classify(text_char);
 
         score += SCORE_MATCH;
-        score += bonus_query_match(
-            &CharClass::classify(query_char.to_ascii_lowercase()),
-            &CharClass::classify(text_char.to_ascii_lowercase()),
-        );
+        score += bonus_query_match(&cur);
         score += bonus_boundary(&cur, &prev);
         score += bonus_matrix(&cur, &prev);
         score += bonus_cjk(&cur, &prev);

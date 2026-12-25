@@ -53,13 +53,19 @@ fn compute_rewards_each_consecutive_character_after_the_first() {
 }
 
 #[test]
+fn compute_preserves_case_boundaries_in_the_original_text() {
+    assert_eq!(compute("ab", "aB"), 55);
+    assert_eq!(compute("AB", "ab"), 49);
+}
+
+#[test]
 fn test_bonus_query_match() {
-    assert_eq!(bonus_query_match(&CharClass::Kanji, &CharClass::Kanji), 10);
-    assert_eq!(bonus_query_match(&CharClass::Hiragana, &CharClass::Kanji), 5);
-    assert_eq!(bonus_query_match(&CharClass::Katakana, &CharClass::Hiragana), 4);
-    assert_eq!(bonus_query_match(&CharClass::Lowercase, &CharClass::Lowercase), 6);
-    assert_eq!(bonus_query_match(&CharClass::Uppercase, &CharClass::Uppercase), 6);
-    assert_eq!(bonus_query_match(&CharClass::Other, &CharClass::Other), 0);
+    assert_eq!(bonus_query_match(&CharClass::Kanji), 10);
+    assert_eq!(bonus_query_match(&CharClass::Katakana), 8);
+    assert_eq!(bonus_query_match(&CharClass::Hiragana), 6);
+    assert_eq!(bonus_query_match(&CharClass::Lowercase), 6);
+    assert_eq!(bonus_query_match(&CharClass::Uppercase), 6);
+    assert_eq!(bonus_query_match(&CharClass::Other), 0);
 }
 
 #[test]
