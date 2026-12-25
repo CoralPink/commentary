@@ -146,6 +146,7 @@ fn extract_window(tokens: &[HighlightedToken]) -> Range<usize> {
 ///
 /// # Note
 /// This function bridges raw search matches and UI-level excerpt selection.
+#[optimize(speed)]
 pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Range<usize> {
     let bump = Bump::new();
     let capacity =
@@ -206,6 +207,7 @@ pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Ra
 /// # Notes
 /// This function is used as the foundation for highlight detection
 /// before token-level scoring and window extraction.
+#[optimize(speed)]
 pub fn get_hitranges(body: &str, normalized_terms: &[String]) -> Vec<Range<usize>> {
     let mut vec = Vec::with_capacity(normalized_terms.len() * RANGES_ROUGH_GUIDE);
 

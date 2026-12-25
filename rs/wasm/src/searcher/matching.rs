@@ -1,6 +1,7 @@
 use memchr::{memchr, memchr2};
 
 /// Finds a substring, ignoring ASCII letter case.
+#[optimize(speed)]
 pub fn find_ascii_case_insensitive(text: &str, term: &str, offset: usize) -> Option<usize> {
     let text_bytes = text.as_bytes();
     let term_bytes = term.as_bytes();

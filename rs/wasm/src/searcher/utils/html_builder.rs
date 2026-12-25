@@ -25,6 +25,7 @@ impl HtmlBuilder {
         self.buf.extend_from_slice(bytes);
     }
 
+    #[optimize(speed)]
     pub fn write_text(&mut self, text: &str) {
         let bytes = text.as_bytes();
 
