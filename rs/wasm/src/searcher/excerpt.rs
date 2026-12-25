@@ -148,7 +148,9 @@ fn extract_window(tokens: &[HighlightedToken]) -> Range<usize> {
 /// This function bridges raw search matches and UI-level excerpt selection.
 pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Range<usize> {
     let bump = Bump::new();
-    let mut tokens = BumpVec::with_capacity_in(EXCERPT_TOKENS_MAX, &bump);
+    let capacity =
+        (body.len() / EXCERPT_BYTES_PER_TOKEN).clamp(EXCERPT_MIN_INITIAL_CAPACITY, EXCERPT_MAX_INITIAL_CAPACITY);
+    let mut tokens = BumpVec::with_capacity_in(capacity, &bump);
     let mut hit_range_idx = 0;
 
     for (position, text) in body.unicode_word_indices() {
