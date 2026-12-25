@@ -46,9 +46,10 @@ fn test_bonus_cjk() {
 }
 
 #[test]
-fn test_bonus_distance() {
-    assert_eq!(bonus_distance(5, None), 0);
-    assert_eq!(bonus_distance(6, Some(5)), BONUS_CONSECUTIVE);
+fn compute_rewards_each_consecutive_character_after_the_first() {
+    assert_eq!(compute("a", "a"), 22);
+    assert_eq!(compute("aa", "aa"), 49);
+    assert_eq!(compute("猫猫", "猫猫"), 187);
 }
 
 #[test]
