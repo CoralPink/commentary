@@ -1,5 +1,5 @@
 use super::*;
-use crate::searcher::{doc::DocObject, hits::HitScorer};
+use crate::searcher::{doc::DocObject, hits};
 
 fn render(body: &str, terms: &[String]) -> String {
     let doc = DocObject::dummy("999", body, "dam » my");
@@ -157,7 +157,7 @@ fn renders_result_links_labels_scores_and_encoded_mark_terms() {
     let docs = [DocObject::dummy("0", "rust & <unsafe>", "Manual <Root>")];
     let urls = vec!["guide.html#intro".to_string()];
     let terms = vec!["rust".to_string()];
-    let hits = HitScorer::new(&terms).compute(docs.iter());
+    let hits = hits::compute(&terms, &docs);
     let mut builder = SearchResultHtmlBuilder::new_for_results(1);
 
     let rendered = builder.build_search_result("/root/", &urls, hits, &terms);
@@ -176,7 +176,7 @@ fn skips_hits_without_a_corresponding_url() {
     let docs = [DocObject::dummy("4", "rust", "Manual")];
     let urls = vec!["guide.html".to_string()];
     let terms = vec!["rust".to_string()];
-    let hits = HitScorer::new(&terms).compute(docs.iter());
+    let hits = hits::compute(&terms, &docs);
     let mut builder = SearchResultHtmlBuilder::new_for_results(1);
 
     assert_eq!(builder.build_search_result("/", &urls, hits, &terms), 0);
@@ -203,7 +203,7 @@ fn mark_is_shared_across_links_and_refreshed_for_each_search() {
         (vec!["rust".into()], "?mark=rust"),
     ] {
         builder.clear();
-        let hits = HitScorer::new(&terms).compute(docs.iter());
+        let hits = hits::compute(&terms, &docs);
         assert_eq!(builder.build_search_result("/", &urls, hits, &terms), 2);
         let html = std::str::from_utf8(builder.html.as_bytes()).unwrap();
         assert!(html.contains(&format!("/one.html{expected}#a")));

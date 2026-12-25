@@ -15,7 +15,7 @@ fn make_doc(id: &str, body: &str, breadcrumbs: &str) -> Object {
 }
 
 #[wasm_bindgen_test]
-fn converts_object_map_to_documents_and_computes_lowercase_fields() {
+fn converts_object_map_to_documents_preserving_original_case() {
     let docs = Object::new();
     let doc = make_doc("7", "Rust Search", "Guide » Rust");
     Reflect::set(&docs, &JsValue::from_str("7"), doc.as_ref()).unwrap();
@@ -24,8 +24,8 @@ fn converts_object_map_to_documents_and_computes_lowercase_fields() {
 
     assert_eq!(parsed.len(), 1);
     assert_eq!(parsed[0].id, "7");
-    assert_eq!(parsed[0].body_lower, "rust search");
-    assert_eq!(parsed[0].breadcrumbs_lower, "guide » rust");
+    assert_eq!(parsed[0].body, "Rust Search");
+    assert_eq!(parsed[0].breadcrumbs, "Guide » Rust");
 }
 
 #[wasm_bindgen_test]

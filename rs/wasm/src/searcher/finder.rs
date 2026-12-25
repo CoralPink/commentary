@@ -9,7 +9,7 @@ use wasm_bindgen::prelude::*;
 /// It includes methods for initializing the searcher, executing searches,
 /// perfrom a search, and return the serch results as an HTML string.
 use crate::searcher::constants::*;
-use crate::searcher::{doc::DocObject, hits::HitScorer, search_result_html::SearchResultHtmlBuilder};
+use crate::searcher::{doc::DocObject, hits, search_result_html::SearchResultHtmlBuilder};
 
 #[wasm_bindgen]
 pub struct Finder {
@@ -49,7 +49,7 @@ impl Finder {
             .map(str::to_ascii_lowercase)
             .collect();
 
-        let results = HitScorer::new(&normalized_terms).compute(self.store_doc.iter());
+        let results = hits::compute(&normalized_terms, &self.store_doc);
 
         let mut builder = self.result_html_builder.borrow_mut();
         builder.clear();

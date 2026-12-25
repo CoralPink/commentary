@@ -9,7 +9,7 @@ fn filters_unmatched_and_non_numeric_document_ids() {
     ];
     let terms = vec!["rust".to_string()];
 
-    let hits: Vec<_> = HitScorer::new(&terms).compute(docs.iter()).into_iter().collect();
+    let hits: Vec<_> = compute(&terms, &docs).into_iter().collect();
     assert_eq!(hits.len(), 1);
     assert_eq!(hits[0].id, 1);
 }
@@ -23,11 +23,7 @@ fn requires_every_term_but_ignores_term_order() {
     ];
     let terms = vec!["太".to_string(), "郎".to_string()];
 
-    let mut ids: Vec<_> = HitScorer::new(&terms)
-        .compute(docs.iter())
-        .into_iter()
-        .map(|hit| hit.id)
-        .collect();
+    let mut ids: Vec<_> = compute(&terms, &docs).into_iter().map(|hit| hit.id).collect();
     ids.sort_unstable();
 
     assert_eq!(ids, vec![1, 3]);
@@ -41,11 +37,7 @@ fn a_single_term_requires_a_contiguous_match() {
     ];
     let terms = vec!["太郎".to_string()];
 
-    let ids: Vec<_> = HitScorer::new(&terms)
-        .compute(docs.iter())
-        .into_iter()
-        .map(|hit| hit.id)
-        .collect();
+    let ids: Vec<_> = compute(&terms, &docs).into_iter().map(|hit| hit.id).collect();
 
     assert_eq!(ids, vec![2]);
 }
@@ -58,11 +50,7 @@ fn sorts_equal_scores_by_numeric_id() {
     ];
     let terms = vec!["rust".to_string()];
 
-    let ids: Vec<_> = HitScorer::new(&terms)
-        .compute(docs.iter())
-        .into_iter()
-        .map(|hit| hit.id)
-        .collect();
+    let ids: Vec<_> = compute(&terms, &docs).into_iter().map(|hit| hit.id).collect();
 
     assert_eq!(ids, vec![2, 10]);
 }
@@ -75,11 +63,7 @@ fn ranks_a_short_matching_header_above_a_body_only_match() {
     ];
     let terms = vec!["rust".to_string()];
 
-    let ids: Vec<_> = HitScorer::new(&terms)
-        .compute(docs.iter())
-        .into_iter()
-        .map(|hit| hit.id)
-        .collect();
+    let ids: Vec<_> = compute(&terms, &docs).into_iter().map(|hit| hit.id).collect();
 
     assert_eq!(ids.first(), Some(&1));
 }
@@ -91,7 +75,7 @@ fn enforces_the_result_limit() {
         .collect();
     let terms = vec!["rust".to_string()];
 
-    let hits: Vec<_> = HitScorer::new(&terms).compute(docs.iter()).into_iter().collect();
+    let hits: Vec<_> = compute(&terms, &docs).into_iter().collect();
     assert_eq!(hits.len(), LIMIT_RESULTS);
     assert_eq!(hits.first().map(|hit| hit.id), Some(0));
     assert_eq!(hits.last().map(|hit| hit.id), Some(99));
@@ -100,14 +84,21 @@ fn enforces_the_result_limit() {
 #[test]
 fn returns_no_hits_for_empty_terms_or_documents() {
     let docs = [DocObject::dummy("0", "rust search", "Guide")];
-    assert_eq!(HitScorer::new(&[]).compute(docs.iter()).into_iter().count(), 0);
+    assert_eq!(compute(&[], &docs).into_iter().count(), 0);
 
     let terms = vec!["rust".to_string()];
-    assert_eq!(
-        HitScorer::new(&terms)
-            .compute(std::iter::empty::<&DocObject>())
-            .into_iter()
-            .count(),
-        0
-    );
+    assert_eq!(compute(&terms, &[]).into_iter().count(), 0);
+}
+
+#[test]
+fn matches_original_non_ascii_initials_and_ignores_ascii_case_across_fields() {
+    let docs = [
+        DocObject::dummy("0", "École", "Guide » RUST"),
+        DocObject::dummy("1", "école", "Guide » RUST"),
+        DocObject::dummy("2", "École", "Guide » Python"),
+    ];
+    let terms = vec!["École".to_string(), "rust".to_string()];
+    let ids: Vec<_> = compute(&terms, &docs).into_iter().map(|hit| hit.id).collect();
+
+    assert_eq!(ids, vec![0]);
 }

@@ -62,74 +62,54 @@ impl<'a> IntoIterator for HitList<'a> {
     }
 }
 
-pub struct HitScorer<'a> {
-    terms: &'a [String],
-    first_chars: Vec<char>,
+fn calc(terms: &[String], doc: &DocObject) -> Option<usize> {
+    let mut score = 0;
+
+    for token in terms {
+        let header_score = get_header_score(token, &doc.breadcrumbs);
+        let body_score = get_body_score(token, &doc.body);
+
+        if header_score == 0 && body_score == 0 {
+            return None;
+        }
+
+        score += header_score + body_score;
+    }
+
+    Some(score)
 }
 
-impl<'a> HitScorer<'a> {
-    pub fn new(terms: &'a [String]) -> Self {
-        let first_chars = terms.iter().filter_map(|t| t.chars().next()).collect();
-
-        Self { terms, first_chars }
+pub fn compute<'a, I>(terms: &[String], docs: I) -> HitList<'a>
+where
+    I: IntoIterator<Item = &'a DocObject>,
+{
+    if terms.is_empty() {
+        return HitList::default();
     }
 
-    fn calc(&self, doc: &DocObject) -> Option<usize> {
-        let mut score = 0;
+    let mut results = Vec::with_capacity(LIMIT_RESULTS / terms.len());
 
-        for token in self.terms.iter().map(|s| s.as_str()) {
-            let header_score = get_header_score(token, &doc.breadcrumbs);
-            let body_score = get_body_score(token, &doc.body);
-
-            if header_score == 0 && body_score == 0 {
-                return None;
-            }
-
-            score += header_score + body_score;
+    for doc in docs {
+        let Some(score) = calc(terms, doc) else {
+            continue;
+        };
+        if score < SCORE_LOWER_LIMIT {
+            continue;
         }
 
-        Some(score)
+        if let Ok(id) = doc.id.parse::<usize>() {
+            results.push(Hit { doc, score, id });
+        }
     }
 
-    pub fn compute<'b, I>(&self, docs: I) -> HitList<'b>
-    where
-        I: IntoIterator<Item = &'b DocObject>,
-    {
-        let mut results = Vec::with_capacity(LIMIT_RESULTS / self.terms.len().max(1));
-
-        for doc in docs {
-            let body = &doc.body_lower;
-            let crumbs = &doc.breadcrumbs_lower;
-
-            if !self
-                .first_chars
-                .iter()
-                .all(|c| body.contains(*c) || crumbs.contains(*c))
-            {
-                continue;
-            }
-
-            let Some(score) = self.calc(doc) else {
-                continue;
-            };
-            if score < SCORE_LOWER_LIMIT {
-                continue;
-            }
-
-            if let Ok(id) = doc.id.parse::<usize>() {
-                results.push(Hit { doc, score, id });
-            }
-        }
-
-        if results.len() > LIMIT_RESULTS {
-            results.select_nth_unstable_by(LIMIT_RESULTS, compare_hits);
-            results.truncate(LIMIT_RESULTS);
-        }
-
-        results.sort_unstable_by(compare_hits);
-
-        HitList(results)
+    if results.len() > LIMIT_RESULTS {
+        results.select_nth_unstable_by(LIMIT_RESULTS, compare_hits);
+        results.truncate(LIMIT_RESULTS);
     }
+
+    results.sort_unstable_by(compare_hits);
+
+    HitList(results)
 }
 
 #[cfg(test)]
