@@ -1,7 +1,5 @@
 use core::fmt::NumBuffer;
 
-use memchr::{memchr2, memchr3};
-
 pub struct HtmlBuilder {
     buf: Vec<u8>,
     num_buf: NumBuffer<usize>,
@@ -30,44 +28,25 @@ impl HtmlBuilder {
     pub fn write_text(&mut self, text: &str) {
         let bytes = text.as_bytes();
 
-        if memchr3(b'&', b'<', b'>', bytes).is_none() && memchr2(b'"', b'\'', bytes).is_none() {
-            self.buf.extend_from_slice(bytes);
-            return;
-        }
+        self.buf.reserve(bytes.len());
+        let mut start = 0;
 
-        self.buf.reserve(text.len());
-        let mut position = 0;
-
-        while position < bytes.len() {
-            let ampersand = memchr3(b'&', b'<', b'>', &bytes[position..]);
-            let quote = memchr2(b'"', b'\'', &bytes[position..]);
-
-            let next = match (ampersand, quote) {
-                (Some(a), Some(b)) => Some(position + a.min(b)),
-                (Some(a), None) => Some(position + a),
-                (None, Some(b)) => Some(position + b),
-                (None, None) => None,
+        for (index, byte) in bytes.iter().enumerate() {
+            let entity: &[u8] = match byte {
+                b'&' => b"&amp;",
+                b'<' => b"&lt;",
+                b'>' => b"&gt;",
+                b'"' => b"&quot;",
+                b'\'' => b"&#39;",
+                _ => continue,
             };
 
-            match next {
-                Some(index) => {
-                    self.buf.extend_from_slice(&bytes[position..index]);
-                    match bytes[index] {
-                        b'&' => self.buf.extend_from_slice(b"&amp;"),
-                        b'<' => self.buf.extend_from_slice(b"&lt;"),
-                        b'>' => self.buf.extend_from_slice(b"&gt;"),
-                        b'"' => self.buf.extend_from_slice(b"&quot;"),
-                        b'\'' => self.buf.extend_from_slice(b"&#39;"),
-                        _ => unreachable!(),
-                    }
-                    position = index + 1;
-                }
-                None => {
-                    self.buf.extend_from_slice(&bytes[position..]);
-                    break;
-                }
-            }
+            self.buf.extend_from_slice(&bytes[start..index]);
+            self.buf.extend_from_slice(entity);
+            start = index + 1;
         }
+
+        self.buf.extend_from_slice(&bytes[start..]);
     }
 
     pub fn open(&mut self, tag: &str) {

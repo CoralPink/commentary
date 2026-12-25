@@ -114,6 +114,19 @@ fn escapes_html_special_characters_in_excerpt_text() {
 }
 
 #[test]
+fn escapes_adjacent_special_characters_and_preserves_utf8_across_writes() {
+    let mut html = HtmlBuilder::with_capacity(0);
+    html.write_text("");
+    html.write_text("東京😊");
+    html.write_text("&&<>\"'終");
+    html.write_text("'\":&");
+    assert_eq!(
+        std::str::from_utf8(html.as_bytes()).unwrap(),
+        "東京😊&amp;&amp;&lt;&gt;&quot;&#39;終&#39;&quot;:&amp;"
+    );
+}
+
+#[test]
 fn finish_encodes_header_and_html_lengths_before_payloads() {
     let mut builder = SearchResultHtmlBuilder::new_for_results(1);
     builder.write_highlighted_excerpt("rust", &["rust".into()]);
