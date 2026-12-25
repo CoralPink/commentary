@@ -1,4 +1,4 @@
-use crate::searcher::{algo::score, constants::*, doc::DocObject};
+use crate::searcher::{algo::score, constants::*, doc::DocObject, matching::find_ascii_case_insensitive};
 
 /// Character used to split header breadcrumbs
 const SCORE_HEADER_PARSE: char = '»';
@@ -9,28 +9,16 @@ const SCORE_HEADER_PARSE: char = '»';
 ///
 /// # Arguments
 /// * `term` - The search term to match
-/// * `breadcrumbs` - The document header path with sections separated by '»'
-///
-/// # Returns
-/// A weighted score with higher values for shorter headers
-fn get_header_score(term: &str, breadcrumbs: &str) -> usize {
-    breadcrumbs
-        .split(SCORE_HEADER_PARSE)
-        .map(str::trim)
-        .next_back()
-        .map(|header| {
-            let score = score::compute(term, header);
+/// * `header` - The final breadcrumb section
+fn get_header_score(term: &str, header: &str) -> usize {
+    let score = score::compute(term, header);
+    if score == 0 {
+        return 0;
+    }
 
-            if score == 0 {
-                return 0;
-            }
-
-            let len = header.len().max(1) as f32;
-            let boost = SCORE_HEADER_BOOST_BASE * (1.0 / len.powf(SCORE_HEADER_LENGTH_DECAY_EXPONENT));
-
-            (score as f32 * boost).round() as usize
-        })
-        .unwrap_or(0)
+    let len = header.len().max(1) as f32;
+    let boost = SCORE_HEADER_BOOST_BASE * (1.0 / len.powf(SCORE_HEADER_LENGTH_DECAY_EXPONENT));
+    (score as f32 * boost).round() as usize
 }
 
 fn get_body_score(term: &str, body: &str) -> usize {
@@ -63,10 +51,29 @@ impl<'a> IntoIterator for HitList<'a> {
 }
 
 fn calc(terms: &[String], doc: &DocObject) -> Option<usize> {
+    let header = doc
+        .breadcrumbs
+        .rsplit(SCORE_HEADER_PARSE)
+        .next()
+        .unwrap_or_default()
+        .trim();
+
+    // Reject missing initials before a long earlier term can trigger repeated prefix comparisons.
+    if terms.len() > 1 {
+        for term in terms {
+            let initial = &term[..term.chars().next()?.len_utf8()];
+            if find_ascii_case_insensitive(header, initial, 0).is_none()
+                && find_ascii_case_insensitive(&doc.body, initial, 0).is_none()
+            {
+                return None;
+            }
+        }
+    }
+
     let mut score = 0;
 
     for token in terms {
-        let header_score = get_header_score(token, &doc.breadcrumbs);
+        let header_score = get_header_score(token, header);
         let body_score = get_body_score(token, &doc.body);
 
         if header_score == 0 && body_score == 0 {

@@ -102,3 +102,17 @@ fn matches_original_non_ascii_initials_and_ignores_ascii_case_across_fields() {
 
     assert_eq!(ids, vec![0]);
 }
+
+#[test]
+fn rejects_a_missing_later_initial_before_matching_a_long_prefix() {
+    let doc = DocObject::dummy("1", &"a".repeat(32768), "Guide");
+    let terms = [format!("{}b", "a".repeat(16384)), "z".to_string()];
+    assert_eq!(calc(&terms, &doc), None);
+}
+
+#[test]
+fn accepts_mixed_case_initials_across_header_and_body() {
+    let doc = DocObject::dummy("1", "Rust 入門", "Docs » Guide");
+    let terms = ["rust".to_string(), "guide".to_string(), "入門".to_string()];
+    assert!(calc(&terms, &doc).is_some());
+}
