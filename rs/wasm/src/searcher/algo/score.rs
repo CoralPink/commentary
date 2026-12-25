@@ -7,22 +7,15 @@ use crate::searcher::algo::char_class::*;
 
 /// Base score for a matching character
 const SCORE_MATCH: isize = 16;
-/// Penalty for starting a gap between matches
-const SCORE_GAP_START: isize = -3;
-/// Penalty for each character in a gap
-const SCORE_GAP_EXTENSION: isize = -2;
-
-/// Maximum distance between matching characters before gap penalty stops increasing
-const SCORE_GAP_MAX_DISTANCE: usize = 128;
 
 /// Bonus for matches at word boundaries
 const BONUS_BOUNDARY: isize = SCORE_MATCH / 2;
 /// Bonus for matches after non-alphanumeric characters
 const BONUS_NON_WORD: isize = SCORE_MATCH / 2;
 /// Bonus for matches in camelCase or snake_case transitions
-const BONUS_CAMEL123: isize = BONUS_BOUNDARY + SCORE_GAP_EXTENSION;
+const BONUS_CAMEL123: isize = BONUS_BOUNDARY - 2;
 /// Bonus for consecutive matches
-const BONUS_CONSECUTIVE: isize = -(SCORE_GAP_START + SCORE_GAP_EXTENSION);
+const BONUS_CONSECUTIVE: isize = 5;
 
 /// Bonus for matches after whitespace
 const BONUS_WHITESPACE: isize = BONUS_BOUNDARY + 2;
@@ -88,33 +81,12 @@ fn bonus_cjk(curr: &CharClass, _prev: &Option<CharClass>) -> isize {
     }
 }
 
-fn bonus_distance(idx: usize, last_match: Option<usize>) -> isize {
-    match last_match {
-        Some(last) if last + 1 == idx => BONUS_CONSECUTIVE,
-        Some(last) => {
-            let distance = (idx.saturating_sub(last).min(SCORE_GAP_MAX_DISTANCE) as f32)
-                .sqrt()
-                .round() as isize;
-            SCORE_GAP_EXTENSION * distance
-        }
-        None => 0,
-    }
-}
-
-fn bonus_query_match(q: &CharClass, t: &CharClass) -> isize {
-    match (q, t) {
-        (CharClass::Kanji, CharClass::Kanji) => 10,
-        (CharClass::Katakana, CharClass::Katakana) => 8,
-        (CharClass::Hiragana, CharClass::Hiragana) => 6,
-
-        (CharClass::Hiragana, CharClass::Kanji) => 5,
-
-        (CharClass::Katakana, CharClass::Hiragana) => 4,
-        (CharClass::Hiragana, CharClass::Katakana) => 4,
-
-        (CharClass::Lowercase, CharClass::Lowercase) => 6,
-        (CharClass::Uppercase, CharClass::Uppercase) => 6,
-
+// Matching already guarantees equality apart from ASCII case.
+fn bonus_query_match(curr: &CharClass) -> isize {
+    match curr {
+        CharClass::Kanji => 10,
+        CharClass::Katakana => 8,
+        CharClass::Hiragana | CharClass::Lowercase | CharClass::Uppercase => 6,
         _ => 0,
     }
 }
@@ -129,22 +101,21 @@ pub fn compute(query: &str, text: &str) -> usize {
 
     let mut score: isize = 0;
     let mut prev = text[..start].chars().next_back().map(CharClass::classify);
-    let mut last_match = None;
 
-    for (idx, (query_char, text_char)) in query.chars().zip(matched.chars()).enumerate() {
+    for (idx, text_char) in matched.chars().enumerate() {
         let cur = CharClass::classify(text_char);
 
         score += SCORE_MATCH;
-        score += bonus_query_match(
-            &CharClass::classify(query_char.to_ascii_lowercase()),
-            &CharClass::classify(text_char.to_ascii_lowercase()),
-        );
+        score += bonus_query_match(&cur);
         score += bonus_boundary(&cur, &prev);
         score += bonus_matrix(&cur, &prev);
         score += bonus_cjk(&cur, &prev);
-        score += bonus_distance(idx, last_match);
 
-        last_match = Some(idx);
+        // The matched substring is contiguous, even for multibyte characters.
+        if idx > 0 {
+            score += BONUS_CONSECUTIVE;
+        }
+
         prev = Some(cur);
     }
 

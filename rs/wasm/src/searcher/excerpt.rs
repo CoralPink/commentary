@@ -146,9 +146,12 @@ fn extract_window(tokens: &[HighlightedToken]) -> Range<usize> {
 ///
 /// # Note
 /// This function bridges raw search matches and UI-level excerpt selection.
+#[optimize(speed)]
 pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Range<usize> {
     let bump = Bump::new();
-    let mut tokens = BumpVec::with_capacity_in(EXCERPT_TOKENS_MAX, &bump);
+    let capacity =
+        (body.len() / EXCERPT_BYTES_PER_TOKEN).clamp(EXCERPT_MIN_INITIAL_CAPACITY, EXCERPT_MAX_INITIAL_CAPACITY);
+    let mut tokens = BumpVec::with_capacity_in(capacity, &bump);
     let mut hit_range_idx = 0;
 
     for (position, text) in body.unicode_word_indices() {
@@ -204,6 +207,7 @@ pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Ra
 /// # Notes
 /// This function is used as the foundation for highlight detection
 /// before token-level scoring and window extraction.
+#[optimize(speed)]
 pub fn get_hitranges(body: &str, normalized_terms: &[String]) -> Vec<Range<usize>> {
     let mut vec = Vec::with_capacity(normalized_terms.len() * RANGES_ROUGH_GUIDE);
 

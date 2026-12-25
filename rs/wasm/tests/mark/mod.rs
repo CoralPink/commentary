@@ -64,6 +64,17 @@ fn test_sentence_matching_returns_whole_matching_sentences() {
     assert_eq!(&text[result[0].start..result[0].end], "Rust is great! ");
 }
 
+#[test]
+fn sentence_matching_uses_later_terms_and_preserves_utf16_offsets() {
+    let text = "😊. CAFÉ! End.";
+    let terms = vec!["missing".to_string(), "café".to_string()];
+    let result = get_sentences(&terms, text);
+
+    assert_eq!(result.len(), 1);
+    assert_eq!(result[0].matched, "CAFÉ! ");
+    assert_eq!((result[0].start, result[0].end), (4, 10));
+}
+
 #[cfg(target_arch = "wasm32")]
 #[path = "wasm.rs"]
 mod wasm;

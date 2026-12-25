@@ -25,6 +25,7 @@ struct SearchHit<'a> {
     page: &'a str,
     head: &'a str,
     normalized_terms: &'a [String],
+    mark: &'a str,
     hit: Hit<'a>,
 }
 
@@ -72,17 +73,15 @@ impl SearchResultHtmlBuilder {
         }
     }
 
-    fn write_mark(&mut self, normalized_terms: &[String]) {
-        self.html.write_raw(b"?mark=");
-
+    fn encode_mark(normalized_terms: &[String]) -> String {
+        let mut mark = String::from("?mark=");
         for (index, term) in normalized_terms.iter().enumerate() {
             if index > 0 {
-                self.html.write_raw(b"%20");
+                mark.push_str("%20");
             }
-            for encoded in utf8_percent_encode(term, QUERY_SET) {
-                self.html.write_raw(encoded.as_bytes());
-            }
+            mark.extend(utf8_percent_encode(term, QUERY_SET));
         }
+        mark
     }
 
     fn search_result(&mut self, hit: &SearchHit) {
@@ -92,7 +91,7 @@ impl SearchResultHtmlBuilder {
         self.html.write_raw(b" data-href=\"");
         self.html.write_text(hit.root_path);
         self.html.write_text(hit.page);
-        self.write_mark(hit.normalized_terms);
+        self.html.write_raw(hit.mark.as_bytes());
         self.html.write_raw(b"#");
         self.html.write_text(hit.head);
         self.html.write_raw(b"\"");
@@ -119,6 +118,7 @@ impl SearchResultHtmlBuilder {
         normalized_terms: &[String],
     ) -> usize {
         let mut rendered = 0;
+        let mut mark = None;
 
         for hit in results {
             if let Some(url) = url_table.get(hit.id) {
@@ -128,6 +128,7 @@ impl SearchResultHtmlBuilder {
                     page,
                     head,
                     normalized_terms,
+                    mark: mark.get_or_insert_with(|| Self::encode_mark(normalized_terms)),
                     hit,
                 });
                 rendered += 1;

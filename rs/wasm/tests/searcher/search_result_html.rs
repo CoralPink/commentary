@@ -1,5 +1,5 @@
 use super::*;
-use crate::searcher::{doc::DocObject, hits::HitScorer};
+use crate::searcher::{doc::DocObject, hits};
 
 fn render(body: &str, terms: &[String]) -> String {
     let doc = DocObject::dummy("999", body, "dam » my");
@@ -114,6 +114,19 @@ fn escapes_html_special_characters_in_excerpt_text() {
 }
 
 #[test]
+fn escapes_adjacent_special_characters_and_preserves_utf8_across_writes() {
+    let mut html = HtmlBuilder::with_capacity(0);
+    html.write_text("");
+    html.write_text("東京😊");
+    html.write_text("&&<>\"'終");
+    html.write_text("'\":&");
+    assert_eq!(
+        std::str::from_utf8(html.as_bytes()).unwrap(),
+        "東京😊&amp;&amp;&lt;&gt;&quot;&#39;終&#39;&quot;:&amp;"
+    );
+}
+
+#[test]
 fn finish_encodes_header_and_html_lengths_before_payloads() {
     let mut builder = SearchResultHtmlBuilder::new_for_results(1);
     builder.write_highlighted_excerpt("rust", &["rust".into()]);
@@ -144,7 +157,7 @@ fn renders_result_links_labels_scores_and_encoded_mark_terms() {
     let docs = [DocObject::dummy("0", "rust & <unsafe>", "Manual <Root>")];
     let urls = vec!["guide.html#intro".to_string()];
     let terms = vec!["rust".to_string()];
-    let hits = HitScorer::new(&terms).compute(docs.iter());
+    let hits = hits::compute(&terms, &docs);
     let mut builder = SearchResultHtmlBuilder::new_for_results(1);
 
     let rendered = builder.build_search_result("/root/", &urls, hits, &terms);
@@ -163,7 +176,7 @@ fn skips_hits_without_a_corresponding_url() {
     let docs = [DocObject::dummy("4", "rust", "Manual")];
     let urls = vec!["guide.html".to_string()];
     let terms = vec!["rust".to_string()];
-    let hits = HitScorer::new(&terms).compute(docs.iter());
+    let hits = hits::compute(&terms, &docs);
     let mut builder = SearchResultHtmlBuilder::new_for_results(1);
 
     assert_eq!(builder.build_search_result("/", &urls, hits, &terms), 0);
@@ -172,10 +185,30 @@ fn skips_hits_without_a_corresponding_url() {
 
 #[test]
 fn percent_encodes_query_terms_using_rfc3986_unreserved_characters() {
-    let mut builder = SearchResultHtmlBuilder::new_for_results(1);
-    builder.write_mark(&["c++".into(), "東京".into()]);
+    let mark = SearchResultHtmlBuilder::encode_mark(&["c++".into(), "東京".into()]);
+    assert_eq!(mark, "?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC");
+}
 
-    assert_eq!(builder.html.as_bytes(), b"?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC");
+#[test]
+fn mark_is_shared_across_links_and_refreshed_for_each_search() {
+    let docs = [
+        DocObject::dummy("0", "rust 東京 c++", "First"),
+        DocObject::dummy("1", "東京 c++ rust", "Second"),
+    ];
+    let urls = vec!["one.html#a".into(), "two.html#b".into()];
+    let mut builder = SearchResultHtmlBuilder::new_for_results(2);
+
+    for (terms, expected) in [
+        (vec!["c++".into(), "東京".into()], "?mark=c%2B%2B%20%E6%9D%B1%E4%BA%AC"),
+        (vec!["rust".into()], "?mark=rust"),
+    ] {
+        builder.clear();
+        let hits = hits::compute(&terms, &docs);
+        assert_eq!(builder.build_search_result("/", &urls, hits, &terms), 2);
+        let html = std::str::from_utf8(builder.html.as_bytes()).unwrap();
+        assert!(html.contains(&format!("/one.html{expected}#a")));
+        assert!(html.contains(&format!("/two.html{expected}#b")));
+    }
 }
 
 #[test]
