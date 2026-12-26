@@ -187,7 +187,6 @@ dependencies = [
 name = "search-core"
 version = "3.2.0"
 dependencies = [
- "bumpalo",
  "js-sys",
  "macros",
  "memchr",

@@ -1,6 +1,5 @@
 use core::ops::Range;
 
-use bumpalo::{Bump, collections::Vec as BumpVec};
 use unicode_segmentation::UnicodeSegmentation;
 
 use crate::searcher::{constants::*, matching::find_ascii_case_insensitive};
@@ -141,17 +140,13 @@ fn extract_window(tokens: &[HighlightedToken]) -> Range<usize> {
 /// A byte range (`start..end`) representing the most relevant excerpt window
 /// in the original text.
 ///
-/// # Performance
-/// Uses a bump allocator (`bumpalo`) for temporary token storage to reduce allocations.
-///
 /// # Note
 /// This function bridges raw search matches and UI-level excerpt selection.
 #[optimize(speed)]
 pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Range<usize> {
-    let bump = Bump::new();
     let capacity =
         (body.len() / EXCERPT_BYTES_PER_TOKEN).clamp(EXCERPT_MIN_INITIAL_CAPACITY, EXCERPT_MAX_INITIAL_CAPACITY);
-    let mut tokens = BumpVec::with_capacity_in(capacity, &bump);
+    let mut tokens = Vec::with_capacity(capacity);
     let mut hit_range_idx = 0;
 
     for (position, text) in body.unicode_word_indices() {
