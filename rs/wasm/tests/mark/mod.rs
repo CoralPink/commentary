@@ -75,6 +75,15 @@ fn sentence_matching_uses_later_terms_and_preserves_utf16_offsets() {
     assert_eq!((result[0].start, result[0].end), (4, 10));
 }
 
+#[test]
+fn merges_adjacent_sentences_but_preserves_gaps_in_utf16_offsets() {
+    let result = get_sentences(&["rust".to_string()], "Rust! 😊 Rust! Skip! Rust!");
+
+    assert_eq!(result.len(), 2);
+    assert_eq!((result[0].start, result[0].end), (0, 15));
+    assert_eq!((result[1].start, result[1].end), (21, 26));
+}
+
 #[cfg(target_arch = "wasm32")]
 #[path = "wasm.rs"]
 mod wasm;

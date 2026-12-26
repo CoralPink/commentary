@@ -1,4 +1,3 @@
-use bumpalo::{Bump, collections::Vec as BumpVec};
 use js_sys::{Array, Object, Reflect};
 use unicode_segmentation::UnicodeSegmentation;
 use wasm_bindgen::prelude::*;
@@ -50,29 +49,11 @@ fn create_index_map(text: &str) -> Vec<usize> {
     v
 }
 
-fn merge_ranges(range: BumpVec<Utf16Range>) -> Vec<Utf16Range> {
-    let mut merged: Vec<Utf16Range> = Vec::with_capacity(range.len());
-
-    for r in range {
-        if let Some(last) = merged.last_mut()
-            && r.start <= last.end
-        {
-            last.end = last.end.max(r.end);
-            continue;
-        }
-        merged.push(r);
-    }
-
-    merged
-}
-
 fn get_sentences_with_offsets<F>(terms: &[String], text: &str, mut to_utf16: F) -> Vec<Utf16Range>
 where
     F: FnMut(usize) -> usize,
 {
-    let bump = Bump::new();
-    let mut range = BumpVec::with_capacity_in((text.len() / RANGE_INDEX_ROUGH_GUIDE).max(1), &bump);
-
+    let mut ranges: Vec<Utf16Range> = Vec::new();
     let mut cursor = 0;
 
     for sentence in text.unicode_sentences() {
@@ -84,21 +65,31 @@ where
 
         cursor = p + sentence.len();
 
+        let lower = sentence.to_lowercase();
+        if !terms.iter().any(|term| lower.contains(term)) {
+            continue;
+        }
+
         let start = to_utf16(p);
         let end = to_utf16(cursor);
 
-        let lower = sentence.to_lowercase();
-        if terms.iter().any(|term| lower.contains(term)) {
-            range.push(Utf16Range {
-                start,
-                end,
-                #[cfg(test)]
-                matched: sentence.to_string(),
-            });
+        // Sentences arrive in order, so only the last range can touch this one.
+        if let Some(last) = ranges.last_mut()
+            && start <= last.end
+        {
+            last.end = last.end.max(end);
+            continue;
         }
+
+        ranges.push(Utf16Range {
+            start,
+            end,
+            #[cfg(test)]
+            matched: sentence.to_string(),
+        });
     }
 
-    merge_ranges(range)
+    ranges
 }
 
 fn get_sentences(terms: &[String], text: &str) -> Vec<Utf16Range> {
@@ -161,22 +152,25 @@ where
     let result = Object::new();
     let ranges = Array::new();
 
-    for range in matcher(&terms, text) {
-        let item = Object::new();
-        Reflect::set(
-            &item,
-            &JsValue::from_str("start"),
-            &JsValue::from_f64(range.start as f64),
-        )?;
-        Reflect::set(&item, &JsValue::from_str("end"), &JsValue::from_f64(range.end as f64))?;
-        ranges.push(item.as_ref());
+    let matches = matcher(&terms, text);
+    let had_match = !matches.is_empty();
+    if had_match {
+        let start = JsValue::from_str("start");
+        let end = JsValue::from_str("end");
+
+        for range in matches {
+            let item = Object::new();
+            Reflect::set(&item, &start, &JsValue::from_f64(range.start as f64))?;
+            Reflect::set(&item, &end, &JsValue::from_f64(range.end as f64))?;
+            ranges.push(item.as_ref());
+        }
     }
 
     Reflect::set(&result, &JsValue::from_str("index"), ranges.as_ref())?;
     Reflect::set(
         &result,
         &JsValue::from_str(HAD_MATCH_PROPERTY),
-        &JsValue::from_bool(ranges.length() != 0),
+        &JsValue::from_bool(had_match),
     )?;
 
     Ok(result.into())
