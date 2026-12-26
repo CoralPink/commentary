@@ -114,9 +114,14 @@ jobs:
           path: tmp-media
           key: media-${{ steps.set-cache-key.outputs.cache-key }}
 
-  test:
-    name: Test
-    uses: ./.github/workflows/tests.yml
+  unit-tests:
+    name: Unit Tests
+    uses: ./.github/workflows/unit-tests.yml
+
+  integration-tests:
+    name: Integration Tests
+    needs: build-wasm
+    uses: ./.github/workflows/integration-tests.yml
 
   build-wasm:
     name: Build Wasm
@@ -374,7 +379,8 @@ jobs:
       - cache-media-files
       - check-diff
       - convert-woff2
-      - test
+      - unit-tests
+      - integration-tests
     env:
       # renovate: datasource=github-releases depName=rust-lang/mdBook
       MDBOOK_VERSION: '0.5.4'

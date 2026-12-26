@@ -51,7 +51,7 @@ describe('search worker', () => {
     receive(new MessageEvent('message', { data: request }));
   };
 
-  it('shares WASM initialization between concurrent matching and index loading', async () => {
+  it('waits for WASM initialization before matching and loading the index concurrently', async () => {
     const matchId = getUUID();
     const initId = getUUID();
     let finishInit!: () => void;
@@ -65,7 +65,9 @@ describe('search worker', () => {
 
     send({ id: matchId, type: protocol.REQUEST_TYPE_MATCH, term: 'bc', text: 'abcd' });
     send({ id: initId, type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH, rootPath: '/', docUrls: ['/page'], docs: {} });
-    expect(wasm.init).toHaveBeenCalledOnce();
+    expect(wasm.init).toHaveBeenCalledTimes(2);
+    expect(wasm.match).not.toHaveBeenCalled();
+    expect(wasm.finder).not.toHaveBeenCalled();
     expect(postMessage).not.toHaveBeenCalled();
 
     finishInit();

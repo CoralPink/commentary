@@ -38,7 +38,7 @@
     "types/**/*.d.ts",
     "utils/**/*.ts",
 
-    "test/**/*.test.ts"
+    "test/**/*.ts"
   ],
   "exclude": ["dist/", "node_modules/"]
 }

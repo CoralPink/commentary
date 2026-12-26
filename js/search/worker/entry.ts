@@ -1,21 +1,7 @@
 import initWasm, { Finder, get_match_sentences } from '@/search/search_core.js';
 import * as protocol from './protocol.ts';
 
-let wasmPromise: Promise<void> | null = null;
 let finder: Finder | null = null;
-
-const ensureWasm = (): Promise<void> => {
-  if (wasmPromise === null) {
-    wasmPromise = initWasm()
-      .then(() => undefined)
-      .catch((error: unknown) => {
-        wasmPromise = null;
-        throw error;
-      });
-  }
-
-  return wasmPromise;
-};
 
 self.addEventListener('message', (event: MessageEvent<protocol.SearchWorkerRequest>): void => {
   const request = event.data;
@@ -24,7 +10,7 @@ self.addEventListener('message', (event: MessageEvent<protocol.SearchWorkerReque
     try {
       switch (request.type) {
         case protocol.REQUEST_TYPE_INITIALIZE_SEARCH:
-          await ensureWasm();
+          await initWasm();
 
           finder = new Finder(request.rootPath, request.docUrls, request.docs);
           self.postMessage({
@@ -57,7 +43,7 @@ self.addEventListener('message', (event: MessageEvent<protocol.SearchWorkerReque
         }
 
         case protocol.REQUEST_TYPE_MATCH:
-          await ensureWasm();
+          await initWasm();
 
           self.postMessage({
             type: protocol.RESPONSE_TYPE_MARK_RESULT,

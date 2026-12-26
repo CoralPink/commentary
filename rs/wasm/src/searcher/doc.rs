@@ -11,18 +11,25 @@ pub struct DocObject {
 
 impl DocObject {
     pub fn vec_from_js(docs: JsValue) -> Result<Vec<Self>, JsValue> {
-        convert_js_map_to_vec(docs)?
-            .into_iter()
-            .map(|jsv| {
-                let get_string = |key: &str| -> Result<String, JsValue> {
-                    Reflect::get(&jsv, &JsValue::from_str(key))?
-                        .as_string()
-                        .ok_or_else(|| JsValue::from_str(&format!("Document field '{key}' must be a string")))
-                };
+        let docs = convert_js_map_to_vec(docs)?;
+        let string_field = |name: &'static str| {
+            let key = JsValue::from_str(name);
+            move |doc: &JsValue| {
+                Reflect::get(doc, &key)?
+                    .as_string()
+                    .ok_or_else(|| JsValue::from_str(&format!("Document field '{name}' must be a string")))
+            }
+        };
+        let id = string_field("id");
+        let body = string_field("body");
+        let breadcrumbs = string_field("breadcrumbs");
+
+        docs.into_iter()
+            .map(|doc| {
                 Ok(Self {
-                    id: get_string("id")?,
-                    body: get_string("body")?,
-                    breadcrumbs: get_string("breadcrumbs")?,
+                    id: id(&doc)?,
+                    body: body(&doc)?,
+                    breadcrumbs: breadcrumbs(&doc)?,
                 })
             })
             .collect()

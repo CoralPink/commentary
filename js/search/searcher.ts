@@ -1,4 +1,5 @@
 import { ROOT_PATH } from '@/constants.ts';
+import { decodeSearchResult } from './decode.ts';
 import * as helper from './helper.ts';
 import { SearchResults } from './results.ts';
 import { initializeSearch, searchInWorker } from './worker/client.ts';
@@ -12,12 +13,6 @@ import toast from '@/utils/toast.ts';
 const FILE_STYLE_SEARCH = 'css/search.css';
 const FILE_INDEX = 'searchindex.json';
 
-const LENGTH_FIELD_SIZE = 4; // 4byte: Uint32
-
-const RESULT_HEADER_LEN_POSITION = 0;
-const RESULT_HTML_LEN_POSITION = LENGTH_FIELD_SIZE * 1;
-const RESULT_DATA_START = LENGTH_FIELD_SIZE * 2;
-
 const TARGET_RESULTS_HEADER = 'results-header';
 const TARGET_RESULTS_BODY = 'results-body';
 
@@ -28,25 +23,13 @@ let searchAbort: AbortController | null = null;
 const searchSequence = createUUIDSequence();
 
 const showResults = (buffer: ArrayBuffer): void => {
-  const bytes = new Uint8Array(buffer);
-  const dv = new DataView(bytes.buffer);
-
-  const headerLen = dv.getUint32(RESULT_HEADER_LEN_POSITION, true);
-  const htmlLen = dv.getUint32(RESULT_HTML_LEN_POSITION, true);
-
-  resultsHeader.textContent = new TextDecoder().decode(
-    bytes.subarray(RESULT_DATA_START, RESULT_DATA_START + headerLen),
-  );
-
-  if (htmlLen === 0) {
+  const { header, html } = decodeSearchResult(buffer);
+  resultsHeader.textContent = header;
+  if (html) {
+    resultsList.update(html);
+  } else {
     resultsList.clear();
-    return;
   }
-
-  const htmlStart = RESULT_DATA_START + headerLen;
-  const htmlEnd = htmlStart + htmlLen;
-
-  resultsList.update(new TextDecoder().decode(bytes.subarray(htmlStart, htmlEnd)));
 };
 
 const search = (focusResult = false): void => {

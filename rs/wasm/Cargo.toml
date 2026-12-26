@@ -1,6 +1,6 @@
 [package]
 name = "search-core"
-version = "3.2.0"
+version = "3.2.1"
 edition = "2024"
 rust-version = "1.101"
 description = "This is the WebAssembly code used on this site."
@@ -22,7 +22,6 @@ panic = "abort"
 trim-paths = "object"
 
 [dependencies]
-bumpalo = { version = "=3.20.4", features = ["collections"] }
 js-sys = "=0.3.108"
 macros = { path = "macros", optional = true }
 memchr = { version = "=2.8.4", default-features = false }

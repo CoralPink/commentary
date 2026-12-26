@@ -5,8 +5,10 @@
   "scripts": {
     "analyze": "oxlint --deny-warnings",
     "bundle": "rolldown -c",
-    "test": "vitest",
-    "test:ci": "vitest run --coverage"
+    "test": "vitest --project unit",
+    "test:ci": "vitest run --project unit --coverage --coverage.reportsDirectory=coverage/unit",
+    "test-integration": "vitest --project integration",
+    "test-integration:ci": "vitest run --project integration --coverage --coverage.reportsDirectory=coverage/integration"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",
