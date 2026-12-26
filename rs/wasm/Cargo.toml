@@ -1,6 +1,6 @@
 [package]
 name = "search-core"
-version = "3.2.0"
+version = "3.2.1"
 edition = "2024"
 rust-version = "1.101"
 description = "This is the WebAssembly code used on this site."
