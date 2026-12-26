@@ -1,38 +1,22 @@
-use memchr::{memchr, memchr2};
+use memchr::{memchr_iter, memchr2_iter};
 
 /// Finds a substring, ignoring ASCII letter case.
 #[optimize(speed)]
 pub fn find_ascii_case_insensitive(text: &str, term: &str, offset: usize) -> Option<usize> {
-    let text_bytes = text.as_bytes();
-    let term_bytes = term.as_bytes();
+    let term = term.as_bytes();
+    let &first = term.first()?;
+    let remaining = text.as_bytes().get(offset..)?;
 
-    if term_bytes.is_empty() || offset > text_bytes.len() || term_bytes.len() > text_bytes.len() - offset {
-        return None;
-    }
+    // Only scan positions where the entire term can still fit.
+    let last_start = remaining.len().checked_sub(term.len())?;
+    let candidates = &remaining[..=last_start];
+    let matches = |&start: &usize| remaining[start..start + term.len()].eq_ignore_ascii_case(term);
 
-    let first = term_bytes[0];
-    let mut search_from = offset;
+    let relative = if first.is_ascii_alphabetic() {
+        memchr2_iter(first.to_ascii_lowercase(), first.to_ascii_uppercase(), candidates).find(matches)
+    } else {
+        memchr_iter(first, candidates).find(matches)
+    }?;
 
-    loop {
-        let remaining = &text_bytes[search_from..];
-        let relative = if first.is_ascii_alphabetic() {
-            memchr2(first.to_ascii_lowercase(), first.to_ascii_uppercase(), remaining)
-        } else {
-            memchr(first, remaining)
-        }?;
-        let start = search_from + relative;
-        let end = start.checked_add(term_bytes.len())?;
-
-        if text
-            .get(start..end)
-            .is_some_and(|candidate| candidate.eq_ignore_ascii_case(term))
-        {
-            return Some(start);
-        }
-
-        search_from = start + 1;
-        if search_from > text_bytes.len() - term_bytes.len() {
-            return None;
-        }
-    }
+    Some(offset + relative)
 }
