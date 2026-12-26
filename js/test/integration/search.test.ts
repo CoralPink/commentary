@@ -43,3 +43,30 @@ it('carries a multi-term query through the result link into sentence highlightin
   expect(result.hadMatch).toBe(true);
   expect(result.index.map(({ start, end }) => body.slice(start, end))).toEqual(['Rust 設定 & <example>! ']);
 });
+
+it('counts repeated terms toward the score but returns the document only once', () => {
+  using finder = createFinder();
+  const score = (query: string) => {
+    const { header, html } = search(finder, query);
+    expect(header).toBe('1 search result');
+    const value = /data-score="(\d+)"/.exec(html)?.[1];
+    assert(value);
+    return Number(value);
+  };
+
+  const single = score('Rust');
+  expect(single).toBeGreaterThan(0);
+  expect(score('Rust RUST')).toBe(2 * single);
+});
+
+it('requires the eighth term and ignores a missing ninth term', () => {
+  const query = 'rust alpha bravo charlie delta echo foxtrot golf';
+  using finder = new Finder('/', ['guide.html'], {
+    '0': { id: '0', body: query, breadcrumbs: 'Guide' },
+  });
+
+  const result = search(finder, query);
+  expect(result.header).toBe('1 search result');
+  expect(search(finder, query + ' missing')).toEqual(result);
+  expect(search(finder, 'rust alpha bravo charlie delta echo foxtrot missing').html).toBe('');
+});

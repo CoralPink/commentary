@@ -116,3 +116,14 @@ fn accepts_mixed_case_initials_across_header_and_body() {
     let terms = ["rust".to_string(), "guide".to_string(), "入門".to_string()];
     assert!(calc(&terms, &doc).is_some());
 }
+
+#[test]
+fn adds_the_scores_of_terms_matching_different_fields() {
+    let doc = DocObject::dummy("1", "Rust 入門", "Docs » Guide");
+    let terms = ["rust".to_string(), "guide".to_string()];
+    let body = calc(&terms[..1], &doc).unwrap();
+    let header = calc(&terms[1..], &doc).unwrap();
+
+    assert!(body > 0 && header > 0);
+    assert_eq!(calc(&terms, &doc), Some(body + header));
+}
