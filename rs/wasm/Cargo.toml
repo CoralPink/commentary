@@ -16,7 +16,7 @@ members = ["macros"]
 
 [profile.release]
 lto = "fat"
-opt-level = "z"
+opt-level = "s"
 codegen-units = 1
 panic = "abort"
 trim-paths = "object"
