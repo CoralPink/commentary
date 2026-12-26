@@ -18,7 +18,13 @@ workflows:
         - 'taiki-e/install-action@v2.91.5'
         - 'vltpkg/policies@v2.0.2'
         - 'vltpkg/setup-vlt@v1.0.1'
-    '.github/workflows/tests.yml':
+    '.github/workflows/integration-tests.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/download-artifact@v8.0.2'
+        - 'actions/setup-node@v7.2.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'vltpkg/setup-vlt@v1.0.1'
+    '.github/workflows/unit-tests.yml':
         - 'actions-rust-lang/setup-rust-toolchain@v2.0.2'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'

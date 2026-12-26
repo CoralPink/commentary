@@ -1,4 +1,4 @@
-name: Tests
+name: Unit Tests
 
 on:
   workflow_call:
@@ -204,12 +204,12 @@ jobs:
         run: |
           vlt run test:ci
 
-      - name: Upload Vitest Report
+      - name: Upload Unit Test Report
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: vitest-report
-          path: js/coverage
-          if-no-files-found: ignore
+          name: unit-test-report
+          path: js/coverage/unit
+          if-no-files-found: error
           retention-days: 1
 
   test-mdbook-backend:
