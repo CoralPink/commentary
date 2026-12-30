@@ -14,142 +14,20 @@ const IMPORTANCE_MATCH: u16 = 160;
 /// rough guide to the number of ranges
 const RANGES_ROUGH_GUIDE: usize = 8;
 
-/// A tokenized word in the text, with its byte position and importance.
-struct HighlightedToken<'a> {
-    position: usize,
-    text: &'a str,
-    importance: u16,
-}
-
-/// Finds the best scoring window of tokens using a sliding window approach.
-///
-/// This function scans over the token sequence and selects a contiguous window
-/// of fixed size (`TEASER_WORD_COUNT`) that maximizes the sum of importance scores.
-///
-/// It uses a sliding window optimization:
-/// - Computes the initial window score
-/// - Updates incrementally by subtracting the outgoing token and adding the incoming token
-/// - Tracks the maximum scoring position
-///
-/// # Returns
-/// A tuple `(start_index, window_size)` where:
-/// - `start_index` is the beginning of the optimal window
-/// - `window_size` is the effective window size (clamped by input length)
-///
-/// # Complexity
-/// O(n), where n is the number of tokens
-///
-/// # Notes
-/// This is the core heuristic used to decide which part of the document
-/// should be shown in the search preview excerpt.
-fn calc_range_position(tokens: &[HighlightedToken]) -> (usize, usize) {
-    let size = TEASER_WORD_COUNT.min(tokens.len());
-    let mut idx = 0;
-
-    let mut potential: u16 = tokens.iter().take(size).map(|t| t.importance).sum();
-    let mut p = potential;
-
-    for i in 1..=tokens.len() - size {
-        p = p - tokens[i - 1].importance + tokens[i + size - 1].importance;
-
-        if p > potential {
-            potential = p;
-            idx = i;
-        }
-    }
-
-    (idx, size)
-}
-
-/// Extends the selected token window to include consecutive matched tokens.
-///
-/// After selecting the optimal window, this function expands the range
-/// forward if there are adjacent tokens marked as matches (`IMPORTANCE_MATCH`).
-///
-/// This ensures that search result highlights do not cut off multi-token
-/// matches in the middle.
-///
-/// # Behavior
-/// - Starts from `start + size`
-/// - Extends forward while tokens are marked as `IMPORTANCE_MATCH`
-/// - Stops at first non-matching token or end of list
-///
-/// # Returns
-/// The exclusive end index of the expanded window
-///
-/// # Note
-/// This step improves visual continuity in search result excerpts.
-fn calc_end_index(start: usize, size: usize, tokens: &[HighlightedToken]) -> usize {
-    let mut end_index = start + size;
-
-    // If matches are consecutive, extend them to the end
-    while end_index < tokens.len() && tokens[end_index].importance == IMPORTANCE_MATCH {
-        end_index += 1;
-    }
-
-    end_index
-}
-
-/// Extracts the most relevant window of tokens based on importance scoring.
-///
-/// This function selects a contiguous window of tokens from the input slice
-/// that maximizes the total importance score. Tokens that overlap with any
-/// of the provided `hit_ranges` are given higher importance, which biases
-/// the selection toward regions containing search matches.
-///
-/// If the input is empty, an empty range (`0..0`) is returned.
-///
-/// # Behavior
-/// - Tokens overlapping with `hit_ranges` are assigned higher importance
-/// - A sliding window of fixed size (`TEASER_WORD_COUNT`) is evaluated
-/// - The window with the highest cumulative importance is selected
-/// - Consecutive matched tokens may extend the final range beyond the window
-///
-/// # Returns
-/// A byte range (`start..end`) representing the best excerpt window
-/// within the original text.
-///
-/// # Note
-/// This operates on pre-tokenized input and uses byte positions derived
-/// from Unicode word segmentation.
-fn extract_window(tokens: &[HighlightedToken]) -> Range<usize> {
-    if tokens.is_empty() {
-        return 0..0;
-    }
-
-    let (p_start, size) = calc_range_position(tokens);
-    let p_end = calc_end_index(p_start, size, tokens) - 1;
-
-    tokens[p_start].position..tokens[p_end].position + tokens[p_end].text.len()
-}
-
-/// Computes an optimal excerpt window from the document body based on search hit ranges.
-///
-/// The function tokenizes the input `body` into Unicode word segments and assigns
-/// each token an importance score. Tokens overlapping with `hit_ranges` are marked
-/// as highly important, which influences the selection of the final excerpt window.
-///
-/// The resulting window is chosen to maximize relevance while preserving local context
-/// around matched terms.
-///
-/// # Arguments
-/// - `body` - The full document text to analyze
-/// - `hit_ranges` - Byte ranges representing matched search terms
-///
-/// # Returns
-/// A byte range (`start..end`) representing the most relevant excerpt window
-/// in the original text.
-///
-/// # Note
-/// This function bridges raw search matches and UI-level excerpt selection.
+/// Track the highest-scoring window, keeping the earliest one on ties.
+/// Only the outgoing scores and the byte positions of possible starts are needed.
 #[optimize(speed)]
 pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Range<usize> {
-    let capacity =
-        (body.len() / EXCERPT_BYTES_PER_TOKEN).clamp(EXCERPT_MIN_INITIAL_CAPACITY, EXCERPT_MAX_INITIAL_CAPACITY);
-    let mut tokens = Vec::with_capacity(capacity);
+    let mut starts = [0usize; TEASER_WORD_COUNT];
+    let mut scores = [0u16; TEASER_WORD_COUNT];
+    let mut score = 0u16;
+    let mut best_score = 0;
+    let mut best = 0..0;
+    let mut best_end = 0;
+    let last_hit_end = hit_ranges.last().map_or(0, |range| range.end);
     let mut hit_range_idx = 0;
 
-    for (position, text) in body.unicode_word_indices() {
+    for (i, (position, text)) in body.unicode_word_indices().enumerate() {
         let end = position + text.len();
 
         while hit_range_idx < hit_ranges.len() && hit_ranges[hit_range_idx].end <= position {
@@ -169,14 +47,30 @@ pub fn compute_window_from_ranges(body: &str, hit_ranges: &[Range<usize>]) -> Ra
             importance = IMPORTANCE_MATCH;
         }
 
-        tokens.push(HighlightedToken {
-            position,
-            text,
-            importance,
-        });
+        let slot = i % TEASER_WORD_COUNT;
+        score = score - scores[slot] + importance;
+        scores[slot] = importance;
+        starts[slot] = position;
+
+        if score > best_score {
+            best_score = score;
+            let first = (i + 1).saturating_sub(TEASER_WORD_COUNT);
+            best = starts[first % TEASER_WORD_COUNT]..end;
+            best_end = i + 1;
+        } else if best_end == i && importance == IMPORTANCE_MATCH {
+            // Preserve consecutive matches beyond the selected window.
+            best.end = end;
+            best_end += 1;
+        }
+
+        // Once the window is full and all hits are behind us, only minimum-score
+        // words remain. They cannot improve the score or extend a matching run.
+        if i + 1 >= TEASER_WORD_COUNT && end >= last_hit_end {
+            break;
+        }
     }
 
-    extract_window(&tokens)
+    best
 }
 
 /// Computes and merges byte ranges for all search term matches in the document body.
