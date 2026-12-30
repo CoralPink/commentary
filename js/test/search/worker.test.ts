@@ -78,12 +78,12 @@ describe('search worker', () => {
     expect(postMessage).toHaveBeenCalledWith({ type: protocol.RESPONSE_TYPE_READY, id: initId });
   });
 
-  it('returns search bytes in a transferable buffer', async () => {
+  it('transfers the original search result buffer', async () => {
+    const bytes = new Uint8Array([1, 2]);
     const searchId = getUUID();
     send({ id: getUUID(), type: protocol.REQUEST_TYPE_INITIALIZE_SEARCH, rootPath: '/', docUrls: [], docs: {} });
     await vi.waitFor(() => expect(postMessage).toHaveBeenCalledOnce());
     postMessage.mockClear();
-    const bytes = new Uint8Array([9, 1, 2, 8]).subarray(1, 3);
     wasm.search.mockReturnValue(bytes);
 
     send({ id: searchId, type: protocol.REQUEST_TYPE_SEARCH, query: 'query' });
@@ -91,7 +91,8 @@ describe('search worker', () => {
     const [response, transfer] = postMessage.mock.calls[0]!;
     expect(response).toMatchObject({ type: protocol.RESPONSE_TYPE_SEARCH_RESULT, id: searchId });
     expect([...new Uint8Array(response.result)]).toEqual([1, 2]);
-    expect(transfer).toEqual([response.result]);
+    expect(transfer[0]).toBe(response.result);
+    expect(response.result).toBe(bytes.buffer);
   });
 
   it('reports searches before the index is loaded', () => {

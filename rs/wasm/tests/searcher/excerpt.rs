@@ -39,3 +39,27 @@ fn excerpt_window_uses_byte_ranges_for_multibyte_text() {
 
     assert!(body[window].contains("桃太郎"));
 }
+
+#[test]
+fn no_hits_keep_the_first_full_window() {
+    let body = "word ".repeat(TEASER_WORD_COUNT + 1);
+    assert_eq!(compute_window_from_ranges(&body, &[]), 0..5 * TEASER_WORD_COUNT - 1);
+}
+
+#[test]
+fn a_late_hit_moves_the_window_after_multiple_wraps() {
+    let prefix = "a ".repeat(TEASER_WORD_COUNT * 2);
+    let body = format!("{prefix}🦀 Rust tail");
+    let ranges = get_hitranges(&body, &["rust".into()]);
+    let window = compute_window_from_ranges(&body, &ranges);
+    assert_eq!(window.start, prefix.len() - 2 * (TEASER_WORD_COUNT - 1));
+    assert_eq!(window.end, body.find(" tail").unwrap());
+}
+
+#[test]
+fn tied_windows_extend_only_through_consecutive_matches() {
+    let run = "hit ".repeat(TEASER_WORD_COUNT + 3);
+    let body = format!("{run}gap hit");
+    let ranges = get_hitranges(&body, &["hit".into()]);
+    assert_eq!(compute_window_from_ranges(&body, &ranges), 0..run.len() - 1);
+}

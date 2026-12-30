@@ -15,7 +15,13 @@ const createFinder = () =>
     '0': { id: '0', body, breadcrumbs: 'Manual <Root>' },
   });
 
-const search = (finder: Finder, query: string) => decodeSearchResult(finder.search(query).slice().buffer);
+const search = (finder: Finder, query: string) => {
+  const bytes = finder.search(query);
+  assert(bytes.buffer instanceof ArrayBuffer);
+  expect(bytes.byteOffset).toBe(0);
+  expect(bytes.byteLength).toBe(bytes.buffer.byteLength);
+  return decodeSearchResult(bytes.buffer);
+};
 
 it('decodes the Wasm result and clears previous HTML for missing and empty queries', () => {
   using finder = createFinder();

@@ -13,8 +13,3 @@ pub const SCORE_HEADER_LENGTH_DECAY_EXPONENT: f32 = 0.4;
 
 /// Number of words considered for teaser/highlight calculation.
 pub const TEASER_WORD_COUNT: usize = 256;
-
-/// Estimate the initial token capacity from the UTF-8 length of the document.
-pub const EXCERPT_BYTES_PER_TOKEN: usize = 3;
-pub const EXCERPT_MIN_INITIAL_CAPACITY: usize = 24;
-pub const EXCERPT_MAX_INITIAL_CAPACITY: usize = 400;
