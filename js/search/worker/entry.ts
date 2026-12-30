@@ -25,18 +25,16 @@ self.addEventListener('message', (event: MessageEvent<protocol.SearchWorkerReque
             throw new Error('Search worker has not loaded its index');
           }
 
-          const result = finder.search(request.query);
-          const buffer = new ArrayBuffer(result.byteLength);
-
-          new Uint8Array(buffer).set(result);
+          // Integration tests verify that wasm-bindgen returns an owned, full-buffer view.
+          const payload = finder.search(request.query).buffer as ArrayBuffer;
 
           self.postMessage(
             {
               type: protocol.RESPONSE_TYPE_SEARCH_RESULT,
               id: request.id,
-              result: buffer,
+              result: payload,
             } satisfies protocol.SearchWorkerResponse,
-            [buffer],
+            [payload],
           );
 
           break;
