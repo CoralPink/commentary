@@ -130,4 +130,54 @@ describe('initialize', () => {
 
     article.remove();
   });
+
+  // Each import needs a distinct URL because initialize.ts caches loaded extensions.
+  it.each([
+    ['current', 'video', 'video'],
+    ['stale', 'media-slider', 'media-slider'],
+    ['disconnected', 'youtube-video', 'youtube'],
+  ] as const)('handles an extension import for a %s article', async (state, tag, moduleName) => {
+    mocks.initTableOfContents.mockReturnValue(vi.fn());
+    const url = `/assets/${moduleName}.js`;
+    const started = Promise.withResolvers<void>();
+    const pending = Promise.withResolvers<void>();
+    const dispose = vi.fn();
+    const initialize = vi.fn(() => dispose);
+    vi.doMock(url, async () => {
+      started.resolve();
+      await pending.promise;
+      return { initialize };
+    });
+
+    const article = document.createElement('article');
+    article.append(document.createElement(tag));
+    document.body.append(article);
+    try {
+      article.dispatchEvent(new Event('content-ready', { bubbles: true }));
+      await started.promise;
+
+      if (state === 'stale') mocks.prepareForNextCycle();
+      if (state === 'disconnected') article.remove();
+
+      pending.resolve();
+      await vi.dynamicImportSettled();
+
+      if (state === 'current') {
+        expect(initialize).toHaveBeenCalledExactlyOnceWith(article);
+      } else {
+        expect(initialize).not.toHaveBeenCalled();
+      }
+      expect(dispose).not.toHaveBeenCalled();
+
+      // Start another cycle to flush any registered disposers.
+      article.replaceChildren();
+      document.body.append(article);
+      article.dispatchEvent(new Event('content-ready', { bubbles: true }));
+      expect(dispose).toHaveBeenCalledTimes(state === 'current' ? 1 : 0);
+    } finally {
+      pending.resolve();
+      article.remove();
+      vi.doUnmock(url);
+    }
+  });
 });
