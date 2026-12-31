@@ -16,7 +16,7 @@ pulldown-cmark = { version = "=0.13.6", default-features = false, features = ["h
 unicase = "=2.10.0"
 regex = "=1.13.2"
 semver = "=1.0.28"
-serde_json = "=1.0.157"
+serde_json = "=1.0.158"
 
 [dev-dependencies]
 pretty_assertions = "=1.4.1"
